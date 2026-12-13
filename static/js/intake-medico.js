@@ -15,8 +15,9 @@
     });
   }
 
-  // 2. Cerrar menú mobile al navegar a una sección
+  // 2. Cerrar menú mobile al navegar a una sección y actualizar aria-label del botón
   const mobileNavEl = document.getElementById('mobileNavMenu');
+  const mobileTogglerEl = document.querySelector('.ro-navbar__toggler');
   if (mobileNavEl && typeof bootstrap !== 'undefined') {
     mobileNavEl.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
@@ -24,6 +25,15 @@
         if (collapseInstance) collapseInstance.hide();
       });
     });
+
+    if (mobileTogglerEl) {
+      mobileNavEl.addEventListener('show.bs.collapse', () => {
+        mobileTogglerEl.setAttribute('aria-label', 'Cerrar menú de navegación');
+      });
+      mobileNavEl.addEventListener('hide.bs.collapse', () => {
+        mobileTogglerEl.setAttribute('aria-label', 'Abrir menú de navegación');
+      });
+    }
   }
 
   // 2a. Ocultar navbar con animación al llegar al footer
@@ -55,7 +65,7 @@
   // 2b. Selector de profesional sincronizado (Tarjetas <-> Horarios <-> Formulario)
   const PROFESIONALES_HORARIOS = {
     'florencia-ferrari': {
-      vigencia: 'Desde el Lunes 14 de Diciembre de 2026',
+      vigencia: 'Desde el 14/12/26',
       days: [
         { day: 'Lunes', time: '9:00 a 13:00 hs' },
         { day: 'Martes', time: null },
@@ -65,7 +75,7 @@
       ],
     },
     'martin-echeverria': {
-      vigencia: 'Desde el Martes 15 de Diciembre de 2026',
+      vigencia: 'Desde el 15/12/26',
       days: [
         { day: 'Lunes', time: null },
         { day: 'Martes', time: '14:00 a 18:00 hs' },
@@ -75,7 +85,7 @@
       ],
     },
     'lucia-benitez': {
-      vigencia: 'Desde el Miércoles 16 de Diciembre de 2026',
+      vigencia: 'Desde el 16/12/26',
       days: [
         { day: 'Lunes', time: null },
         { day: 'Martes', time: null },
@@ -104,7 +114,7 @@
       .map(({ day, time }) => {
         const available = Boolean(time);
         const mod = available ? 'ro-schedule-item--available' : 'ro-schedule-item--unavailable';
-        const label = available ? time : 'SIN HORARIOS';
+        const label = available ? time : 'Sin horarios';
         return `<div class="ro-schedule-item ${mod}">
           <span class="ro-schedule-item__day">${day}</span>
           <span class="ro-schedule-item__time">${label}</span>
@@ -134,17 +144,19 @@
     });
   }
 
-  document.querySelectorAll('.pro__cta[data-profesional-id]').forEach((cta) => {
-    cta.addEventListener('click', () => {
-      const proId = cta.dataset.profesionalId;
-      if (!proId || !PROFESIONALES_HORARIOS[proId]) return;
-      if (formProfesionalSelect) formProfesionalSelect.value = proId;
-      if (horariosSelect) {
-        horariosSelect.value = proId;
-        renderSchedule(proId);
-      }
+  document
+    .querySelectorAll('.pro__cta[data-profesional-id], .pro__hours-link[data-profesional-id]')
+    .forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const proId = trigger.dataset.profesionalId;
+        if (!proId || !PROFESIONALES_HORARIOS[proId]) return;
+        if (formProfesionalSelect) formProfesionalSelect.value = proId;
+        if (horariosSelect) {
+          horariosSelect.value = proId;
+          renderSchedule(proId);
+        }
+      });
     });
-  });
 
   // 3. Formulario: bloque condicional de Tutor (< 18 años)
   const form = document.getElementById('consulta-form');

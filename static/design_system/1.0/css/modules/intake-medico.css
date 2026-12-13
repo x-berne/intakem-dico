@@ -453,15 +453,32 @@
    -------------------------------------------------------------------------- */
 .ro-section-profesional {
   background-color: var(--pro-bg, var(--color-secondary-950));
+  background-image: radial-gradient(
+    ellipse 75% 60% at 50% 45%,
+    color-mix(in srgb, var(--color-secondary-700) 28%, transparent) 0%,
+    color-mix(in srgb, var(--color-secondary-900) 22%, transparent) 48%,
+    transparent 78%
+  );
   padding: 48px 0;
 }
 
-.ro-profesionales__title {
-  color: var(--pro-text, var(--color-base-white));
-  text-align: left;
-  max-width: 1200px;
+.ro-profesionales__header {
+  max-width: 1040px;
   margin: 0 auto 32px;
   padding-inline: var(--spacing-xl);
+  text-align: left;
+}
+
+.ro-profesionales__title {
+  color: var(--color-secondary-400);
+  margin: 0;
+}
+
+.ro-profesionales__subtitle {
+  color: var(--pro-text-2, var(--color-secondary-200));
+  font-weight: var(--font-weight-regular);
+  margin: 12px 0 0;
+  max-width: 58ch;
 }
 
 @media (min-width: 992px) {
@@ -469,7 +486,7 @@
     padding: 96px 0;
   }
 
-  .ro-profesionales__title {
+  .ro-profesionales__header {
     margin-bottom: 48px;
     padding-inline: var(--spacing-md);
   }
@@ -509,7 +526,6 @@
 
 .ro-horarios__tag {
   align-self: center;
-  text-align: center;
 }
 
 .ro-horarios__list-wrap {
@@ -534,47 +550,68 @@
 .ro-horarios__schedule-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0;
+  border-top: 1px solid var(--color-neutral-200);
+  border-bottom: 1px solid var(--color-neutral-200);
 }
 
 .ro-schedule-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: var(--color-secondary-200);
-  border-radius: var(--radius-md);
-  min-height: 56px;
-  padding: 14px 20px;
+  gap: 16px;
+  background-color: transparent;
+  border-radius: var(--radius-none);
+  border-left: 3px solid transparent;
+  min-height: 52px;
+  padding: 14px 16px;
+}
+
+.ro-schedule-item + .ro-schedule-item {
+  border-top: 1px solid var(--color-neutral-200);
 }
 
 .ro-schedule-item__day {
-  color: var(--color-secondary-800);
   font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: var(--text-body-md);
+  line-height: var(--leading-normal);
 }
 
-.ro-schedule-item__time {
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-variant-numeric: tabular-nums;
+.ro-schedule-item--available {
+  border-left-color: var(--color-secondary-900);
+}
+
+.ro-schedule-item--available .ro-schedule-item__day {
+  color: var(--color-secondary-950);
+  font-weight: var(--font-weight-medium);
 }
 
 .ro-schedule-item--available .ro-schedule-item__time {
-  color: var(--color-secondary-800);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-mono);
+  font-size: var(--text-numeric-sm);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-tight);
+  color: var(--color-secondary-900);
+}
+
+.ro-schedule-item--unavailable .ro-schedule-item__day {
+  color: var(--color-neutral-500);
+  font-weight: var(--font-weight-regular);
 }
 
 .ro-schedule-item--unavailable .ro-schedule-item__time {
-  color: var(--color-secondary-600);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
   font-weight: var(--font-weight-regular);
-  opacity: 0.65;
+  line-height: var(--leading-normal);
+  color: var(--color-neutral-500);
 }
 
 .ro-horarios__note {
-  color: var(--color-secondary-700);
-  text-align: center;
-  margin: 8px 0 0;
+  color: var(--color-neutral-500);
+  text-align: left;
+  margin: 12px 0 0;
 }
 
 @media (min-width: 992px) {
@@ -606,7 +643,6 @@
 
   .ro-horarios__tag {
     align-self: flex-end;
-    text-align: right;
   }
 
   .ro-horarios__list-wrap {
@@ -614,12 +650,11 @@
   }
 
   .ro-schedule-item {
-    padding: 16px 24px;
+    padding: 16px 20px;
   }
 
-  .ro-schedule-item__day,
-  .ro-schedule-item__time {
-    font-size: 20px;
+  .ro-schedule-item__day {
+    font-size: 1.0625rem;
   }
 }
 

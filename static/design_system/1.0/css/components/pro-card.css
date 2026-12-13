@@ -13,7 +13,7 @@
   --pro-accent-hover: var(--color-secondary-400);
   --pro-accent-active: var(--color-secondary-700);
   --pro-glass: color-mix(in srgb, var(--color-secondary-950) 72%, transparent);
-  --pro-photo-tint: color-mix(in srgb, var(--color-secondary-500) 62%, transparent);
+  --pro-photo-tint: color-mix(in srgb, var(--color-secondary-500) 28%, transparent);
   --pro-ring: var(--color-secondary-300);
 }
 
@@ -32,12 +32,12 @@
     --ro-tag-border: var(--color-secondary-300);
     --ro-tag-color: var(--color-secondary-900);
     --pro-glass: color-mix(in srgb, var(--color-base-white) 82%, transparent);
-    --pro-photo-tint: color-mix(in srgb, var(--color-secondary-400) 55%, transparent);
+    --pro-photo-tint: color-mix(in srgb, var(--color-secondary-400) 25%, transparent);
     --pro-ring: var(--color-secondary-600);
   }
 }
 
-/* Grilla responsive mobile-first (1 -> 2 -> 4 columnas, preparada para 1 a 6 tarjetas) */
+/* Grilla responsive mobile-first (1 -> 2 -> 3 columnas centradas en 1040px) */
 .pro-grid {
   --ro-tag-bg: var(--color-secondary-800);
   --ro-tag-border: var(--color-secondary-700);
@@ -45,7 +45,7 @@
   list-style: none;
   margin: 0 auto;
   padding: 0 var(--spacing-xl);
-  max-width: 1200px;
+  max-width: 1040px;
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-xl);
@@ -54,6 +54,8 @@
 .pro-grid > li {
   min-width: 0;
   display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 @media (min-width: 640px) {
@@ -65,14 +67,9 @@
 
 @media (min-width: 992px) {
   .pro-grid {
-    padding: 0 var(--spacing-md);
-  }
-}
-
-@media (min-width: 1100px) {
-  .pro-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+    padding: 0 var(--spacing-md);
   }
 }
 
@@ -86,6 +83,7 @@
 .pro {
   display: flex;
   flex-direction: column;
+  flex: 1;
   width: 100%;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -94,15 +92,21 @@
   box-shadow: var(--shadow-lg);
 }
 
-/* Zona superior: foto 4:5 + degradado corto + nombre y matrícula en el borde */
+/* Zona superior: foto 4:3 en móvil -> 4:5 en >= 640px + degradado corto + nombre y matrícula en el borde */
 .pro__media {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   width: 100%;
   overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .pro__media {
+    aspect-ratio: 4 / 5;
+  }
 }
 
 /* 1. Foto de fondo a sangre con velo teal en multiply */
@@ -134,51 +138,53 @@
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 48%;
+  height: 35%;
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(
     to top,
     var(--pro-card) 0%,
-    color-mix(in srgb, var(--pro-card) 82%, transparent) 38%,
+    color-mix(in srgb, var(--pro-card) 85%, transparent) 42%,
     transparent 100%
   );
 }
 
-/* 2. Pastilla "Ver horarios →" (preparada para uso futuro) */
-.pro__hours {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 2;
-  min-height: 36px;
+/* Link "Ver horarios ->" debajo y por fuera de cada tarjeta */
+.pro__hours-link {
   display: inline-flex;
   align-items: center;
+  align-self: center;
   gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--radius-full);
-  background-color: var(--pro-glass);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid color-mix(in srgb, var(--pro-border) 65%, transparent);
-  color: var(--pro-text);
+  min-height: 36px;
+  padding: 4px 2px;
+  color: var(--pro-text-2);
   font-family: var(--font-sans);
-  font-size: var(--text-label-sm);
+  font-size: var(--text-label-md);
   font-weight: var(--font-weight-medium);
   line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
   text-decoration: none;
-  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard),
-    border-color var(--motion-duration-fast) var(--motion-ease-standard);
+  transition: color var(--motion-duration-fast) var(--motion-ease-standard);
 }
 
-.pro__hours:hover {
-  border-color: var(--pro-ring);
+.pro__hours-link .ro-arrow-icon {
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.pro__hours-link:hover {
   color: var(--pro-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.pro__hours:focus-visible {
+.pro__hours-link:hover .ro-arrow-icon {
+  transform: translateX(3px);
+}
+
+.pro__hours-link:focus-visible {
   outline: 2px solid var(--pro-ring);
   outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 /* 3 y 4. Nombre + Matrícula fundidos en el borde inferior de la foto */
