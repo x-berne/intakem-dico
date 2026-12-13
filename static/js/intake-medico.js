@@ -194,8 +194,13 @@
   };
 
   if (edadInput) {
-    edadInput.addEventListener('input', updateTutorVisibility);
+    edadInput.addEventListener('blur', updateTutorVisibility);
     edadInput.addEventListener('change', updateTutorVisibility);
+    edadInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab' && !e.shiftKey) {
+        updateTutorVisibility();
+      }
+    });
     updateTutorVisibility();
   }
 
@@ -312,6 +317,7 @@
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
+      updateTutorVisibility();
 
       const fields = Array.from(form.querySelectorAll('input, select, textarea')).filter(
         (el) => !el.closest('[hidden]')

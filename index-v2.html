@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RED ORIGEN | Consulta Médica Cannábica Online</title>
+    <meta
+      name="description"
+      content="Accedé a tu consulta de cannabis con profesionales especializados, por videollamada y desde tu casa. Te guiamos paso a paso."
+    />
+    <meta name="theme-color" content="#339999" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="RED ORIGEN" />
+    <meta property="og:title" content="RED ORIGEN | Consulta Médica Cannábica Online" />
+    <meta
+      property="og:description"
+      content="Accedé a tu consulta de cannabis con profesionales especializados, por videollamada y desde tu casa. Te guiamos paso a paso."
+    />
+    <meta property="og:image" content="./static/assets/og-image.jpg" />
+    <link rel="icon" type="image/svg+xml" href="./static/assets/favicon.svg" />
+
+    <!-- Google Fonts: Space Grotesk, Geist, Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;700&family=Geist:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+    />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/fonts.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/tokens.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/theme.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/motion.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/components.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/public-navbar.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/public-footer.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/pro-card.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/stat-bento.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/bridges/bootstrap.bridge.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/modules/intake-medico.css" />
+    <style id="v2-promo-styles">
+      :root {
+        --v2-ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* Velo de disolución editorial para cambios de tema claro/oscuro */
+      .v2-scene-veil {
+        position: fixed;
+        inset: 0;
+        z-index: 9980;
+        pointer-events: none;
+        opacity: 0;
+        background-color: var(--color-secondary-950);
+        transition: opacity 620ms cubic-bezier(0.45, 0, 0.55, 1);
+      }
+
+      .v2-scene-veil.is-active {
+        opacity: 1;
+      }
+
+      /* V2 Promo — Escena 01: Hero (zona segura vertical Instagram Reels, texto a la izquierda) */
+      .ro-hero {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        background-color: var(--color-secondary-950);
+      }
+
+      .ro-hero__media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transform: scale(1.08);
+        filter: blur(8px);
+        transition:
+          opacity 1200ms var(--v2-ease-editorial),
+          transform 1600ms var(--v2-ease-editorial),
+          filter 1250ms var(--v2-ease-editorial);
+        will-change: opacity, transform, filter;
+      }
+
+      .ro-hero.is-media-in .ro-hero__media {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+      }
+
+      @media (min-width: 992px) {
+        .ro-hero__media {
+          left: auto;
+          width: 64%;
+        }
+      }
+
+      .ro-hero__container {
+        width: 100%;
+        margin-top: 0;
+        padding-top: 32px;
+        padding-bottom: 56px;
+      }
+
+      .ro-hero__content {
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      .ro-hero__headline {
+        min-height: 152px;
+        text-align: left;
+      }
+
+      @media (min-width: 992px) {
+        .ro-hero__headline {
+          min-height: 184px;
+        }
+      }
+
+      .v2-caret {
+        display: inline-block;
+        width: 3px;
+        height: 0.9em;
+        margin-left: 4px;
+        vertical-align: -0.08em;
+        background-color: var(--color-accent-300);
+        animation: v2CaretBlink 0.72s step-end infinite;
+      }
+
+      @keyframes v2CaretBlink {
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .ro-hero__cta-row {
+        align-items: flex-start;
+      }
+
+      .ro-hero__secondary-link {
+        font-size: 1rem;
+        opacity: 0;
+        transform: translateY(16px);
+        filter: blur(4px);
+        pointer-events: none;
+        transition:
+          opacity 700ms var(--v2-ease-editorial),
+          transform 750ms var(--v2-ease-editorial),
+          filter 700ms var(--v2-ease-editorial),
+          color 220ms ease;
+      }
+
+      .ro-hero__secondary-link.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+        pointer-events: auto;
+      }
+
+      .ro-hero__secondary-link.is-pressed {
+        transform: scale(0.95);
+        color: var(--color-accent-300);
+      }
+
+      .v2-tap-indicator {
+        position: fixed;
+        width: 48px;
+        height: 48px;
+        margin-left: -24px;
+        margin-top: -24px;
+        border-radius: 9999px;
+        background: rgba(197, 207, 68, 0.28);
+        border: 2px solid var(--color-accent-300);
+        box-shadow: 0 0 0 8px rgba(197, 207, 68, 0.12);
+        pointer-events: none;
+        z-index: 9999;
+        animation: v2TapPulse 620ms var(--v2-ease-editorial) forwards;
+      }
+
+      @keyframes v2TapPulse {
+        0% {
+          transform: scale(0.4);
+          opacity: 0.95;
+        }
+        55% {
+          transform: scale(1.18);
+          opacity: 0.78;
+        }
+        100% {
+          transform: scale(1.65);
+          opacity: 0;
+        }
+      }
+
+      /* V2 Promo — Escena 02: ¿Cómo funciona? */
+      .ro-section-como-funciona {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        padding: 48px 20px;
+      }
+
+      .ro-como-funciona__inner {
+        width: 100%;
+        gap: 40px;
+      }
+
+      #como-funciona-heading {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(6px);
+        transition:
+          opacity 750ms var(--v2-ease-editorial),
+          transform 850ms var(--v2-ease-editorial),
+          filter 750ms var(--v2-ease-editorial);
+      }
+
+      #como-funciona-heading.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+
+      .ro-section-como-funciona .ro-steps-grid {
+        gap: 0;
+        transform: scale(1.03);
+        transform-origin: center center;
+        transition: transform 850ms var(--v2-ease-editorial);
+      }
+
+      .ro-section-como-funciona .ro-steps-grid.is-complete {
+        transform: scale(1);
+      }
+
+      .ro-section-como-funciona .ro-step-item {
+        padding: 20px 14px;
+        border-radius: 16px;
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+        filter: blur(6px);
+        transition:
+          opacity 750ms var(--v2-ease-editorial),
+          transform 850ms var(--v2-ease-editorial),
+          filter 750ms var(--v2-ease-editorial),
+          background-color 550ms ease,
+          box-shadow 550ms ease;
+      }
+
+      .ro-section-como-funciona .ro-step-item:not(:first-child)::before,
+      .ro-section-como-funciona .ro-step-item:not(:last-child)::after {
+        left: 38px;
+        opacity: 0;
+        transition: opacity 700ms ease 220ms;
+      }
+
+      .ro-section-como-funciona .ro-steps-grid.is-complete .ro-step-item:not(:first-child)::before,
+      .ro-section-como-funciona .ro-steps-grid.is-complete .ro-step-item:not(:last-child)::after {
+        opacity: 1;
+      }
+
+      .ro-section-como-funciona .ro-step-item__number {
+        transition:
+          transform 650ms var(--v2-ease-editorial),
+          box-shadow 550ms ease,
+          background-color 500ms ease;
+      }
+
+      .ro-section-como-funciona .ro-step-item.is-revealed {
+        opacity: 0.42;
+        transform: translateY(0) scale(0.98);
+        filter: blur(0);
+      }
+
+      .ro-section-como-funciona .ro-step-item.is-active {
+        opacity: 1;
+        transform: translateY(0) scale(1.02);
+        filter: blur(0);
+        background-color: var(--color-secondary-50);
+        box-shadow: 0 12px 32px rgba(25, 47, 46, 0.08);
+      }
+
+      .ro-section-como-funciona .ro-step-item.is-active .ro-step-item__number {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 6px rgba(51, 153, 153, 0.18);
+      }
+
+      .ro-section-como-funciona .ro-steps-grid.is-complete .ro-step-item {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+        background-color: transparent;
+        box-shadow: none;
+      }
+
+      .ro-section-como-funciona .ro-steps-grid.is-complete .ro-step-item__number {
+        transform: scale(1);
+        box-shadow: none;
+      }
+
+      /* V2 Promo — Escena 03: Motivos de consulta */
+      .ro-section-motivos {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        padding: 28px 20px;
+      }
+
+      .ro-motivos__inner {
+        width: 100%;
+      }
+
+      .ro-motivos__title,
+      .ro-motivos__intro,
+      #motivos-bento-root .ro-stat-cell,
+      #motivos-bento-root .ro-stat-bento__source {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+        filter: blur(7px);
+        transition:
+          opacity 750ms var(--v2-ease-editorial),
+          transform 850ms var(--v2-ease-editorial),
+          filter 750ms var(--v2-ease-editorial);
+      }
+
+      .ro-motivos__title.is-visible,
+      .ro-motivos__intro.is-visible,
+      #motivos-bento-root .ro-stat-cell.is-visible,
+      #motivos-bento-root .ro-stat-bento__source.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+
+      /* V2 Promo — Escena 04: Equipo Médico (Carrusel GPU fluido) */
+      .ro-section-profesional {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: hidden;
+        padding: 24px 0;
+      }
+
+      .ro-section-profesional .ro-profesionales__header {
+        margin: 0 auto 14px;
+        padding-inline: 24px;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(6px);
+        transition:
+          opacity 750ms var(--v2-ease-editorial),
+          transform 850ms var(--v2-ease-editorial),
+          filter 750ms var(--v2-ease-editorial);
+      }
+
+      .ro-section-profesional .ro-profesionales__header.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+
+      .v2-pro-carousel {
+        width: 100%;
+        overflow: hidden;
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+        transition:
+          opacity 750ms var(--v2-ease-editorial),
+          transform 850ms var(--v2-ease-editorial);
+        will-change: opacity, transform;
+      }
+
+      .v2-pro-carousel.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      .ro-section-profesional .pro-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 14px;
+        max-width: none;
+        margin: 0;
+        padding: 6px 28px 10px;
+        transition: transform 880ms var(--v2-ease-editorial);
+        will-change: transform;
+        backface-visibility: hidden;
+      }
+
+      .ro-section-profesional .pro-grid > li {
+        flex: 0 0 calc(100vw - 56px);
+        max-width: 312px;
+        opacity: 0.38;
+        transform: scale(0.93) translateZ(0);
+        transition:
+          opacity 620ms var(--v2-ease-editorial),
+          transform 740ms var(--v2-ease-editorial);
+        will-change: opacity, transform;
+        backface-visibility: hidden;
+      }
+
+      .ro-section-profesional .pro-grid > li.is-active {
+        opacity: 1;
+        transform: scale(1) translateZ(0);
+      }
+
+      .ro-section-profesional .pro__media {
+        aspect-ratio: 16 / 10;
+      }
+
+      .ro-section-profesional .pro__body {
+        padding: 12px 14px;
+        gap: 8px;
+      }
+
+      .ro-section-profesional .pro__bio {
+        font-size: 0.8125rem;
+        line-height: 1.42;
+      }
+
+      .ro-section-profesional .pro__hours-link {
+        display: none;
+      }
+
+      .v2-pro-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        opacity: 0;
+        transition: opacity 650ms ease;
+      }
+
+      .v2-pro-dots.is-visible {
+        opacity: 1;
+      }
+
+      .v2-pro-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 9999px;
+        background-color: var(--color-secondary-700);
+        transition:
+          width 500ms var(--v2-ease-editorial),
+          background-color 450ms ease;
+      }
+
+      .v2-pro-dot.is-active {
+        width: 24px;
+        background-color: var(--color-accent-300);
+      }
+
+      /* Ocultar horarios en la secuencia promo V2 */
+      #horarios {
+        display: none;
+      }
+
+      /* V2 Promo — Escena 05: Formulario y Confirmación */
+      .ro-section-formulario {
+        min-height: 100svh;
+      }
+
+      .ro-formulario__header {
+        max-width: 680px;
+        margin: 0 auto 24px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ro-section-formulario .ro-formulario__title {
+        margin-bottom: 0;
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(6px);
+        transition:
+          opacity 750ms var(--v2-ease-editorial),
+          transform 850ms var(--v2-ease-editorial),
+          filter 750ms var(--v2-ease-editorial);
+      }
+
+      .ro-section-formulario .ro-formulario__title.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+
+      .ro-formulario__intro {
+        color: var(--color-secondary-100);
+        margin: 0;
+        opacity: 0;
+        transform: translateY(16px);
+        filter: blur(5px);
+        transition:
+          opacity 750ms var(--v2-ease-editorial),
+          transform 850ms var(--v2-ease-editorial),
+          filter 750ms var(--v2-ease-editorial);
+      }
+
+      .ro-formulario__intro.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+
+      .ro-section-formulario .ro-form-card {
+        opacity: 0;
+        transform: translateY(24px);
+        filter: blur(6px);
+        transition:
+          opacity 800ms var(--v2-ease-editorial),
+          transform 900ms var(--v2-ease-editorial),
+          filter 800ms var(--v2-ease-editorial);
+      }
+
+      .ro-section-formulario .ro-form-card.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+
+      .ro-btn.is-pressed {
+        transform: scale(0.97);
+      }
+
+      .ro-btn.is-loading {
+        pointer-events: none;
+        opacity: 0.92;
+      }
+
+      .v2-spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(250, 250, 250, 0.35);
+        border-top-color: var(--color-base-white);
+        border-radius: 9999px;
+        animation: v2Spin 700ms linear infinite;
+      }
+
+      @keyframes v2Spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      #confirmation-screen:not([hidden]) {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        animation: v2ConfirmIn 850ms var(--v2-ease-editorial) forwards;
+      }
+
+      #confirmation-heading:focus,
+      #confirmation-heading:focus-visible {
+        outline: none !important;
+        box-shadow: none !important;
+      }
+
+      .ro-confirmation-screen__subtext,
+      .ro-confirmation-screen__links,
+      #payment-details-panel {
+        display: none !important;
+      }
+
+      @keyframes v2ConfirmIn {
+        from {
+          opacity: 0;
+          transform: translateY(18px) scale(0.97);
+          filter: blur(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+          filter: blur(0);
+        }
+      }
+
+      /* V2 Promo — Escena 06: Cierre Brand Secondary + Logo Zoom In */
+      .v2-outro {
+        position: fixed;
+        inset: 0;
+        z-index: 9990;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--color-secondary-500);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 950ms cubic-bezier(0.45, 0, 0.55, 1);
+      }
+
+      .v2-outro.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .v2-outro__logo {
+        width: min(68vw, 280px);
+        height: auto;
+        opacity: 0;
+        transform: scale(0.76);
+        filter: blur(8px);
+        transition:
+          opacity 900ms var(--v2-ease-editorial),
+          transform 1500ms var(--v2-ease-editorial),
+          filter 900ms var(--v2-ease-editorial);
+        will-change: opacity, transform, filter;
+      }
+
+      .v2-outro.is-logo-in .v2-outro__logo {
+        opacity: 1;
+        transform: scale(1.05);
+        filter: blur(0);
+      }
+    </style>
+  </head>
+  <body>
+    <svg aria-hidden="true" focusable="false" style="display: none">
+      <symbol id="ro-icon-arrow-right" viewBox="0 0 16 16">
+        <path d="M2.5 8h10.5" />
+        <path d="M8.5 3.5L13 8l-4.5 4.5" />
+      </symbol>
+      <symbol id="ro-icon-arrow-up-right" viewBox="0 0 16 16">
+        <path d="M4 12L12 4" />
+        <path d="M5.5 4H12v6.5" />
+      </symbol>
+      <symbol id="ro-icon-arrow-return" viewBox="0 0 16 16">
+        <path d="M13 4v4.5a2 2 0 0 1-2 2H3.5" />
+        <path d="M6.5 7.5L3.5 10.5l3 3" />
+      </symbol>
+      <symbol id="ro-icon-chevron-down" viewBox="0 0 16 16">
+        <path d="M3.5 6L8 10.5L12.5 6" />
+      </symbol>
+      <symbol id="ro-icon-close" viewBox="0 0 16 16">
+        <path d="M3.5 3.5L12.5 12.5" />
+        <path d="M12.5 3.5L3.5 12.5" />
+      </symbol>
+    </svg>
+
+    <div id="landing-content">
+      <!-- 01 / HERO -->
+      <header id="inicio" class="ro-hero">
+        <div class="ro-hero__media" aria-hidden="true">
+          <img
+            src="./static/assets/hero-telemedicina.png"
+            alt=""
+            class="ro-hero__img"
+            fetchpriority="high"
+          />
+          <div class="ro-hero__overlay"></div>
+        </div>
+
+        <div class="ro-hero__container">
+          <div class="ro-hero__content">
+            <h1
+              class="ro-hero__headline"
+              aria-label="Accedé a una consulta de cannabis desde tu casa."
+            >
+              <span class="ro-hero__headline-top"></span>
+              <span class="ro-hero__headline-accent"></span>
+            </h1>
+
+            <div class="ro-hero__cta-row">
+              <a
+                id="v2-hero-how-link"
+                href="#como-funciona"
+                class="ro-btn-link-light ro-hero__secondary-link"
+              >
+                ¿Cómo funciona?
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- 02 / ¿CÓMO FUNCIONA? -->
+        <section
+          id="como-funciona"
+          class="ro-section-como-funciona"
+          aria-labelledby="como-funciona-heading"
+        >
+          <div class="ro-como-funciona__inner">
+            <div class="text-center d-flex flex-column align-items-center gap-3">
+              <h2 id="como-funciona-heading" class="ro-heading-xl ro-section-title-teal">
+                ¿CÓMO FUNCIONA?
+              </h2>
+            </div>
+
+            <div class="ro-steps-grid">
+              <article class="ro-step-item">
+                <span class="ro-step-item__number" aria-hidden="true">1</span>
+                <p class="ro-step-item__text">
+                  Solicitás tu consulta completando el formulario y seleccionando el profesional.
+                </p>
+              </article>
+
+              <article class="ro-step-item">
+                <span class="ro-step-item__number" aria-hidden="true">2</span>
+                <p class="ro-step-item__text">
+                  Nos contactamos para confirmar el pago y agendar la fecha de la consulta.
+                </p>
+              </article>
+
+              <article class="ro-step-item">
+                <span class="ro-step-item__number" aria-hidden="true">3</span>
+                <p class="ro-step-item__text">
+                  A la hora pactada el profesional se contacta para evaluar tu caso.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02B / MOTIVOS DE CONSULTA -->
+        <section
+          id="motivos-consulta"
+          class="ro-section-motivos"
+          aria-labelledby="motivos-heading"
+        >
+          <div class="ro-motivos__inner">
+            <div class="ro-motivos__copy">
+              <h2 id="motivos-heading" class="ro-heading-xl ro-motivos__title">
+                MOTIVOS DE CONSULTA
+              </h2>
+              <p class="ro-body-lg ro-motivos__intro">
+                Estos son los principales motivos de consulta médica atendidos en 2026.
+              </p>
+            </div>
+
+            <div class="ro-motivos__visual">
+              <div
+                id="motivos-bento-root"
+                class="ro-stat-bento"
+                data-stats-endpoint=""
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 / PROFESIONALES -->
+        <section
+          id="profesionales"
+          class="ro-section-profesional"
+          data-theme="dark"
+          aria-labelledby="profesionales-heading"
+        >
+          <div class="ro-profesionales__header">
+            <h2
+              id="profesionales-heading"
+              class="ro-heading-xl ro-profesionales__title"
+            >
+              CONOCÉ AL EQUIPO MÉDICO
+            </h2>
+          </div>
+
+          <div class="v2-pro-carousel">
+            <ul class="pro-grid">
+              <li>
+                <article class="pro" style="--pro-photo-pos: 50% 25%">
+                  <div class="pro__media">
+                    <div class="pro__photo">
+                      <img
+                        src="./static/assets/profesional-florencia-ferrari.jpg"
+                        alt=""
+                      />
+                    </div>
+                    <div class="pro__fade" aria-hidden="true"></div>
+                    <div class="pro__head">
+                      <h3 class="pro__name">Dra. Florencia Ferrari</h3>
+                      <span class="pro__mp">MP 64.617</span>
+                    </div>
+                  </div>
+                  <div class="pro__body">
+                    <ul class="pro__tags">
+                      <li class="ro-tag ro-overline">Profesional REPROCANN</li>
+                      <li class="ro-tag ro-overline">Todas las edades</li>
+                      <li class="ro-tag ro-overline">HIGA San José</li>
+                    </ul>
+                    <p class="pro__bio">
+                      Psiquiatra infantil y referente del espacio de cannabis terapéutico del
+                      Hospital Interzonal General de Agudos San José (HIGA), atendiendo a personas de
+                      todas las edades.
+                    </p>
+                  </div>
+                  <a class="pro__cta" href="#formulario" data-profesional-id="florencia-ferrari">
+                    Solicitar consulta <svg class="ro-arrow-icon" aria-hidden="true" focusable="false"><use href="#ro-icon-arrow-up-right" /></svg>
+                  </a>
+                </article>
+                <a class="pro__hours-link" href="#horarios" data-profesional-id="florencia-ferrari">
+                  Ver horarios
+                  <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                    <use href="#ro-icon-arrow-right" />
+                  </svg>
+                </a>
+              </li>
+
+              <li>
+                <article class="pro" style="--pro-photo-pos: 50% 25%">
+                  <div class="pro__media">
+                    <div class="pro__photo">
+                      <img
+                        src="./static/assets/profesional-florencia-ferrari (2).jpg"
+                        alt=""
+                      />
+                    </div>
+                    <div class="pro__fade" aria-hidden="true"></div>
+                    <div class="pro__head">
+                      <h3 class="pro__name">Dr. Martín Echeverría</h3>
+                      <span class="pro__mp">MP 118.420</span>
+                    </div>
+                  </div>
+                  <div class="pro__body">
+                    <ul class="pro__tags">
+                      <li class="ro-tag ro-overline">Profesional REPROCANN</li>
+                      <li class="ro-tag ro-overline">Dolor crónico</li>
+                      <li class="ro-tag ro-overline">Clínica médica</li>
+                    </ul>
+                    <p class="pro__bio">
+                      Médico clínico especializado en manejo integral del dolor crónico y trastornos
+                      del sueño con cannabis medicinal, con seguimiento personalizado por
+                      videollamada.
+                    </p>
+                  </div>
+                  <a class="pro__cta" href="#formulario" data-profesional-id="martin-echeverria">
+                    Solicitar consulta <svg class="ro-arrow-icon" aria-hidden="true" focusable="false"><use href="#ro-icon-arrow-up-right" /></svg>
+                  </a>
+                </article>
+                <a class="pro__hours-link" href="#horarios" data-profesional-id="martin-echeverria">
+                  Ver horarios
+                  <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                    <use href="#ro-icon-arrow-right" />
+                  </svg>
+                </a>
+              </li>
+
+              <li>
+                <article class="pro" style="--pro-photo-pos: 50% 25%">
+                  <div class="pro__media">
+                    <div class="pro__photo">
+                      <img
+                        src="./static/assets/profesional-florencia-ferrari (3).jpg"
+                        alt=""
+                      />
+                    </div>
+                    <div class="pro__fade" aria-hidden="true"></div>
+                    <div class="pro__head">
+                      <h3 class="pro__name">Dra. Lucía Benítez</h3>
+                      <span class="pro__mp">MP 94.312</span>
+                    </div>
+                  </div>
+                  <div class="pro__body">
+                    <ul class="pro__tags">
+                      <li class="ro-tag ro-overline">Profesional REPROCANN</li>
+                      <li class="ro-tag ro-overline">Neurología</li>
+                      <li class="ro-tag ro-overline">Adultos mayores</li>
+                    </ul>
+                    <p class="pro__bio">
+                      Neuróloga dedicada al acompañamiento terapéutico en patologías neurológicas y
+                      cuidados paliativos, priorizando información clara y tratamientos seguros.
+                    </p>
+                  </div>
+                  <a class="pro__cta" href="#formulario" data-profesional-id="lucia-benitez">
+                    Solicitar consulta <svg class="ro-arrow-icon" aria-hidden="true" focusable="false"><use href="#ro-icon-arrow-up-right" /></svg>
+                  </a>
+                </article>
+                <a class="pro__hours-link" href="#horarios" data-profesional-id="lucia-benitez">
+                  Ver horarios
+                  <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                    <use href="#ro-icon-arrow-right" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="v2-pro-dots" aria-hidden="true">
+            <span class="v2-pro-dot is-active"></span>
+            <span class="v2-pro-dot"></span>
+            <span class="v2-pro-dot"></span>
+          </div>
+        </section>
+
+        <!-- 04 / HORARIOS DISPONIBLES -->
+        <section
+          id="horarios"
+          class="ro-section-horarios"
+          aria-labelledby="horarios-heading"
+        >
+          <div class="ro-horarios__layout" data-aos="fade-up">
+            <div class="ro-horarios__header">
+              <h2 id="horarios-heading" class="ro-heading-xl ro-horarios__title">
+                HORARIOS<br />
+                DISPONIBLES
+              </h2>
+
+              <div class="ro-horarios__selector">
+                <label
+                  for="horarios-profesional"
+                  class="ro-label-md ro-horarios__selector-label"
+                >
+                  Selecciona un profesional
+                </label>
+                <select id="horarios-profesional" class="form-select ro-select">
+                  <option value="florencia-ferrari" selected>
+                    Dra. Florencia Ferrari — MP 64.617
+                  </option>
+                  <option value="martin-echeverria">
+                    Dr. Martín Echeverría — MP 118.420
+                  </option>
+                  <option value="lucia-benitez">
+                    Dra. Lucía Benítez — MP 94.312
+                  </option>
+                </select>
+              </div>
+
+              <span
+                id="horarios-vigencia-tag"
+                class="ro-tag ro-tag--outline ro-label-sm ro-horarios__tag"
+                aria-live="polite"
+              >
+                Desde el 14/12/26
+              </span>
+            </div>
+
+            <div class="ro-horarios__list-wrap">
+              <div
+                id="horarios-schedule-list"
+                class="ro-horarios__schedule-list"
+                aria-live="polite"
+              >
+                <div class="ro-schedule-item ro-schedule-item--available">
+                  <span class="ro-schedule-item__day">Lunes</span>
+                  <span class="ro-schedule-item__time">9:00 a 13:00 hs</span>
+                </div>
+
+                <div class="ro-schedule-item ro-schedule-item--unavailable">
+                  <span class="ro-schedule-item__day">Martes</span>
+                  <span class="ro-schedule-item__time">Sin horarios</span>
+                </div>
+
+                <div class="ro-schedule-item ro-schedule-item--unavailable">
+                  <span class="ro-schedule-item__day">Miércoles</span>
+                  <span class="ro-schedule-item__time">Sin horarios</span>
+                </div>
+
+                <div class="ro-schedule-item ro-schedule-item--unavailable">
+                  <span class="ro-schedule-item__day">Jueves</span>
+                  <span class="ro-schedule-item__time">Sin horarios</span>
+                </div>
+
+                <div class="ro-schedule-item ro-schedule-item--unavailable">
+                  <span class="ro-schedule-item__day">Viernes</span>
+                  <span class="ro-schedule-item__time">Sin horarios</span>
+                </div>
+              </div>
+
+              <p class="ro-body-sm ro-horarios__note">
+                Los horarios están sujetos a disponibilidad de los profesionales correspondientes.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 / FORMULARIO -->
+        <section
+          id="formulario"
+          class="ro-section-formulario"
+          aria-labelledby="formulario-heading"
+        >
+          <div class="ro-formulario__header">
+            <h2
+              id="formulario-heading"
+              class="ro-heading-xl ro-formulario__title"
+            >
+              SOLICITÁ UNA CONSULTA
+            </h2>
+            <p class="ro-body-lg ro-formulario__intro">
+              Completá el formulario para que nos pongamos en contacto.
+            </p>
+          </div>
+
+          <div class="ro-form-card">
+            <form id="consulta-form" class="ro-form" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="ro-profesional-box">
+                    <label for="profesional" class="form-label">
+                      Selecciona un profesional <span class="ro-required" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="profesional"
+                      name="profesional"
+                      class="form-select"
+                      required
+                      data-error="profesional-error"
+                    >
+                      <option value="sin-preferencia" selected>
+                        Sin preferencia (primer turno disponible)
+                      </option>
+                      <option value="florencia-ferrari">
+                        Dra. Florencia Ferrari — MP 64.617
+                      </option>
+                      <option value="martin-echeverria">
+                        Dr. Martín Echeverría — MP 118.420
+                      </option>
+                      <option value="lucia-benitez">
+                        Dra. Lucía Benítez — MP 94.312
+                      </option>
+                    </select>
+                    <div id="profesional-error" class="ro-field-error">
+                      Seleccioná una opción de profesional.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="nombre" class="form-label">
+                    Nombre(s) <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Ej. María Laura"
+                    autocomplete="given-name"
+                    required
+                    data-error="nombre-error"
+                  />
+                  <div id="nombre-error" class="ro-field-error">Ingresá tu nombre.</div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="apellido" class="form-label">
+                    Apellido(s) <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="apellido"
+                    name="apellido"
+                    placeholder="Ej. Gómez"
+                    autocomplete="family-name"
+                    required
+                    data-error="apellido-error"
+                  />
+                  <div id="apellido-error" class="ro-field-error">Ingresá tu apellido.</div>
+                </div>
+
+                <div class="col-8 col-md-8">
+                  <label for="dni" class="form-label">
+                    DNI (sin puntos) <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="dni"
+                    name="dni"
+                    inputmode="numeric"
+                    pattern="[0-9]{7,9}"
+                    placeholder="Ej. 35123456"
+                    required
+                    data-error="dni-error"
+                  />
+                  <div id="dni-error" class="ro-field-error">
+                    Ingresá un DNI válido de 7 a 9 dígitos sin puntos.
+                  </div>
+                </div>
+
+                <div class="col-4 col-md-4">
+                  <label for="edad" class="form-label">
+                    Edad <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="edad"
+                    name="edad"
+                    min="0"
+                    max="120"
+                    placeholder="Ej. 34"
+                    required
+                    aria-describedby="edad-hint"
+                    data-error="edad-error"
+                  />
+                  <div id="edad-error" class="ro-field-error">Ingresá una edad válida.</div>
+                </div>
+
+                <div class="col-12 mt-1" id="edad-hint-wrap">
+                  <div id="edad-hint" class="form-text mt-0">
+                    Si el solicitante es menor de 18 años, se habilitan los datos del tutor.
+                  </div>
+                </div>
+
+                <!-- Bloque condicional: Datos del Tutor (< 18) -->
+                <div class="col-12" id="tutor-section" hidden>
+                  <div class="ro-tutor-box" role="region" aria-labelledby="tutor-heading">
+                    <h3 id="tutor-heading" class="ro-tutor-box__title">
+                      DATOS DEL TUTOR / RESPONSABLE
+                    </h3>
+                    <p class="ro-caption ro-tutor-box__subtitle">
+                      Requerido porque el solicitante es menor de 18 años.
+                    </p>
+
+                    <div class="row g-3">
+                      <div class="col-12 col-md-6">
+                        <label for="tutorNombre" class="form-label">
+                          Nombre(s) del tutor <span class="ro-required" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="tutorNombre"
+                          name="tutorNombre"
+                          placeholder="Ej. Laura"
+                          data-error="tutor-nombre-error"
+                        />
+                        <div id="tutor-nombre-error" class="ro-field-error">
+                          Ingresá el nombre del tutor.
+                        </div>
+                      </div>
+
+                      <div class="col-12 col-md-6">
+                        <label for="tutorApellido" class="form-label">
+                          Apellido(s) del tutor <span class="ro-required" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="tutorApellido"
+                          name="tutorApellido"
+                          placeholder="Ej. Pérez"
+                          data-error="tutor-apellido-error"
+                        />
+                        <div id="tutor-apellido-error" class="ro-field-error">
+                          Ingresá el apellido del tutor.
+                        </div>
+                      </div>
+
+                      <div class="col-6">
+                        <label for="tutorDni" class="form-label">
+                          DNI del tutor <span class="ro-required" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="tutorDni"
+                          name="tutorDni"
+                          inputmode="numeric"
+                          pattern="[0-9]{7,9}"
+                          placeholder="Ej. 27456789"
+                          data-error="tutor-dni-error"
+                        />
+                        <div id="tutor-dni-error" class="ro-field-error">
+                          Ingresá un DNI válido sin puntos.
+                        </div>
+                      </div>
+
+                      <div class="col-6">
+                        <label for="tutorVinculo" class="form-label">
+                          Vínculo <span class="ro-required" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="tutorVinculo"
+                          name="tutorVinculo"
+                          placeholder="Madre / Padre"
+                          data-error="tutor-vinculo-error"
+                        />
+                        <div id="tutor-vinculo-error" class="ro-field-error">
+                          Indicá el vínculo con el solicitante.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label for="telefono" class="form-label">
+                    Teléfono / WhatsApp <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="telefono"
+                    name="telefono"
+                    placeholder="Ej. 11 5555-0000"
+                    autocomplete="tel"
+                    required
+                    aria-describedby="telefono-hint"
+                    data-error="telefono-error"
+                  />
+                  <div id="telefono-hint" class="form-text">El que usaremos para contactarte</div>
+                  <div id="telefono-error" class="ro-field-error">
+                    Ingresá un teléfono o WhatsApp de contacto.
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label for="motivo" class="form-label">
+                    Motivo de la consulta <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    class="form-control"
+                    id="motivo"
+                    name="motivo"
+                    rows="3"
+                    placeholder="Ej. dolor o problemas de sueño"
+                    required
+                    data-error="motivo-error"
+                  ></textarea>
+                  <div id="motivo-error" class="ro-field-error">
+                    Contanos brevemente el motivo de tu consulta.
+                  </div>
+                </div>
+
+                <div class="col-12 pt-1">
+                  <button type="submit" class="ro-btn ro-btn-primary w-100">
+                    Solicitar consulta
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-arrow-up-right" />
+                    </svg>
+                  </button>
+                  <p class="ro-caption ro-form-card__privacy">
+                    Tus datos son confidenciales y se utilizan únicamente para coordinar tu consulta
+                    médica.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="ro-footer" aria-label="Pie de página">
+        <div class="ro-footer__body">
+          <div class="ro-footer__inner">
+            <div class="ro-footer__grid">
+              <div class="ro-footer__brand-col">
+                <a href="#inicio" class="ro-footer__brand" aria-label="RED ORIGEN — Volver al inicio">
+                  <svg
+                    class="ro-footer__logo"
+                    viewBox="0 0 160 34"
+                    fill="none"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      fill="currentColor"
+                      d="M16.879 0.190367C13.5475 0.195978 10.2924 1.18661 7.52512 3.03709C4.7578 4.88756 2.60244 7.51482 1.33142 10.5869C0.0604035 13.6589 -0.269238 17.0379 0.384155 20.2968C1.03755 23.5556 2.64465 26.5482 5.00238 28.8962C7.3601 31.2442 10.3626 32.8424 13.6306 33.4887C16.8985 34.135 20.2851 33.8005 23.3625 32.5273C26.4399 31.2542 29.0699 29.0997 30.9202 26.336C32.7705 23.5723 33.7581 20.3234 33.7581 17C33.748 12.54 31.9656 8.2659 28.8015 5.11483C25.6374 1.96377 21.3499 0.19286 16.879 0.190367ZM16.879 30.6123C14.181 30.6086 11.5447 29.807 9.3032 28.309C7.06171 26.811 5.31569 24.6838 4.2858 22.1961C3.25592 19.7085 2.98839 16.9721 3.51705 14.3328C4.0457 11.6935 5.3468 9.2698 7.25591 7.36798C9.16501 5.46616 11.5964 4.17159 14.2429 3.64789C16.8893 3.12418 19.632 3.39486 22.1243 4.42569C24.6166 5.45653 26.7466 7.20126 28.2451 9.43938C29.7437 11.6775 30.5435 14.3085 30.5435 17C30.5384 20.6119 29.0966 24.0742 26.5346 26.6265C23.9725 29.1788 20.4998 30.6123 16.879 30.6123Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M10.1559 23.7825L12.1377 21.6163C12.1723 21.5765 12.1956 21.5281 12.205 21.4763C12.2144 21.4245 12.2096 21.3711 12.1912 21.3217C12.1727 21.2723 12.1413 21.2289 12.1002 21.1958C12.0591 21.1627 12.0098 21.1413 11.9576 21.1338L5.83181 20.3203L6.27749 16.9243L10.7817 17.5203C10.838 17.5208 10.8933 17.5053 10.941 17.4754C10.9886 17.4456 11.0267 17.4027 11.0507 17.3519C11.0747 17.3011 11.0835 17.2445 11.0762 17.1888C11.0688 17.1331 11.0456 17.0807 11.0093 17.0378L6.86541 12.3081L9.48261 10.0378L14.6317 15.9405C14.6605 15.9718 14.6957 15.9964 14.735 16.0128C14.7743 16.0291 14.8167 16.0367 14.8592 16.0351H14.9541C15.0124 16.0138 15.0627 15.9752 15.0984 15.9245C15.134 15.8737 15.1531 15.8133 15.1532 15.7513V7.17152H18.5954V15.7419C18.594 15.8017 18.6115 15.8605 18.6456 15.9097C18.6797 15.959 18.7285 15.9963 18.785 16.0162C18.8193 16.025 18.8551 16.025 18.8894 16.0162C18.9717 16.0145 19.0501 15.9805 19.1075 15.9216L24.2565 10.0188L26.8547 12.2702L22.7203 17C22.6856 17.0482 22.6669 17.1061 22.6669 17.1655C22.6669 17.2249 22.6856 17.2828 22.7203 17.3311C22.7448 17.3774 22.7817 17.4161 22.8269 17.4428C22.8721 17.4695 22.9238 17.4833 22.9764 17.4824L27.4996 16.9243L27.9547 20.3203L21.81 21.1338C21.7566 21.1398 21.706 21.1608 21.664 21.1942C21.6221 21.2277 21.5905 21.2724 21.5729 21.323C21.5554 21.3732 21.5523 21.4273 21.564 21.4791C21.5757 21.531 21.6018 21.5785 21.6393 21.6163L23.6212 23.7825L21.0704 26.0906L17.0687 21.7582C17.0113 21.6992 16.9329 21.6652 16.8506 21.6636C16.7685 21.6662 16.6905 21.7001 16.6325 21.7582L12.6593 26.0906L10.1559 23.7825Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M81.778 24.0947C80.5785 24.1053 79.3942 23.8261 78.3263 23.2811C77.2652 22.7484 76.3725 21.9332 75.7471 20.9257C75.0731 19.7815 74.7438 18.4679 74.7988 17.1419V16.8108C74.7428 15.4847 75.072 14.1707 75.7471 13.027C76.369 12.0119 77.2622 11.1897 78.3263 10.6526C79.3978 10.1174 80.5797 9.83875 81.778 9.83875C82.9763 9.83875 84.1581 10.1174 85.2297 10.6526C86.2938 11.1897 87.1869 12.0119 87.8089 13.027C88.4839 14.1707 88.8132 15.4847 88.7572 16.8108V17.1419C88.8121 18.4679 88.4829 19.7815 87.8089 20.9257C87.1834 21.9332 86.2908 22.7484 85.2297 23.2811C84.1617 23.8261 82.9775 24.1053 81.778 24.0947ZM81.778 20.85C82.7161 20.876 83.6275 20.5367 84.3193 19.9041C84.6713 19.5643 84.9451 19.1523 85.1219 18.6967C85.2987 18.241 85.3743 17.7525 85.3435 17.2649V16.7257C85.3711 16.2381 85.2922 15.7504 85.1121 15.2963C84.9319 14.8422 84.655 14.4326 84.3004 14.0959C83.5951 13.4856 82.6927 13.1496 81.759 13.1496C80.8253 13.1496 79.923 13.4856 79.2177 14.0959C78.8646 14.4337 78.5887 14.8435 78.4087 15.2973C78.2287 15.7511 78.1488 16.2383 78.1746 16.7257V17.2649C78.1508 17.7506 78.2316 18.2358 78.4116 18.6878C78.5915 19.1397 78.8664 19.548 79.2177 19.8852C79.9113 20.5293 80.8307 20.8758 81.778 20.85Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M89.1365 23.7163V20.4622H91.9149V13.5283H89.4494V10.2743H95.139V12.2229H95.6226C95.8522 11.5185 96.3133 10.912 96.9312 10.5013C97.5768 10.0846 98.3341 9.87343 99.1027 9.89587C99.6998 9.86965 100.296 9.968 100.853 10.1846C101.409 10.4013 101.915 10.7314 102.336 11.154C103.232 12.2254 103.671 13.6041 103.56 14.9946V15.5905L100.023 15.9122V15.5338C100.055 14.8918 99.8525 14.2601 99.4536 13.7554C99.237 13.5244 98.9712 13.345 98.6757 13.2304C98.3803 13.1158 98.0628 13.0689 97.7467 13.0932C97.4074 13.0765 97.0688 13.1387 96.7578 13.275C96.4467 13.4112 96.1717 13.6178 95.9545 13.8783C95.4799 14.5297 95.2484 15.3261 95.3002 16.1297V20.4622H98.3915V23.7163H89.1365Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M104.441 23.7163V20.4622H109.05V13.5283H104.811V10.2743H112.483V20.4622H116.389V23.7163H104.441ZM110.69 8.86478C110.352 8.86943 110.016 8.80561 109.703 8.67716C109.39 8.54872 109.107 8.35832 108.87 8.11748C108.624 7.88169 108.43 7.59782 108.299 7.28365C108.169 6.96949 108.105 6.63181 108.111 6.29178C108.105 5.95033 108.169 5.61118 108.299 5.29546C108.43 4.97973 108.624 4.6942 108.87 4.45663C109.108 4.21753 109.392 4.02827 109.705 3.89995C110.017 3.77163 110.352 3.70682 110.69 3.70932C111.029 3.70522 111.364 3.76929 111.677 3.8977C111.99 4.02612 112.274 4.21622 112.511 4.45663C112.758 4.69315 112.954 4.97849 113.084 5.29447C113.215 5.61044 113.278 5.9501 113.27 6.29178C113.278 6.63212 113.215 6.9705 113.085 7.285C112.954 7.5995 112.759 7.88311 112.511 8.11748C112.275 8.35967 111.992 8.55095 111.678 8.67949C111.365 8.80804 111.029 8.8711 110.69 8.86478Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M120.097 29.1366V25.892H127.067C127.56 25.892 127.797 25.6177 127.797 25.0785V21.7676H127.313C127.006 22.407 126.543 22.9597 125.967 23.3757C125.121 23.9144 124.123 24.1665 123.122 24.0947C122.069 24.1116 121.031 23.8366 120.126 23.3001C119.226 22.7432 118.501 21.9472 118.03 21.0014C117.47 19.8406 117.2 18.5618 117.243 17.2743V16.7919C117.205 15.5097 117.489 14.2384 118.068 13.0932C118.571 12.1239 119.332 11.3121 120.268 10.7472C121.175 10.2024 122.216 9.92069 123.274 9.93371C124.18 9.88847 125.08 10.0983 125.872 10.5391C126.519 10.9611 127.032 11.5583 127.351 12.2608H127.835V10.2743H131.258V27.0271C131.269 27.3052 131.223 27.5826 131.123 27.8426C131.024 28.1027 130.873 28.3401 130.68 28.5407C130.484 28.739 130.248 28.8944 129.989 28.997C129.729 29.0996 129.451 29.1472 129.172 29.1366H120.097ZM124.222 20.85C124.703 20.8691 125.182 20.7882 125.629 20.6123C126.076 20.4364 126.482 20.1694 126.82 19.8284C127.478 19.0998 127.82 18.1403 127.769 17.1608V16.8297C127.82 15.8503 127.478 14.8907 126.82 14.1621C126.118 13.5078 125.193 13.1439 124.232 13.1439C123.271 13.1439 122.345 13.5078 121.643 14.1621C121.301 14.516 121.035 14.9362 120.862 15.3967C120.689 15.8572 120.613 16.3481 120.638 16.8392V17.1703C120.614 17.6627 120.69 18.1548 120.863 18.6167C121.036 19.0785 121.301 19.5005 121.643 19.8568C121.983 20.1884 122.387 20.4475 122.83 20.6183C123.273 20.7891 123.747 20.8679 124.222 20.85Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M139.489 24.0947C138.25 24.1185 137.026 23.8254 135.933 23.2433C134.903 22.6813 134.062 21.8292 133.515 20.7933C132.902 19.6043 132.602 18.2796 132.643 16.9432V16.7824C132.62 15.5169 132.948 14.2698 133.591 13.1783C134.185 12.1714 135.036 11.3391 136.056 10.7662C137.094 10.1797 138.269 9.87929 139.461 9.89587C140.492 9.86843 141.516 10.0721 142.457 10.4918C143.242 10.854 143.941 11.3798 144.505 12.0337C145.025 12.6473 145.43 13.349 145.7 14.1054C145.931 14.8041 146.043 15.5362 146.032 16.2716V18.0878H136.17C136.185 18.4699 136.283 18.8442 136.458 19.1842C136.634 19.5242 136.882 19.8216 137.185 20.0554C137.819 20.5707 138.615 20.8455 139.432 20.8311C140.121 20.8691 140.806 20.7081 141.405 20.3676C141.813 20.109 142.141 19.7422 142.353 19.3081L145.302 21.0014C145.065 21.5194 144.744 21.9955 144.354 22.4109C143.816 22.9501 143.169 23.3692 142.457 23.6406C141.509 23.9926 140.499 24.1471 139.489 24.0947ZM136.227 15.1838H142.59C142.532 14.8661 142.412 14.563 142.236 14.2919C142.06 14.0208 141.832 13.787 141.566 13.604C140.932 13.1679 140.173 12.9488 139.404 12.9797C138.645 12.9532 137.901 13.1906 137.299 13.6513C136.786 14.0343 136.41 14.5716 136.227 15.1838Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M147.445 23.7163V10.2743H150.868V12.2797H151.361C151.649 11.5451 152.173 10.9264 152.85 10.5202C153.583 10.0931 154.42 9.87698 155.268 9.89587C156.096 9.88165 156.914 10.0735 157.648 10.454C158.386 10.8407 158.985 11.4453 159.365 12.1851C159.823 13.1232 160.041 14.1599 160 15.2027V23.7163H156.577V16.073C156.625 15.261 156.379 14.4587 155.885 13.8121C155.636 13.531 155.327 13.31 154.98 13.1657C154.634 13.0215 154.259 12.9579 153.884 12.9797C153.453 12.9532 153.021 13.0325 152.628 13.2106C152.235 13.3887 151.891 13.6602 151.627 14.0013C151.087 14.8043 150.821 15.7598 150.868 16.7257V23.7163H147.445Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M45.5734 23.6974H43.9614V19.2135C43.9794 18.9392 43.8987 18.6675 43.7338 18.4473C43.6252 18.3498 43.4975 18.2759 43.3587 18.2303C43.2199 18.1847 43.0732 18.1684 42.9278 18.1824H38.7364V23.6974H37.1244V10.2932H41.9226C42.5399 10.2816 43.154 10.3842 43.7338 10.5959C44.2081 10.7697 44.6409 11.0403 45.0044 11.3905C45.3429 11.7138 45.6052 12.1079 45.7725 12.5445C45.9462 12.9878 46.0362 13.4592 46.038 13.9351V14.5027C46.0302 15.0284 45.8865 15.5432 45.6208 15.9973C45.3303 16.5099 44.8812 16.9148 44.3407 17.1514V17.3784C44.7024 17.4138 45.0392 17.5784 45.2889 17.8419C45.5223 18.1331 45.6374 18.5011 45.6113 18.873L45.5734 23.6974ZM38.7364 16.6878H41.7235C42.4491 16.7472 43.1713 16.5385 43.7527 16.1013C43.9818 15.8814 44.1599 15.6143 44.2745 15.3185C44.3892 15.0228 44.4376 14.7056 44.4165 14.3892V14.0486C44.4279 13.7446 44.3746 13.4416 44.2602 13.1595C44.1458 12.8775 43.9728 12.6228 43.7527 12.4121C43.1825 11.9505 42.4553 11.7268 41.7235 11.7878H38.7364V16.6878Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M47.4604 10.2932H55.5965V11.7878H49.0725V16.2716H55.4827V17.7568H49.0725V22.2406H55.7103V23.7352H47.4604V10.2932Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M57.1327 10.2932H61.5421C62.1998 10.2348 62.8626 10.3103 63.4902 10.5152C64.1178 10.7201 64.6971 11.0501 65.1929 11.4851C66.0523 12.5505 66.4636 13.907 66.3403 15.2689V18.7216C66.4636 20.0836 66.0523 21.4401 65.1929 22.5055C64.6971 22.9405 64.1178 23.2704 63.4902 23.4753C62.8626 23.6802 62.1998 23.7558 61.5421 23.6974H57.1327V22.1838H58.2801V11.7783H57.1327V10.2932ZM61.3145 22.2028C61.8286 22.2115 62.3417 22.1542 62.8412 22.0325C63.2411 21.9343 63.6076 21.7319 63.9033 21.446C64.2044 21.141 64.4202 20.7627 64.5291 20.3487C64.6748 19.7803 64.7418 19.1947 64.7283 18.6081V15.3919C64.7423 14.8022 64.6753 14.2134 64.5291 13.6419C64.4202 13.2278 64.2044 12.8495 63.9033 12.5445C63.6076 12.2586 63.2411 12.0562 62.8412 11.9581C62.3417 11.8363 61.8286 11.7791 61.3145 11.7878H59.8921V22.1933L61.3145 22.2028Z"
+                    />
+                    <path
+                      fill="currentColor"
+                      d="M72.2385 15.3162H68.8722V18.6743H72.2385V15.3162Z"
+                    />
+                  </svg>
+                </a>
+                <p class="ro-body-md ro-footer__subtitle">Asociación civil cannábica</p>
+              </div>
+
+              <div class="ro-footer__col">
+                <ul class="ro-footer__contact" aria-label="Contacto y redes">
+                  <li class="ro-footer__contact-item ro-body-md">
+                    <i class="bi bi-geo-alt ro-footer__icon" aria-hidden="true"></i>
+                    <span>Pergamino, Buenos Aires, ARG.</span>
+                  </li>
+                  <li>
+                    <a
+                      href="https://redorigen.com.ar"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ro-footer__link"
+                    >
+                      <i class="bi bi-globe ro-footer__icon" aria-hidden="true"></i>
+                      <span>redorigen.com.ar</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.instagram.com/cooperativa.origen/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ro-footer__link"
+                    >
+                      <i class="bi bi-instagram ro-footer__icon" aria-hidden="true"></i>
+                      <span>cooperativa.origen</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://wa.me/5492477312071"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ro-footer__link"
+                    >
+                      <i class="bi bi-whatsapp ro-footer__icon" aria-hidden="true"></i>
+                      <span>2477 31 2071</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <nav class="ro-footer__col" aria-label="Navegación del pie de página">
+                <ul class="ro-footer__links">
+                  <li>
+                    <a class="ro-footer__link" href="#como-funciona">
+                      Cómo funciona
+                      <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                        <use href="#ro-icon-arrow-right" />
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="ro-footer__link" href="#profesionales">
+                      Profesionales
+                      <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                        <use href="#ro-icon-arrow-right" />
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="ro-footer__link" href="#horarios">
+                      Horarios
+                      <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                        <use href="#ro-icon-arrow-right" />
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="ro-footer__link" href="#formulario">
+                      Formulario
+                      <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                        <use href="#ro-icon-arrow-right" />
+                      </svg>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="ro-footer__bottom">
+              <p class="ro-body-sm ro-footer__privacy">
+                <strong class="ro-footer__privacy-lead">Confidencialidad médica garantizada.</strong>
+                Tus datos se utilizan únicamente para coordinar tu consulta y no se comparten con
+                terceros.
+              </p>
+              <p class="ro-body-sm ro-footer__copy">© 2026 RED ORIGEN. Todos los derechos reservados.</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 06 / PANTALLA DE CONFIRMACIÓN -->
+    <section
+      id="confirmation-screen"
+      class="ro-confirmation-screen"
+      aria-labelledby="confirmation-heading"
+      hidden
+    >
+      <div class="ro-alert-success" role="status">
+        <div class="ro-alert-success__icon" aria-hidden="true">✓</div>
+        <div>
+          <h1
+            id="confirmation-heading"
+            tabindex="-1"
+            class="ro-heading-sm ro-confirmation-screen__title"
+          >
+            RECIBIMOS TU SOLICITUD EXITOSAMENTE
+          </h1>
+          <p class="ro-body-sm ro-confirmation-screen__desc">
+            En breve uno de nuestros asesores se pondrá en contacto para realizar el pago y agendar
+            tu consulta.
+          </p>
+        </div>
+      </div>
+
+      <p class="ro-body-md ro-confirmation-screen__note">
+        Si querés ahorrar tiempo podés realizar el pago cuando quieras, solo tenés que enviarnos el
+        comprobante por WhatsApp.
+      </p>
+
+      <div id="payment-details-panel" class="ro-payment-panel" hidden>
+        <div class="ro-payment-panel__row">
+          <span class="ro-label-sm text-uppercase">Alias</span>
+          <span class="ro-body-sm font-monospace">RED.ORIGEN.CONSULTAS</span>
+        </div>
+        <div class="ro-payment-panel__row">
+          <span class="ro-label-sm text-uppercase">Titular</span>
+          <span class="ro-body-sm">RED ORIGEN Salud</span>
+        </div>
+        <div class="ro-payment-panel__row">
+          <span class="ro-label-sm text-uppercase">Comprobante</span>
+          <a
+            href="https://wa.me/5491155550000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ro-btn-link-light ro-body-sm"
+          >
+            Enviar por WhatsApp
+            <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+              <use href="#ro-icon-arrow-up-right" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ro-confirmation-screen__links">
+        <button
+          type="button"
+          id="btn-toggle-payment"
+          class="ro-confirmation-screen__pay-link"
+          aria-expanded="false"
+          aria-controls="payment-details-panel"
+        >
+          Ver datos de pago
+          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+            <use href="#ro-icon-arrow-right" />
+          </svg>
+        </button>
+
+        <button type="button" id="btn-back-home" class="ro-confirmation-screen__home-link">
+          Inicio
+          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+            <use href="#ro-icon-arrow-return" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <div id="v2-scene-veil" class="v2-scene-veil" aria-hidden="true"></div>
+
+    <div id="v2-outro-overlay" class="v2-outro" aria-hidden="true">
+      <img
+        src="./static/assets/logo-red-origen.svg"
+        alt="RED ORIGEN"
+        class="v2-outro__logo"
+        width="280"
+        height="60"
+      />
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="./static/js/stat-bento.js"></script>
+    <script src="./static/js/intake-medico.js"></script>
+    <script id="v2-promo-script">
+      (function () {
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        // Registro preciso de eventos de sonido UI (sincronizados al ms en el render MP4)
+        window.__V2_SFX_EVENTS__ = [];
+        window.__V2_START_TIME__ = performance.now();
+        function emitSfx(type) {
+          window.__V2_SFX_EVENTS__.push({
+            t: Math.max(0, performance.now() - window.__V2_START_TIME__),
+            type,
+          });
+        }
+
+        function smoothScrollToElement(targetEl, durationMs = 1100) {
+          return new Promise((resolve) => {
+            if (!targetEl) {
+              resolve();
+              return;
+            }
+            const navbar = document.querySelector('.ro-navbar');
+            const navHeight = navbar ? navbar.getBoundingClientRect().height : 0;
+            const startY = window.scrollY;
+            const destY = Math.max(
+              0,
+              targetEl.getBoundingClientRect().top + window.scrollY - navHeight
+            );
+            const delta = destY - startY;
+            const startTime = performance.now();
+
+            const prevBehavior = document.documentElement.style.scrollBehavior;
+            document.documentElement.style.scrollBehavior = 'auto';
+
+            function easeInOutCubic(t) {
+              return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            function step(now) {
+              const elapsed = now - startTime;
+              const progress = Math.min(1, elapsed / durationMs);
+              window.scrollTo(0, startY + delta * easeInOutCubic(progress));
+              if (progress < 1) {
+                requestAnimationFrame(step);
+              } else {
+                document.documentElement.style.scrollBehavior = prevBehavior;
+                resolve();
+              }
+            }
+
+            requestAnimationFrame(step);
+          });
+        }
+
+        function typeHeadline() {
+          return new Promise((resolve) => {
+            const topSpan = document.querySelector('.ro-hero__headline-top');
+            const accentSpan = document.querySelector('.ro-hero__headline-accent');
+            if (!topSpan || !accentSpan) {
+              resolve();
+              return;
+            }
+
+            topSpan.innerHTML = '';
+            accentSpan.textContent = '';
+
+            const caret = document.createElement('span');
+            caret.className = 'v2-caret';
+            caret.setAttribute('aria-hidden', 'true');
+
+            const lines = [
+              { el: topSpan, text: 'ACCEDÉ A UNA', addBr: true },
+              { el: topSpan, text: 'CONSULTA DE CANNABIS', addBr: false },
+              { el: accentSpan, text: 'DESDE TU CASA.', addBr: false },
+            ];
+
+            let lineIdx = 0;
+            let charIdx = 0;
+            let currentTextNode = null;
+
+            function tick() {
+              const current = lines[lineIdx];
+              if (!current) {
+                setTimeout(() => {
+                  caret.remove();
+                  resolve();
+                }, 320);
+                return;
+              }
+
+              if (charIdx === 0) {
+                currentTextNode = document.createTextNode('');
+                current.el.appendChild(currentTextNode);
+                current.el.appendChild(caret);
+              }
+
+              if (charIdx < current.text.length) {
+                const ch = current.text[charIdx];
+                currentTextNode.nodeValue += ch;
+                if (ch !== ' ' && charIdx % 2 === 0) emitSfx('key');
+                charIdx += 1;
+                setTimeout(tick, 45);
+              } else {
+                if (current.addBr) {
+                  current.el.insertBefore(document.createElement('br'), caret);
+                }
+                lineIdx += 1;
+                charIdx = 0;
+                setTimeout(tick, 120);
+              }
+            }
+
+            tick();
+          });
+        }
+
+        function showTapIndicator(el) {
+          const rect = el.getBoundingClientRect();
+          const x = rect.left + rect.width / 2;
+          const y = rect.top + rect.height / 2;
+
+          const ripple = document.createElement('div');
+          ripple.className = 'v2-tap-indicator';
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          document.body.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 560);
+        }
+
+        async function runHeroSequence() {
+          const hero = document.getElementById('inicio');
+          const howLink = document.getElementById('v2-hero-how-link');
+          const comoFunciona = document.getElementById('como-funciona');
+          if (!hero || !howLink) return;
+
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+
+          window.scrollTo(0, 0);
+          window.__V2_START_TIME__ = performance.now();
+          window.__V2_SFX_EVENTS__ = [];
+
+          // 1. Pantalla azul inicial (fondo --color-secondary-950)
+          await wait(500);
+
+          // 2. Ingresa la imagen del hero
+          emitSfx('mediaIn');
+          hero.classList.add('is-media-in');
+          await wait(1100);
+
+          // 3. Tipeo del título principal
+          await typeHeadline();
+
+          // 4. Aparece el link "¿Cómo funciona?"
+          emitSfx('pop');
+          howLink.classList.add('is-visible');
+          await wait(700);
+
+          // 5. Tap / click sobre "¿Cómo funciona?" y desplazamiento a la sección
+          emitSfx('tap');
+          showTapIndicator(howLink);
+          howLink.classList.add('is-pressed');
+          await wait(240);
+          howLink.classList.remove('is-pressed');
+          await wait(120);
+          await smoothScrollToElement(comoFunciona, 1100);
+          await runComoFuncionaSequence();
+
+          const motivosSection = document.getElementById('motivos-consulta');
+          await smoothScrollToElement(motivosSection, 1150);
+          await runMotivosSequence();
+
+          // Cambio de tema Claro -> Oscuro: disolución editorial
+          const profesionalesSection = document.getElementById('profesionales');
+          await dissolveToSection(profesionalesSection, '#192F2E');
+          await runProfesionalesSequence();
+
+          // Transición editorial hacia Formulario (fondo oscuro teal)
+          const formularioSection = document.getElementById('formulario');
+          await dissolveToSection(formularioSection, '#275E5D');
+          await runFormularioSequence();
+
+          await runOutroSequence();
+
+          window.__V2_PROMO_DONE__ = true;
+        }
+
+        async function dissolveToSection(targetEl, veilColor) {
+          const veil = document.getElementById('v2-scene-veil');
+          if (!veil || !targetEl) {
+            await smoothScrollToElement(targetEl, 950);
+            return;
+          }
+
+          emitSfx('whoosh');
+          veil.style.backgroundColor = veilColor;
+          veil.classList.add('is-active');
+          await wait(660);
+
+          const destY = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY);
+          window.scrollTo({ top: destY, behavior: 'instant' });
+          await wait(120);
+
+          veil.classList.remove('is-active');
+          await wait(450);
+        }
+
+        function animateCountUp(cell, durationMs = 820) {
+          const valueEl = cell.querySelector('.ro-stat-cell__value');
+          if (!valueEl || !valueEl.firstChild || valueEl.firstChild.nodeType !== Node.TEXT_NODE) {
+            return;
+          }
+          const targetVal = parseInt(valueEl.firstChild.nodeValue, 10);
+          if (Number.isNaN(targetVal)) return;
+
+          const textNode = valueEl.firstChild;
+          textNode.nodeValue = '0';
+          const startTime = performance.now();
+
+          function easeOutExpo(t) {
+            return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+          }
+
+          function step(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / durationMs);
+            const current = Math.round(targetVal * easeOutExpo(progress));
+            textNode.nodeValue = String(current);
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              textNode.nodeValue = String(targetVal);
+            }
+          }
+
+          requestAnimationFrame(step);
+        }
+
+        async function runOutroSequence() {
+          const outro = document.getElementById('v2-outro-overlay');
+          if (!outro) return;
+
+          // Disolver hacia Brand Secondary (#339999)
+          emitSfx('outro');
+          outro.classList.add('is-visible');
+          await wait(550);
+
+          // Aparece el logo principal de RED ORIGEN centrado con zoom in
+          outro.classList.add('is-logo-in');
+          await wait(1900);
+        }
+
+        async function typeIntoField(el, text, charDelay = 30) {
+          if (!el) return;
+          el.focus({ preventScroll: true });
+          el.value = '';
+          for (let i = 0; i < text.length; i += 1) {
+            el.value += text[i];
+            if (text[i] !== ' ' && i % 2 === 0) emitSfx('key');
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            await wait(charDelay);
+          }
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+          el.blur();
+        }
+
+        async function smoothScrollToY(destY, durationMs = 700) {
+          return new Promise((resolve) => {
+            const startY = window.scrollY;
+            const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            const targetY = Math.min(Math.max(0, destY), maxY);
+            const delta = targetY - startY;
+            const startTime = performance.now();
+
+            const prevBehavior = document.documentElement.style.scrollBehavior;
+            document.documentElement.style.scrollBehavior = 'auto';
+
+            function easeInOutCubic(t) {
+              return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            function step(now) {
+              const elapsed = now - startTime;
+              const progress = Math.min(1, elapsed / durationMs);
+              window.scrollTo(0, startY + delta * easeInOutCubic(progress));
+              if (progress < 1) {
+                requestAnimationFrame(step);
+              } else {
+                document.documentElement.style.scrollBehavior = prevBehavior;
+                resolve();
+              }
+            }
+
+            requestAnimationFrame(step);
+          });
+        }
+
+        async function runFormularioSequence() {
+          const title = document.getElementById('formulario-heading');
+          const intro = document.querySelector('#formulario .ro-formulario__intro');
+          const card = document.querySelector('#formulario .ro-form-card');
+          const form = document.getElementById('consulta-form');
+          const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+          if (!form || !submitBtn) return;
+
+          // 1. Título "SOLICITÁ UNA CONSULTA"
+          await wait(200);
+          if (title) title.classList.add('is-visible');
+          await wait(420);
+
+          // 2. Bajada corta
+          if (intro) intro.classList.add('is-visible');
+          await wait(500);
+
+          // 3. Aparece el formulario
+          if (card) card.classList.add('is-visible');
+          await wait(550);
+
+          // 4. Llenado del formulario
+          const profesionalSelect = document.getElementById('profesional');
+          if (profesionalSelect) {
+            profesionalSelect.focus({ preventScroll: true });
+            await wait(260);
+            profesionalSelect.value = 'florencia-ferrari';
+            profesionalSelect.dispatchEvent(new Event('change', { bubbles: true }));
+            await wait(260);
+            profesionalSelect.blur();
+          }
+
+          await typeIntoField(document.getElementById('nombre'), 'María Laura', 32);
+          await wait(120);
+          await typeIntoField(document.getElementById('apellido'), 'Gómez', 34);
+          await wait(120);
+          await typeIntoField(document.getElementById('dni'), '35123456', 28);
+          await wait(120);
+          await typeIntoField(document.getElementById('edad'), '34', 45);
+          await wait(160);
+
+          const telefonoEl = document.getElementById('telefono');
+          if (telefonoEl) {
+            const telY = telefonoEl.getBoundingClientRect().top + window.scrollY - 220;
+            await smoothScrollToY(telY, 650);
+          }
+
+          await typeIntoField(telefonoEl, '11 5555-0000', 28);
+          await wait(120);
+          await typeIntoField(
+            document.getElementById('motivo'),
+            'Dolor crónico y problemas de sueño',
+            22
+          );
+          await wait(220);
+
+          // Encuadrar el botón "Solicitar consulta"
+          const btnY = submitBtn.getBoundingClientRect().top + window.scrollY - (window.innerHeight - 180);
+          await smoothScrollToY(btnY, 600);
+          await wait(350);
+
+          // 5. Tap/click en "Solicitar consulta" + estado de carga
+          emitSfx('tap');
+          showTapIndicator(submitBtn);
+          submitBtn.classList.add('is-pressed');
+          await wait(220);
+          submitBtn.classList.remove('is-pressed');
+
+          const originalBtnHtml = submitBtn.innerHTML;
+          submitBtn.classList.add('is-loading');
+          submitBtn.innerHTML = '<span class="v2-spinner" aria-hidden="true"></span><span>Enviando...</span>';
+          await wait(1200);
+
+          // 6. Enviar y mostrar pantalla de confirmación
+          submitBtn.classList.remove('is-loading');
+          submitBtn.innerHTML = originalBtnHtml;
+          emitSfx('confirm');
+          form.requestSubmit();
+
+          await wait(2400);
+        }
+
+        async function runProfesionalesSequence() {
+          const header = document.querySelector('#profesionales .ro-profesionales__header');
+          const carousel = document.querySelector('#profesionales .v2-pro-carousel');
+          const track = document.querySelector('#profesionales .pro-grid');
+          const cards = Array.from(document.querySelectorAll('#profesionales .pro-grid > li'));
+          const dotsWrap = document.querySelector('#profesionales .v2-pro-dots');
+          const dots = Array.from(document.querySelectorAll('#profesionales .v2-pro-dot'));
+          if (!carousel || !track || !cards.length) return;
+
+          function goToCard(index) {
+            const card = cards[index];
+            const carouselWidth = carousel.clientWidth;
+            const offset = card.offsetLeft - (carouselWidth - card.offsetWidth) / 2;
+            track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+
+            cards.forEach((el, idx) => el.classList.toggle('is-active', idx === index));
+            dots.forEach((el, idx) => el.classList.toggle('is-active', idx === index));
+          }
+
+          // Posicionar en la primera tarjeta antes de mostrar
+          const prevTransition = track.style.transition;
+          track.style.transition = 'none';
+          goToCard(0);
+          track.offsetHeight;
+          track.style.transition = prevTransition;
+
+          // 1. Título "CONOCÉ AL EQUIPO MÉDICO"
+          await wait(200);
+          if (header) header.classList.add('is-visible');
+          await wait(500);
+
+          // 2. Aparece el carrusel con la primera tarjeta
+          carousel.classList.add('is-visible');
+          if (dotsWrap) dotsWrap.classList.add('is-visible');
+          await wait(1450);
+
+          // 3. Navega entre las tarjetas siguientes
+          for (let i = 1; i < cards.length; i += 1) {
+            emitSfx('whoosh');
+            goToCard(i);
+            await wait(1600);
+          }
+        }
+
+        async function runMotivosSequence() {
+          const title = document.getElementById('motivos-heading');
+          const intro = document.querySelector('#motivos-consulta .ro-motivos__intro');
+          const cells = Array.from(document.querySelectorAll('#motivos-bento-root .ro-stat-cell'));
+          const source = document.querySelector('#motivos-bento-root .ro-stat-bento__source');
+
+          // Reiniciar números en 0 antes de revelar
+          cells.forEach((cell) => {
+            const valueEl = cell.querySelector('.ro-stat-cell__value');
+            if (valueEl && valueEl.firstChild && valueEl.firstChild.nodeType === Node.TEXT_NODE) {
+              cell.dataset.targetVal = valueEl.firstChild.nodeValue;
+              valueEl.firstChild.nodeValue = '0';
+            }
+          });
+
+          await wait(220);
+          if (title) title.classList.add('is-visible');
+          await wait(480);
+
+          if (intro) intro.classList.add('is-visible');
+          await wait(550);
+
+          for (const cell of cells) {
+            const valueEl = cell.querySelector('.ro-stat-cell__value');
+            if (valueEl && valueEl.firstChild && cell.dataset.targetVal) {
+              valueEl.firstChild.nodeValue = cell.dataset.targetVal;
+            }
+            emitSfx('pop');
+            cell.classList.add('is-visible');
+            animateCountUp(cell, 820);
+            await wait(360);
+          }
+
+          if (source) {
+            await wait(160);
+            source.classList.add('is-visible');
+          }
+
+          await wait(1100);
+        }
+
+        async function runComoFuncionaSequence() {
+          const heading = document.getElementById('como-funciona-heading');
+          const grid = document.querySelector('#como-funciona .ro-steps-grid');
+          const steps = Array.from(document.querySelectorAll('#como-funciona .ro-step-item'));
+          if (!heading || !grid || !steps.length) return;
+
+          // Título de la sección
+          await wait(200);
+          heading.classList.add('is-visible');
+          await wait(600);
+
+          // Mostrar cada paso de a uno con tiempo cómodo de lectura (~2,5 s)
+          for (let i = 0; i < steps.length; i += 1) {
+            steps.forEach((step, idx) => {
+              if (idx < i) {
+                step.classList.remove('is-active');
+                step.classList.add('is-revealed');
+              }
+            });
+
+            emitSfx('pop');
+            steps[i].classList.add('is-revealed', 'is-active');
+            await wait(2500);
+          }
+
+          // Cierre con los 3 pasos visibles juntos + líneas conectoras
+          emitSfx('stepComplete');
+          steps.forEach((step) => step.classList.remove('is-active'));
+          grid.classList.add('is-complete');
+          await wait(1200);
+        }
+
+        window.addEventListener('load', () => {
+          runHeroSequence();
+        });
+      })();
+    </script>
+  </body>
+</html>
