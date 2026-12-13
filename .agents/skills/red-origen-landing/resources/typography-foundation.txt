@@ -1,0 +1,84 @@
+TYPOGRAPHY FOUNDATION
+Design System
+
+1. FONT FAMILIES
+
+font-display
+Family: Space Grotesk
+Usage: Display, Headings, Subheadings
+
+font-sans
+Family: Geist Sans
+Usage: Body, Label, Caption, Overline
+
+font-mono
+Family: Geist Mono
+Usage: Numeric, Code
+
+
+2. FONT SIZES
+
+Base unit: 1rem = 16px
+Responsive behavior: use clamp() for fluid sizing between mobile and desktop.
+Reference scale: Tailwind CSS text-xs through text-9xl.
+
+BASE TAILWIND SCALE
+
+text-xs    0.75rem    12px
+text-sm    0.875rem   14px
+text-base  1rem       16px
+text-lg    1.125rem   18px
+text-xl    1.25rem    20px
+text-2xl   1.5rem     24px
+text-3xl   1.875rem   30px
+text-4xl   2.25rem    36px
+text-5xl   3rem       48px
+text-6xl   3.75rem   60px
+text-7xl   4.5rem     72px
+text-8xl   6rem       96px
+text-9xl   8rem       128px
+
+
+SEMANTIC TYPOGRAPHY SCALE
+
+Role             Token             Mobile       Desktop
+Display          display-xl        3.75rem      8rem
+Display          display-lg        3rem         5rem
+Display          display-md        2.5rem       3.75rem
+Display          display-sm        2rem         3rem
+
+Heading          heading-xl        2rem         2.5rem
+Heading          heading-lg        1.75rem      2.25rem
+Heading          heading-md        1.5rem       1.875rem
+Heading          heading-sm        1.25rem      1.5rem
+
+Subheading       subheading-xl     1.75rem      2.5rem
+Subheading       subheading-lg     1.5rem       2rem
+Subheading       subheading-md     1.25rem      1.5rem
+
+Body             body-lg           1.125rem     1.25rem
+Body             body-md           1rem         1rem
+Body             body-sm           0.875rem     0.875rem
+
+Label            label-lg          1rem         1rem
+Label            label-md          0.875rem     0.875rem
+Label            label-sm          0.75rem      0.75rem
+
+Caption          caption           0.75rem      0.75rem
+Overline         overline          0.625rem     0.625rem
+
+Numeric          numeric-lg        1.875rem     2.25rem
+Numeric          numeric-md        1.25rem      1.5rem
+Numeric          numeric-sm        0.875rem     1rem
+
+Code             code-lg           1rem         1rem
+Code             code-md           0.875rem     0.875rem
+Code             code-sm           0.75rem      0.75rem
+
+
+3. FONT WEIGHTS
+
+font-light      300
+font-regular    400
+font-medium     500
+font-bold       700

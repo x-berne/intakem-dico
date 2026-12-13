@@ -1,0 +1,302 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Components / Pro Card
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --pro-bg: var(--color-secondary-950);
+  --pro-card: var(--color-secondary-900);
+  --pro-border: var(--color-secondary-600);
+  --pro-text: var(--color-secondary-50);
+  --pro-text-2: var(--color-secondary-200);
+  --pro-accent: var(--color-secondary-500);
+  --pro-accent-hover: var(--color-secondary-400);
+  --pro-accent-active: var(--color-secondary-700);
+  --pro-glass: color-mix(in srgb, var(--color-secondary-950) 72%, transparent);
+  --pro-photo-tint: color-mix(in srgb, var(--color-secondary-500) 62%, transparent);
+  --pro-ring: var(--color-secondary-300);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .pro-grid:not([data-theme="dark"] *),
+  [data-theme="light"] {
+    --pro-bg: var(--color-secondary-100);
+    --pro-card: var(--color-base-white);
+    --pro-border: var(--color-secondary-200);
+    --pro-text: var(--color-secondary-950);
+    --pro-text-2: var(--color-secondary-800);
+    --pro-accent: var(--color-secondary-600);
+    --pro-accent-hover: var(--color-secondary-700);
+    --pro-accent-active: var(--color-secondary-800);
+    --ro-tag-bg: var(--color-secondary-100);
+    --ro-tag-border: var(--color-secondary-300);
+    --ro-tag-color: var(--color-secondary-900);
+    --pro-glass: color-mix(in srgb, var(--color-base-white) 82%, transparent);
+    --pro-photo-tint: color-mix(in srgb, var(--color-secondary-400) 55%, transparent);
+    --pro-ring: var(--color-secondary-600);
+  }
+}
+
+/* Grilla responsive mobile-first (1 -> 2 -> 4 columnas, preparada para 1 a 6 tarjetas) */
+.pro-grid {
+  --ro-tag-bg: var(--color-secondary-800);
+  --ro-tag-border: var(--color-secondary-700);
+  --ro-tag-color: var(--color-secondary-200);
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 var(--spacing-xl);
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-xl);
+}
+
+.pro-grid > li {
+  min-width: 0;
+  display: flex;
+}
+
+@media (min-width: 640px) {
+  .pro-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (min-width: 992px) {
+  .pro-grid {
+    padding: 0 var(--spacing-md);
+  }
+}
+
+@media (min-width: 1100px) {
+  .pro-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Cuando hay una sola tarjeta, se centra automáticamente hasta sumar más */
+.pro-grid:has(> li:only-child) {
+  grid-template-columns: minmax(0, 360px);
+  justify-content: center;
+}
+
+/* Tarjeta de profesional */
+.pro {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--pro-card);
+  border: 1px solid var(--pro-border);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Zona superior: foto 4:5 + degradado corto + nombre y matrícula en el borde */
+.pro__media {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* 1. Foto de fondo a sangre con velo teal en multiply */
+.pro__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.pro__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--pro-photo-tint);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.pro__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pro-photo-pos, 50% 25%);
+  display: block;
+}
+
+/* Degradado corto en el borde inferior de la foto para fundir nombre y matrícula */
+.pro__fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 48%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    var(--pro-card) 0%,
+    color-mix(in srgb, var(--pro-card) 82%, transparent) 38%,
+    transparent 100%
+  );
+}
+
+/* 2. Pastilla "Ver horarios →" (preparada para uso futuro) */
+.pro__hours {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--pro-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in srgb, var(--pro-border) 65%, transparent);
+  color: var(--pro-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  text-decoration: none;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard),
+    border-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.pro__hours:hover {
+  border-color: var(--pro-ring);
+  color: var(--pro-text);
+}
+
+.pro__hours:focus-visible {
+  outline: 2px solid var(--pro-ring);
+  outline-offset: 3px;
+}
+
+/* 3 y 4. Nombre + Matrícula fundidos en el borde inferior de la foto */
+.pro__head {
+  position: relative;
+  z-index: 2;
+  padding: 16px 16px 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+/* Bloque sólido inferior: etiquetas + bio */
+.pro__body {
+  background-color: var(--pro-card);
+  padding: 8px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.pro__name {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-medium);
+  font-size: 24px;
+  line-height: var(--leading-none);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--pro-text);
+  margin: 0;
+}
+
+.pro__mp {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: var(--leading-tight);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--pro-text-2);
+  white-space: nowrap;
+}
+
+/* 5. Etiquetas (layout de lista; estilo visual provisto por .ro-tag) */
+.pro__tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 6. Bio corta (máx. 3 líneas con elipsis, texto completo en el DOM) */
+.pro__bio {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-normal);
+  color: var(--pro-text-2);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 7. Footer acoplado a sangre: botón "Solicitar consulta ↗" */
+.pro__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--pro-border);
+  background-color: var(--pro-accent);
+  color: var(--color-base-white);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.pro__cta:hover {
+  background-color: var(--pro-accent-hover);
+  color: var(--color-base-white);
+}
+
+.pro__cta:active {
+  background-color: var(--pro-accent-active);
+  color: var(--color-base-white);
+}
+
+.pro__cta:focus-visible {
+  outline: 2px solid var(--pro-ring);
+  outline-offset: -3px;
+}
+
+.pro__cta:disabled,
+.pro__cta[aria-disabled="true"] {
+  opacity: var(--opacity-disabled);
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+@media (min-width: 992px) {
+  .pro__cta {
+    min-height: 42px;
+    padding: 10px 14px;
+    font-size: var(--text-label-md);
+  }
+}

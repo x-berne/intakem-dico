@@ -1,0 +1,229 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Components / Public Footer
+   ========================================================================== */
+
+.ro-footer {
+  color: var(--color-secondary-700);
+}
+
+/* Banda superior oscura */
+.ro-footer__top {
+  background-color: var(--color-secondary-950);
+  background-image: linear-gradient(
+    90deg,
+    var(--color-secondary-950) 0%,
+    var(--color-secondary-900) 50%,
+    var(--color-secondary-950) 100%
+  );
+  color: var(--color-secondary-500);
+  padding: 14px 16px;
+}
+
+.ro-footer__top-inner {
+  max-width: var(--container-desktop);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ro-footer__brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ro-footer__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ro-footer__title {
+  font-family: var(--font-display);
+  font-size: var(--text-heading-lg);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  color: var(--color-secondary-800);
+}
+
+.ro-footer__subtitle {
+  color: var(--color-secondary-700);
+  line-height: var(--leading-tight);
+}
+
+.ro-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.ro-footer__brand:focus-visible {
+  outline: 2px solid var(--color-border-active);
+  outline-offset: 4px;
+  border-radius: var(--radius-full);
+}
+
+.ro-footer__emblem {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+/* Banda principal clara */
+.ro-footer__body {
+  background-color: var(--color-secondary-50);
+  padding: 40px 16px 28px;
+}
+
+.ro-footer__inner {
+  max-width: var(--container-desktop);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.ro-footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+/* Columna contacto y redes */
+.ro-footer__contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ro-footer__contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-secondary-700);
+}
+
+/* Columna navegación */
+.ro-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ro-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ro-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-secondary-700);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-md);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+  text-decoration: none;
+  transition: color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.ro-footer__col .ro-footer__link {
+  gap: 6px;
+}
+
+.ro-footer__link:hover,
+.ro-footer__link:focus-visible {
+  color: var(--color-secondary-950);
+}
+
+.ro-footer__link:focus-visible {
+  outline: 2px solid var(--color-border-active);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.ro-footer__icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+  color: var(--color-secondary-600);
+}
+
+/* Barra inferior: copyright + aviso de confidencialidad */
+.ro-footer__bottom {
+  border-top: 1px solid var(--color-secondary-200);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ro-footer__privacy {
+  color: var(--color-secondary-700);
+  margin: 0;
+  max-width: 720px;
+}
+
+.ro-footer__copy {
+  color: var(--color-secondary-600);
+  margin: 0;
+}
+
+@media (min-width: 992px) {
+  .ro-footer__top {
+    padding: 16px 80px;
+  }
+
+  .ro-footer__emblem {
+    width: 52px;
+    height: 52px;
+  }
+
+  .ro-footer__body {
+    padding: 48px 80px 32px;
+  }
+
+  .ro-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+    align-items: start;
+  }
+
+  .ro-footer__col {
+    justify-self: end;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .ro-footer__col .ro-footer__links {
+    align-items: flex-end;
+  }
+
+  .ro-footer__bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .ro-footer__copy {
+    white-space: nowrap;
+  }
+}

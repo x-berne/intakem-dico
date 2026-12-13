@@ -1,0 +1,247 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Components
+   ========================================================================== */
+
+/* Flechas geométricas consistentes (estilo Figma / Geist) */
+.ro-arrow-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+/* Botones RED ORIGEN adaptados a Bootstrap 5 */
+.ro-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard),
+    border-color var(--motion-duration-fast) var(--motion-ease-standard),
+    color var(--motion-duration-fast) var(--motion-ease-standard),
+    transform var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.ro-btn:focus-visible {
+  outline: 2px solid var(--color-border-active);
+  outline-offset: 2px;
+}
+
+.ro-btn-primary {
+  background-color: var(--color-secondary-500);
+  color: var(--color-base-white);
+}
+
+.ro-btn-primary:hover,
+.ro-btn-primary:focus-visible {
+  background-color: var(--color-secondary-600);
+  color: var(--color-base-white);
+}
+
+.ro-btn-primary:active {
+  background-color: var(--color-secondary-700);
+  color: var(--color-base-white);
+}
+
+.ro-btn-dark {
+  background-color: var(--color-secondary-950);
+  color: var(--color-base-white);
+  padding: 0.5rem 1rem;
+}
+
+.ro-btn-dark:hover,
+.ro-btn-dark:focus-visible {
+  background-color: var(--color-secondary-900);
+  color: var(--color-base-white);
+}
+
+.ro-btn-link-light {
+  color: var(--color-base-white);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.ro-btn-link-light:hover,
+.ro-btn-link-light:focus-visible {
+  color: var(--color-secondary-300);
+}
+
+.ro-btn-link-light:focus-visible {
+  outline: 2px solid var(--color-border-active);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Tags / Cápsulas */
+.ro-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ro-tag-border, var(--color-secondary-300));
+  background-color: var(--ro-tag-bg, var(--color-secondary-100));
+  color: var(--ro-tag-color, var(--color-secondary-800));
+}
+
+.ro-tag--outline {
+  background-color: transparent;
+}
+
+.ro-tag--dark {
+  --ro-tag-bg: var(--color-secondary-800);
+  --ro-tag-border: var(--color-secondary-700);
+  --ro-tag-color: var(--color-secondary-200);
+}
+
+.ro-feature-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-secondary-900);
+  border: 1px solid var(--color-secondary-800);
+  border-radius: var(--radius-md);
+  padding: 8px 14px 8px 12px;
+  color: var(--color-secondary-100);
+}
+
+.ro-feature-pill__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-secondary-500);
+  color: var(--color-base-white);
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+/* Accordion nativo <details> RED ORIGEN */
+.ro-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 760px;
+}
+
+.ro-faq-item {
+  background-color: var(--color-secondary-50);
+  border: 1px solid var(--color-secondary-300);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.ro-faq-item[open] {
+  border-color: var(--color-secondary-500);
+}
+
+.ro-faq-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  cursor: pointer;
+  color: var(--color-secondary-900);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+}
+
+.ro-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ro-faq-summary:focus-visible {
+  outline: 2px solid var(--color-border-active);
+  outline-offset: -2px;
+  border-radius: var(--radius-lg);
+}
+
+.ro-faq-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-secondary-600);
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.ro-faq-item[open] .ro-faq-chevron {
+  transform: rotate(180deg);
+}
+
+.ro-faq-body {
+  padding: 0 20px 18px;
+  color: var(--color-neutral-700);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-normal);
+}
+
+/* Alert de confirmación RED ORIGEN */
+.ro-alert-success {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background-color: var(--color-secondary-950);
+  border: 1.5px solid var(--color-status-success);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  width: 100%;
+  max-width: 680px;
+}
+
+.ro-alert-success__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-status-success);
+  color: var(--color-base-white);
+  font-size: 22px;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+}
+
+/* Visually hidden helper compatible con ARIA */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

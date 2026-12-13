@@ -1,0 +1,233 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Components / Stat Bento
+   Grilla de estadísticas 4x5 no interactiva (StatBento + StatCell)
+   ========================================================================== */
+
+.ro-stat-bento {
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.ro-stat-bento__grid {
+  container: stat-bento / inline-size;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: var(--spacing-sm);
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Celda base (sin interactividad: sin hover, click ni foco) */
+.ro-stat-cell {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Padding ampliado para la celda principal (3x2) */
+.ro-stat-cell--lg {
+  padding: var(--spacing-md);
+}
+
+/* Posiciones fijas en la grilla 4x5 (orden DOM: descendente + Otros al final) */
+.ro-stat-cell--area-1 {
+  grid-column: 1 / 4;
+  grid-row: 1 / 3;
+}
+
+.ro-stat-cell--area-2 {
+  grid-column: 1 / 3;
+  grid-row: 3 / 5;
+}
+
+.ro-stat-cell--area-3 {
+  grid-column: 3 / 5;
+  grid-row: 3 / 5;
+}
+
+.ro-stat-cell--area-4 {
+  grid-column: 4 / 5;
+  grid-row: 2 / 3;
+}
+
+.ro-stat-cell--area-5 {
+  grid-column: 4 / 5;
+  grid-row: 1 / 2;
+}
+
+.ro-stat-cell--area-other {
+  grid-column: 1 / 5;
+  grid-row: 5 / 6;
+}
+
+/* Niveles de tono */
+.ro-stat-cell--high {
+  background-color: var(--tone-high-bg);
+  color: var(--tone-high-fg);
+  box-shadow: var(--shadow-inset-highlight), var(--shadow-md);
+}
+
+.ro-stat-cell--mid {
+  background-color: var(--tone-mid-bg);
+  color: var(--tone-mid-fg);
+  box-shadow: var(--shadow-inset-highlight-mid), var(--shadow-md);
+}
+
+.ro-stat-cell--low {
+  background-color: var(--tone-low-bg);
+  color: var(--tone-low-fg);
+  border: 1px solid var(--tone-low-border);
+  box-shadow: var(--shadow-md);
+}
+
+.ro-stat-cell--outline {
+  background-color: var(--tone-outline-bg);
+  color: var(--tone-outline-fg);
+  border: 1.5px solid var(--tone-outline-border);
+  box-shadow: none;
+}
+
+/* Estado skeleton de carga */
+.ro-stat-cell--skeleton {
+  background-color: var(--color-secondary-100);
+  border: 0;
+  box-shadow: none;
+}
+
+/* Contenido textual sobre la capa decorativa */
+.ro-stat-cell__label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+
+.ro-stat-cell--lg .ro-stat-cell__label {
+  font-size: var(--text-label-lg);
+}
+
+.ro-stat-cell--md .ro-stat-cell__label {
+  font-size: var(--text-label-md);
+}
+
+.ro-stat-cell--sm .ro-stat-cell__label,
+.ro-stat-cell--other .ro-stat-cell__label {
+  font-size: var(--text-label-sm);
+}
+
+/* Valor numérico en Geist Mono */
+.ro-stat-cell__value {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-regular);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.ro-stat-cell--lg .ro-stat-cell__value {
+  font-size: var(--text-display-lg);
+}
+
+.ro-stat-cell--md .ro-stat-cell__value {
+  font-size: var(--text-display-sm);
+}
+
+.ro-stat-cell--sm .ro-stat-cell__value,
+.ro-stat-cell--other .ro-stat-cell__value {
+  font-size: var(--text-numeric-lg);
+  letter-spacing: var(--tracking-normal);
+}
+
+.ro-stat-cell__pct {
+  font-size: 0.5em;
+  font-weight: inherit;
+  line-height: 1;
+  vertical-align: baseline;
+}
+
+/* Capa decorativa "%" fantasma (oculta a lectores de pantalla vía aria-hidden="true") */
+.ro-stat-cell__ghost {
+  position: absolute;
+  right: -0.08em;
+  bottom: -0.14em;
+  z-index: 0;
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-bold);
+  line-height: 0.78;
+  user-select: none;
+  pointer-events: none;
+}
+
+.ro-stat-cell--lg .ro-stat-cell__ghost {
+  font-size: 62cqw;
+}
+
+.ro-stat-cell--md .ro-stat-cell__ghost {
+  font-size: 36cqw;
+}
+
+.ro-stat-cell--sm .ro-stat-cell__ghost {
+  font-size: 24cqw;
+}
+
+.ro-stat-cell--other .ro-stat-cell__ghost {
+  font-size: 30cqw;
+}
+
+.ro-stat-cell--high .ro-stat-cell__ghost {
+  color: var(--color-ghost-on-high);
+}
+
+.ro-stat-cell--mid .ro-stat-cell__ghost {
+  color: var(--color-ghost-on-mid);
+}
+
+.ro-stat-cell--low .ro-stat-cell__ghost {
+  color: var(--color-ghost-on-low);
+}
+
+.ro-stat-cell--outline .ro-stat-cell__ghost {
+  color: var(--color-ghost-on-outline);
+}
+
+/* Pie / fuente del dato */
+.ro-stat-bento__source {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: var(--leading-normal);
+  color: var(--color-secondary-800);
+  margin: var(--spacing-md-sm) 0 0;
+  text-align: left;
+}
+
+/* Ajuste preventivo en mobile angosto (375px): evita que "Oncología" y los
+   números de celdas 1x1 queden justos sin alterar el layout 4:5 */
+@container stat-bento (max-width: 380px) {
+  .ro-stat-cell--sm {
+    padding: var(--spacing-sm);
+  }
+}

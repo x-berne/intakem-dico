@@ -1,0 +1,54 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Foundation / Motion
+   ========================================================================== */
+
+:root {
+  --motion-duration-fast: 150ms;
+  --motion-duration-base: 240ms;
+  --motion-duration-slow: 320ms;
+  --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+@media (max-width: 991.98px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+}
+
+/* Native <details> slide animation (Modern Web Guidance) */
+.ro-faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.ro-faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ro-faq-item::details-content {
+    transition: block-size var(--motion-duration-base) var(--motion-ease-standard),
+      content-visibility var(--motion-duration-base) var(--motion-ease-standard);
+    transition-behavior: allow-discrete;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

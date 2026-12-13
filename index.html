@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RED ORIGEN | Consulta Médica Cannábica Online</title>
+    <meta
+      name="description"
+      content="Accedé a tu consulta de cannabis con profesionales especializados, por videollamada y desde tu casa. Te guiamos paso a paso."
+    />
+    <meta name="theme-color" content="#339999" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="RED ORIGEN" />
+    <meta property="og:title" content="RED ORIGEN | Consulta Médica Cannábica Online" />
+    <meta
+      property="og:description"
+      content="Accedé a tu consulta de cannabis con profesionales especializados, por videollamada y desde tu casa. Te guiamos paso a paso."
+    />
+    <meta property="og:image" content="./static/assets/og-image.jpg" />
+    <link rel="icon" type="image/svg+xml" href="./static/assets/favicon.svg" />
+
+    <!-- Google Fonts: Space Grotesk, Geist, Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;700&family=Geist:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+    />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/fonts.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/tokens.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/theme.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/motion.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/components.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/public-navbar.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/public-footer.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/pro-card.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/stat-bento.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/bridges/bootstrap.bridge.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/modules/intake-medico.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" focusable="false" style="display: none">
+      <symbol id="ro-icon-arrow-right" viewBox="0 0 16 16">
+        <path d="M2.5 8h10.5" />
+        <path d="M8.5 3.5L13 8l-4.5 4.5" />
+      </symbol>
+      <symbol id="ro-icon-arrow-up-right" viewBox="0 0 16 16">
+        <path d="M4 12L12 4" />
+        <path d="M5.5 4H12v6.5" />
+      </symbol>
+      <symbol id="ro-icon-arrow-return" viewBox="0 0 16 16">
+        <path d="M13 4v4.5a2 2 0 0 1-2 2H3.5" />
+        <path d="M6.5 7.5L3.5 10.5l3 3" />
+      </symbol>
+      <symbol id="ro-icon-chevron-down" viewBox="0 0 16 16">
+        <path d="M3.5 6L8 10.5L12.5 6" />
+      </symbol>
+    </svg>
+
+    <div id="landing-content">
+      <!-- NAVBAR -->
+      <nav class="ro-navbar" aria-label="Navegación principal">
+        <div class="ro-navbar__inner">
+          <a href="#inicio" class="ro-navbar__brand" aria-label="RED ORIGEN — Inicio">
+            <img
+              src="./static/assets/logo-red-origen.svg"
+              alt="RED ORIGEN"
+              class="ro-navbar__logo"
+              width="160"
+              height="34"
+            />
+          </a>
+
+          <!-- Desktop links -->
+          <ul class="ro-navbar__links d-none d-lg-flex">
+            <li>
+              <a class="ro-navbar__link" href="#como-funciona">
+                Cómo funciona
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="ro-navbar__link" href="#profesionales">
+                Profesionales
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="ro-navbar__link" href="#horarios">
+                Horarios
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="ro-navbar__link" href="#formulario">
+                Formulario
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+
+          <!-- Desktop Contacto CTA -->
+          <a
+            href="https://wa.me/5491155550000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ro-btn ro-btn-dark d-none d-lg-inline-flex"
+          >
+            <img
+              src="./static/assets/icon-whatsapp.svg"
+              alt=""
+              aria-hidden="true"
+              class="ro-navbar__wsp-icon"
+              width="16"
+              height="16"
+            />
+            <span>Contacto</span>
+          </a>
+
+          <!-- Mobile Toggler -->
+          <button
+            class="ro-navbar__toggler d-lg-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mobileNavMenu"
+            aria-controls="mobileNavMenu"
+            aria-expanded="false"
+            aria-label="Abrir menú de navegación"
+          >
+            <span>Menú</span>
+            <span class="ro-navbar__toggler-icon" aria-hidden="true">
+              <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                <use href="#ro-icon-chevron-down" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Mobile Collapse Menu -->
+        <div class="collapse d-lg-none" id="mobileNavMenu">
+          <div class="ro-navbar__mobile-menu">
+            <ul class="ro-navbar__mobile-links">
+              <li>
+                <a class="ro-navbar__mobile-link" href="#como-funciona">
+                  Cómo funciona
+                  <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                    <use href="#ro-icon-arrow-right" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a class="ro-navbar__mobile-link" href="#profesionales">
+                  Profesionales
+                  <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                    <use href="#ro-icon-arrow-right" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a class="ro-navbar__mobile-link" href="#horarios">
+                  Horarios
+                  <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                    <use href="#ro-icon-arrow-right" />
+                  </svg>
+                </a>
+              </li>
+              <li>
+                <a class="ro-navbar__mobile-link" href="#formulario">
+                  Formulario
+                  <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                    <use href="#ro-icon-arrow-right" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+            <a
+              href="https://wa.me/5491155550000"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ro-btn ro-btn-dark w-100"
+            >
+              <img
+                src="./static/assets/icon-whatsapp.svg"
+                alt=""
+                aria-hidden="true"
+                class="ro-navbar__wsp-icon"
+                width="16"
+                height="16"
+              />
+              <span>Contacto</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- 01 / HERO -->
+      <header id="inicio" class="ro-hero">
+        <div class="ro-hero__media" aria-hidden="true">
+          <img
+            src="./static/assets/hero-telemedicina.png"
+            alt=""
+            class="ro-hero__img"
+            fetchpriority="high"
+          />
+          <div class="ro-hero__overlay"></div>
+        </div>
+
+        <div class="ro-hero__container">
+          <div class="ro-hero__content">
+            <div
+              class="ro-hero__features"
+              aria-label="Beneficios principales"
+              data-aos="fade-up"
+              data-aos-delay="220"
+            >
+              <div class="ro-feature-pill">
+                <span class="ro-feature-pill__check" aria-hidden="true">✓</span>
+                <span class="ro-label-md">Telemedicina</span>
+              </div>
+              <div class="ro-feature-pill">
+                <span class="ro-feature-pill__check" aria-hidden="true">✓</span>
+                <span class="ro-label-md">Profesionales especializados</span>
+              </div>
+              <div class="ro-feature-pill">
+                <span class="ro-feature-pill__check" aria-hidden="true">✓</span>
+                <span class="ro-label-md">Acompañamiento continuo</span>
+              </div>
+            </div>
+
+            <h1 class="ro-hero__headline" data-aos="fade-up" data-aos-delay="60">
+              <span class="ro-hero__headline-top">
+                ACCEDÉ A UNA<br />
+                CONSULTA DE CANNABIS
+              </span>
+              <span class="ro-hero__headline-accent">DESDE TU CASA.</span>
+            </h1>
+
+            <p class="ro-hero__subtitle" data-aos="fade-up" data-aos-delay="120">
+              A través de nuestro consultorio cannábico virtual podés conectarte por videollamada
+              con profesionales especializados. Desde tu casa y desde cualquier rincón del país.
+            </p>
+
+            <div class="ro-hero__cta-row" data-aos="fade-up" data-aos-delay="180">
+              <a href="#formulario" class="ro-btn ro-btn-primary">
+                Solicitar consulta
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-up-right" />
+                </svg>
+              </a>
+              <a href="#como-funciona" class="ro-btn-link-light ro-hero__secondary-link">
+                ¿Cómo funciona?
+              </a>
+            </div>
+
+            <div class="ro-hero__divider" aria-hidden="true"></div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <!-- 02 / ¿CÓMO FUNCIONA? -->
+        <section
+          id="como-funciona"
+          class="ro-section-como-funciona"
+          aria-labelledby="como-funciona-heading"
+        >
+          <div class="ro-como-funciona__inner">
+            <div class="text-center d-flex flex-column align-items-center gap-3" data-aos="fade-up">
+              <h2 id="como-funciona-heading" class="ro-heading-xl ro-section-title-teal">
+                ¿CÓMO FUNCIONA?
+              </h2>
+              <p class="ro-body-lg ro-como-funciona__intro">
+                El servicio de telemedicina de RED ORIGEN te permite acceder a una consulta sobre
+                cannabis medicinal con profesionales especializados, estés donde estés. A través de
+                una videollamada, podrás compartir tu situación, resolver tus dudas y recibir
+                orientación profesional. Solo tenés que completar la solicitud y luego nuestro
+                equipo te contactará para coordinar el turno y gestionar el pago.
+              </p>
+            </div>
+
+            <div class="ro-steps-grid" data-aos="fade-up" data-aos-delay="80">
+              <article class="ro-step-item">
+                <span class="ro-step-item__number" aria-hidden="true">1</span>
+                <p class="ro-step-item__text">
+                  Solicitás tu consulta completando el formulario y seleccionando el profesional.
+                </p>
+              </article>
+
+              <article class="ro-step-item">
+                <span class="ro-step-item__number" aria-hidden="true">2</span>
+                <p class="ro-step-item__text">
+                  Nos contactamos para confirmar el pago y agendar la fecha de la consulta.
+                </p>
+              </article>
+
+              <article class="ro-step-item">
+                <span class="ro-step-item__number" aria-hidden="true">3</span>
+                <p class="ro-step-item__text">
+                  A la hora pactada el profesional se contacta para evaluar tu caso.
+                </p>
+              </article>
+            </div>
+
+            <div
+              class="ro-faq-list"
+              aria-label="Preguntas frecuentes"
+              data-aos="fade-up"
+              data-aos-delay="140"
+            >
+              <details class="ro-faq-item">
+                <summary class="ro-faq-summary">
+                  <span>¿Cómo es una consulta de cannabis por videollamada?</span>
+                  <span class="ro-faq-chevron" aria-hidden="true"><svg class="ro-arrow-icon" aria-hidden="true" focusable="false"><use href="#ro-icon-chevron-down" /></svg></span>
+                </summary>
+                <div class="ro-faq-body">
+                  La consulta se realiza por videollamada en el horario acordado. El profesional
+                  escucha tu motivo de consulta, revisa tus antecedentes y te orienta de manera
+                  clara, personalizada y segura sobre los pasos a seguir.
+                </div>
+              </details>
+
+              <details class="ro-faq-item">
+                <summary class="ro-faq-summary">
+                  <span>¿Puedo solicitar una consulta para otra persona?</span>
+                  <span class="ro-faq-chevron" aria-hidden="true"><svg class="ro-arrow-icon" aria-hidden="true" focusable="false"><use href="#ro-icon-chevron-down" /></svg></span>
+                </summary>
+                <div class="ro-faq-body">
+                  Sí. Podés completar la solicitud ingresando los datos de la persona que recibirá
+                  la atención. Si es menor de 18 años, el formulario habilitará automáticamente los
+                  campos para registrar los datos del tutor o adulto responsable.
+                </div>
+              </details>
+
+              <details class="ro-faq-item">
+                <summary class="ro-faq-summary">
+                  <span>¿Cuál es el costo de la consulta médica?</span>
+                  <span class="ro-faq-chevron" aria-hidden="true"><svg class="ro-arrow-icon" aria-hidden="true" focusable="false"><use href="#ro-icon-chevron-down" /></svg></span>
+                </summary>
+                <div class="ro-faq-body">
+                  Cada profesional establece el monto de sus honorarios. Una vez que enviás tu
+                  solicitud de consulta, nuestro equipo se pondrá en contacto con vos para
+                  informarte el valor correspondiente y facilitarte los datos para realizar el pago.
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02B / MOTIVOS DE CONSULTA -->
+        <section
+          id="motivos-consulta"
+          class="ro-section-motivos"
+          aria-labelledby="motivos-heading"
+        >
+          <div class="ro-motivos__inner">
+            <div class="ro-motivos__copy">
+              <h2 id="motivos-heading" class="ro-heading-xl ro-motivos__title">
+                MOTIVOS DE CONSULTA
+              </h2>
+              <p class="ro-body-lg ro-motivos__intro">
+                Estos son los principales motivos de consulta médica atendidos en 2026 a través de
+                nuestro consultorio virtual. Cada caso es evaluado de forma personalizada por
+                profesionales especializados en cannabis medicinal.
+              </p>
+            </div>
+
+            <div class="ro-motivos__visual">
+              <div
+                id="motivos-bento-root"
+                class="ro-stat-bento"
+                data-stats-endpoint=""
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 / PROFESIONALES -->
+        <section
+          id="profesionales"
+          class="ro-section-profesional"
+          data-theme="dark"
+          aria-labelledby="profesionales-heading"
+        >
+          <h1
+            id="profesionales-heading"
+            class="ro-heading-xl ro-profesionales__title"
+            data-aos="fade-up"
+          >
+            Profesionales
+          </h1>
+          <ul class="pro-grid" data-aos="fade-up" data-aos-delay="80">
+            <li>
+              <article class="pro" style="--pro-photo-pos: 50% 25%">
+                <div class="pro__media">
+                  <div class="pro__photo">
+                    <img
+                      src="./static/assets/profesional-florencia-ferrari.jpg"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="pro__fade" aria-hidden="true"></div>
+                  <div class="pro__head">
+                    <h2 class="pro__name">Dra. Florencia Ferrari</h2>
+                    <span class="pro__mp">MP 64.617</span>
+                  </div>
+                </div>
+                <div class="pro__body">
+                  <ul class="pro__tags">
+                    <li class="ro-tag ro-overline">Profesional REPROCANN</li>
+                    <li class="ro-tag ro-overline">Todas las edades</li>
+                    <li class="ro-tag ro-overline">HIGA San José</li>
+                  </ul>
+                  <p class="pro__bio">
+                    Psiquiatra infantil y referente del espacio de cannabis terapéutico del
+                    Hospital Interzonal General de Agudos San José (HIGA), atendiendo a personas de
+                    todas las edades.
+                  </p>
+                </div>
+                <a class="pro__cta" href="#formulario" data-profesional-id="florencia-ferrari">
+                  Solicitar consulta <svg class="ro-arrow-icon" aria-hidden="true" focusable="false"><use href="#ro-icon-arrow-up-right" /></svg>
+                </a>
+              </article>
+            </li>
+
+            <li>
+              <article class="pro" style="--pro-photo-pos: 50% 25%">
+                <div class="pro__media">
+                  <div class="pro__photo">
+                    <img
+                      src="./static/assets/profesional-florencia-ferrari (2).jpg"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="pro__fade" aria-hidden="true"></div>
+                  <div class="pro__head">
+                    <h2 class="pro__name">Dr. Martín Echeverría</h2>
+                    <span class="pro__mp">MP 118.420</span>
+                  </div>
+                </div>
+                <div class="pro__body">
+                  <ul class="pro__tags">
+                    <li class="ro-tag ro-overline">Profesional REPROCANN</li>
+                    <li class="ro-tag ro-overline">Dolor crónico</li>
+                    <li class="ro-tag ro-overline">Clínica médica</li>
+                  </ul>
+                  <p class="pro__bio">
+                    Médico clínico especializado en manejo integral del dolor crónico y trastornos
+                    del sueño con cannabis medicinal, con seguimiento personalizado por
+                    videollamada.
+                  </p>
+                </div>
+                <a class="pro__cta" href="#formulario" data-profesional-id="martin-echeverria">
+                  Solicitar consulta <svg class="ro-arrow-icon" aria-hidden="true" focusable="false"><use href="#ro-icon-arrow-up-right" /></svg>
+                </a>
+              </article>
+            </li>
+
+            <li>
+              <article class="pro" style="--pro-photo-pos: 50% 25%">
+                <div class="pro__media">
+                  <div class="pro__photo">
+                    <img
+                      src="./static/assets/profesional-florencia-ferrari (3).jpg"
+                      alt=""
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="pro__fade" aria-hidden="true"></div>
+                  <div class="pro__head">
+                    <h2 class="pro__name">Dra. Lucía Benítez</h2>
+                    <span class="pro__mp">MP 94.312</span>
+                  </div>
+                </div>
+                <div class="pro__body">
+                  <ul class="pro__tags">
+                    <li class="ro-tag ro-overline">Profesional REPROCANN</li>
+                    <li class="ro-tag ro-overline">Neurología</li>
+                    <li class="ro-tag ro-overline">Adultos mayores</li>
+                  </ul>
+                  <p class="pro__bio">
+                    Neuróloga dedicada al acompañamiento terapéutico en patologías neurológicas y
+                    cuidados paliativos, priorizando información clara y tratamientos seguros.
+                  </p>
+                </div>
+                <a class="pro__cta" href="#formulario" data-profesional-id="lucia-benitez">
+                  Solicitar consulta <svg class="ro-arrow-icon" aria-hidden="true" focusable="false"><use href="#ro-icon-arrow-up-right" /></svg>
+                </a>
+              </article>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 04 / HORARIOS DISPONIBLES -->
+        <section
+          id="horarios"
+          class="ro-section-horarios"
+          aria-labelledby="horarios-heading"
+        >
+          <div class="ro-horarios__layout" data-aos="fade-up">
+            <div class="ro-horarios__header">
+              <h2 id="horarios-heading" class="ro-heading-xl ro-horarios__title">
+                HORARIOS<br />
+                DISPONIBLES
+              </h2>
+
+              <div class="ro-horarios__selector">
+                <label
+                  for="horarios-profesional"
+                  class="ro-label-md ro-horarios__selector-label"
+                >
+                  Selecciona un profesional
+                </label>
+                <select id="horarios-profesional" class="form-select ro-select">
+                  <option value="florencia-ferrari" selected>
+                    Dra. Florencia Ferrari — MP 64.617
+                  </option>
+                  <option value="martin-echeverria">
+                    Dr. Martín Echeverría — MP 118.420
+                  </option>
+                  <option value="lucia-benitez">
+                    Dra. Lucía Benítez — MP 94.312
+                  </option>
+                </select>
+              </div>
+
+              <span
+                id="horarios-vigencia-tag"
+                class="ro-tag ro-tag--outline ro-label-sm ro-horarios__tag"
+                aria-live="polite"
+              >
+                Desde el Lunes 14 de Diciembre de 2026
+              </span>
+            </div>
+
+            <div class="ro-horarios__list-wrap">
+              <div
+                id="horarios-schedule-list"
+                class="ro-horarios__schedule-list"
+                aria-live="polite"
+              >
+                <div class="ro-schedule-item ro-schedule-item--available">
+                  <span class="ro-schedule-item__day">Lunes</span>
+                  <span class="ro-schedule-item__time">9:00 a 13:00 hs</span>
+                </div>
+
+                <div class="ro-schedule-item ro-schedule-item--unavailable">
+                  <span class="ro-schedule-item__day">Martes</span>
+                  <span class="ro-schedule-item__time">SIN HORARIOS</span>
+                </div>
+
+                <div class="ro-schedule-item ro-schedule-item--unavailable">
+                  <span class="ro-schedule-item__day">Miércoles</span>
+                  <span class="ro-schedule-item__time">SIN HORARIOS</span>
+                </div>
+
+                <div class="ro-schedule-item ro-schedule-item--unavailable">
+                  <span class="ro-schedule-item__day">Jueves</span>
+                  <span class="ro-schedule-item__time">SIN HORARIOS</span>
+                </div>
+
+                <div class="ro-schedule-item ro-schedule-item--unavailable">
+                  <span class="ro-schedule-item__day">Viernes</span>
+                  <span class="ro-schedule-item__time">SIN HORARIOS</span>
+                </div>
+              </div>
+
+              <p class="ro-body-sm ro-horarios__note">
+                Los horarios están sujetos a disponibilidad de los profesionales correspondientes.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 / FORMULARIO -->
+        <section
+          id="formulario"
+          class="ro-section-formulario"
+          aria-labelledby="formulario-heading"
+        >
+          <h1
+            id="formulario-heading"
+            class="ro-heading-xl ro-formulario__title"
+            data-aos="fade-up"
+          >
+            Formulario
+          </h1>
+          <div class="ro-form-card" data-aos="fade-up" data-aos-delay="80">
+            <div class="mb-4">
+              <h2 class="ro-heading-md ro-form-card__title">
+                SOLICITÁ UNA CONSULTA MÉDICA
+              </h2>
+              <p class="ro-body-sm ro-form-card__subtitle">
+                Luego de enviar tu solicitud, uno de nuestros asesores se contacta para confirmar el
+                pago y agendar la fecha.
+              </p>
+            </div>
+
+            <form id="consulta-form" class="ro-form" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="ro-profesional-box">
+                    <label for="profesional" class="form-label">
+                      Selecciona un profesional <span class="ro-required" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="profesional"
+                      name="profesional"
+                      class="form-select"
+                      required
+                      data-error="profesional-error"
+                    >
+                      <option value="sin-preferencia" selected>
+                        Sin preferencia (primer turno disponible)
+                      </option>
+                      <option value="florencia-ferrari">
+                        Dra. Florencia Ferrari — MP 64.617
+                      </option>
+                      <option value="martin-echeverria">
+                        Dr. Martín Echeverría — MP 118.420
+                      </option>
+                      <option value="lucia-benitez">
+                        Dra. Lucía Benítez — MP 94.312
+                      </option>
+                    </select>
+                    <div id="profesional-error" class="ro-field-error">
+                      Seleccioná una opción de profesional.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="nombre" class="form-label">
+                    Nombre(s) <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Ej. María Laura"
+                    autocomplete="given-name"
+                    required
+                    data-error="nombre-error"
+                  />
+                  <div id="nombre-error" class="ro-field-error">Ingresá tu nombre.</div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label for="apellido" class="form-label">
+                    Apellido(s) <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="apellido"
+                    name="apellido"
+                    placeholder="Ej. Gómez"
+                    autocomplete="family-name"
+                    required
+                    data-error="apellido-error"
+                  />
+                  <div id="apellido-error" class="ro-field-error">Ingresá tu apellido.</div>
+                </div>
+
+                <div class="col-8 col-md-8">
+                  <label for="dni" class="form-label">
+                    DNI (sin puntos) <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="dni"
+                    name="dni"
+                    inputmode="numeric"
+                    pattern="[0-9]{7,9}"
+                    placeholder="Ej. 35123456"
+                    required
+                    data-error="dni-error"
+                  />
+                  <div id="dni-error" class="ro-field-error">
+                    Ingresá un DNI válido de 7 a 9 dígitos sin puntos.
+                  </div>
+                </div>
+
+                <div class="col-4 col-md-4">
+                  <label for="edad" class="form-label">
+                    Edad <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="edad"
+                    name="edad"
+                    min="0"
+                    max="120"
+                    placeholder="Ej. 34"
+                    required
+                    aria-describedby="edad-hint"
+                    data-error="edad-error"
+                  />
+                  <div id="edad-error" class="ro-field-error">Ingresá una edad válida.</div>
+                </div>
+
+                <div class="col-12 mt-1" id="edad-hint-wrap">
+                  <div id="edad-hint" class="form-text mt-0">
+                    Si el solicitante es menor de 18 años, se habilitan los datos del tutor.
+                  </div>
+                </div>
+
+                <!-- Bloque condicional: Datos del Tutor (< 18) -->
+                <div class="col-12" id="tutor-section" hidden>
+                  <div class="ro-tutor-box" role="region" aria-labelledby="tutor-heading">
+                    <h3 id="tutor-heading" class="ro-tutor-box__title">
+                      DATOS DEL TUTOR / RESPONSABLE
+                    </h3>
+                    <p class="ro-caption ro-tutor-box__subtitle">
+                      Requerido porque el solicitante es menor de 18 años.
+                    </p>
+
+                    <div class="row g-3">
+                      <div class="col-12 col-md-6">
+                        <label for="tutorNombre" class="form-label">
+                          Nombre(s) del tutor <span class="ro-required" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="tutorNombre"
+                          name="tutorNombre"
+                          placeholder="Ej. Laura"
+                          data-error="tutor-nombre-error"
+                        />
+                        <div id="tutor-nombre-error" class="ro-field-error">
+                          Ingresá el nombre del tutor.
+                        </div>
+                      </div>
+
+                      <div class="col-12 col-md-6">
+                        <label for="tutorApellido" class="form-label">
+                          Apellido(s) del tutor <span class="ro-required" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="tutorApellido"
+                          name="tutorApellido"
+                          placeholder="Ej. Pérez"
+                          data-error="tutor-apellido-error"
+                        />
+                        <div id="tutor-apellido-error" class="ro-field-error">
+                          Ingresá el apellido del tutor.
+                        </div>
+                      </div>
+
+                      <div class="col-6">
+                        <label for="tutorDni" class="form-label">
+                          DNI del tutor <span class="ro-required" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="tutorDni"
+                          name="tutorDni"
+                          inputmode="numeric"
+                          pattern="[0-9]{7,9}"
+                          placeholder="Ej. 27456789"
+                          data-error="tutor-dni-error"
+                        />
+                        <div id="tutor-dni-error" class="ro-field-error">
+                          Ingresá un DNI válido sin puntos.
+                        </div>
+                      </div>
+
+                      <div class="col-6">
+                        <label for="tutorVinculo" class="form-label">
+                          Vínculo <span class="ro-required" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="tutorVinculo"
+                          name="tutorVinculo"
+                          placeholder="Madre / Padre"
+                          data-error="tutor-vinculo-error"
+                        />
+                        <div id="tutor-vinculo-error" class="ro-field-error">
+                          Indicá el vínculo con el solicitante.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label for="telefono" class="form-label">
+                    Teléfono / WhatsApp <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="telefono"
+                    name="telefono"
+                    placeholder="Ej. 11 5555-0000"
+                    autocomplete="tel"
+                    required
+                    aria-describedby="telefono-hint"
+                    data-error="telefono-error"
+                  />
+                  <div id="telefono-hint" class="form-text">El que usaremos para contactarte</div>
+                  <div id="telefono-error" class="ro-field-error">
+                    Ingresá un teléfono o WhatsApp de contacto.
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label for="motivo" class="form-label">
+                    Motivo de la consulta <span class="ro-required" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    class="form-control"
+                    id="motivo"
+                    name="motivo"
+                    rows="3"
+                    placeholder="Ej. dolor o problemas de sueño"
+                    required
+                    data-error="motivo-error"
+                  ></textarea>
+                  <div id="motivo-error" class="ro-field-error">
+                    Contanos brevemente el motivo de tu consulta.
+                  </div>
+                </div>
+
+                <div class="col-12 pt-1">
+                  <button type="submit" class="ro-btn ro-btn-primary w-100">
+                    Solicitar consulta
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-arrow-up-right" />
+                    </svg>
+                  </button>
+                  <p class="ro-caption ro-form-card__privacy">
+                    Tus datos son confidenciales y se utilizan únicamente para coordinar tu consulta
+                    médica.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="ro-footer" aria-label="Pie de página">
+        <div class="ro-footer__top">
+          <div class="ro-footer__top-inner">
+            <a href="#inicio" class="ro-footer__brand" aria-label="RED ORIGEN — Volver al inicio">
+              <img
+                src="./static/assets/favicon.svg"
+                alt="RED ORIGEN"
+                class="ro-footer__emblem"
+                width="68"
+                height="68"
+                loading="lazy"
+              />
+            </a>
+          </div>
+        </div>
+
+        <div class="ro-footer__body">
+          <div class="ro-footer__inner">
+            <div class="ro-footer__grid">
+              <div class="ro-footer__brand-col">
+                <div class="ro-footer__identity">
+                  <span class="ro-footer__title">RED ORIGEN</span>
+                  <span class="ro-body-md ro-footer__subtitle">Asociación civil cannábica</span>
+                </div>
+
+                <ul class="ro-footer__contact" aria-label="Contacto y redes">
+                  <li class="ro-footer__contact-item ro-body-md">
+                    <i class="bi bi-geo-alt ro-footer__icon" aria-hidden="true"></i>
+                    <span>Pergamino, Buenos Aires, ARG.</span>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.instagram.com/cooperativa.origen/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ro-footer__link"
+                    >
+                      <i class="bi bi-instagram ro-footer__icon" aria-hidden="true"></i>
+                      <span>cooperativa.origen</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://wa.me/5492477312071"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ro-footer__link"
+                    >
+                      <i class="bi bi-whatsapp ro-footer__icon" aria-hidden="true"></i>
+                      <span>2477 31 2071</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <nav class="ro-footer__col" aria-label="Navegación del pie de página">
+                <ul class="ro-footer__links">
+                  <li>
+                    <a class="ro-footer__link" href="#inicio">Inicio</a>
+                  </li>
+                  <li>
+                    <a class="ro-footer__link" href="#como-funciona">
+                      Cómo funciona
+                      <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                        <use href="#ro-icon-arrow-right" />
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="ro-footer__link" href="#profesionales">
+                      Profesionales
+                      <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                        <use href="#ro-icon-arrow-right" />
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="ro-footer__link" href="#horarios">
+                      Horarios
+                      <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                        <use href="#ro-icon-arrow-right" />
+                      </svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="ro-footer__link" href="#formulario">
+                      Formulario
+                      <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                        <use href="#ro-icon-arrow-right" />
+                      </svg>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+
+            <div class="ro-footer__bottom">
+              <p class="ro-body-sm ro-footer__privacy">
+                Confidencialidad médica garantizada. Tus datos se utilizan únicamente para coordinar
+                tu consulta y no se comparten con terceros.
+              </p>
+              <p class="ro-body-sm ro-footer__copy">© 2026 RED ORIGEN. Todos los derechos reservados.</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 06 / PANTALLA DE CONFIRMACIÓN -->
+    <section
+      id="confirmation-screen"
+      class="ro-confirmation-screen"
+      aria-labelledby="confirmation-heading"
+      hidden
+    >
+      <div class="ro-alert-success" role="status">
+        <div class="ro-alert-success__icon" aria-hidden="true">✓</div>
+        <div>
+          <h1
+            id="confirmation-heading"
+            tabindex="-1"
+            class="ro-heading-sm ro-confirmation-screen__title"
+          >
+            RECIBIMOS TU SOLICITUD EXITOSAMENTE
+          </h1>
+          <p class="ro-body-sm ro-confirmation-screen__desc">
+            En breve uno de nuestros asesores se pondrá en contacto para realizar el pago y agendar
+            tu consulta.
+          </p>
+        </div>
+      </div>
+
+      <p class="ro-body-md ro-confirmation-screen__note">
+        Si querés ahorrar tiempo podés realizar el pago cuando quieras, solo tenés que enviarnos el
+        comprobante por WhatsApp.
+      </p>
+
+      <div id="payment-details-panel" class="ro-payment-panel" hidden>
+        <div class="ro-payment-panel__row">
+          <span class="ro-label-sm text-uppercase">Alias</span>
+          <span class="ro-body-sm font-monospace">RED.ORIGEN.CONSULTAS</span>
+        </div>
+        <div class="ro-payment-panel__row">
+          <span class="ro-label-sm text-uppercase">Titular</span>
+          <span class="ro-body-sm">RED ORIGEN Salud</span>
+        </div>
+        <div class="ro-payment-panel__row">
+          <span class="ro-label-sm text-uppercase">Comprobante</span>
+          <a
+            href="https://wa.me/5491155550000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ro-btn-link-light ro-body-sm"
+          >
+            Enviar por WhatsApp
+            <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+              <use href="#ro-icon-arrow-up-right" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ro-confirmation-screen__links">
+        <button
+          type="button"
+          id="btn-toggle-payment"
+          class="ro-confirmation-screen__pay-link"
+          aria-expanded="false"
+          aria-controls="payment-details-panel"
+        >
+          Ver datos de pago
+          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+            <use href="#ro-icon-arrow-right" />
+          </svg>
+        </button>
+
+        <button type="button" id="btn-back-home" class="ro-confirmation-screen__home-link">
+          Inicio
+          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+            <use href="#ro-icon-arrow-return" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="./static/js/stat-bento.js"></script>
+    <script src="./static/js/intake-medico.js"></script>
+  </body>
+</html>

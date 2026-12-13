@@ -1,0 +1,872 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Module / Intake Médico (Landing)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   01 / HERO
+   -------------------------------------------------------------------------- */
+.ro-hero {
+  position: relative;
+  background-color: var(--color-secondary-950);
+  overflow: hidden;
+}
+
+.ro-hero__media {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+}
+
+.ro-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.ro-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(25, 47, 46, 0.1) 0%,
+    rgba(25, 47, 46, 0.55) 50%,
+    rgba(25, 47, 46, 0.96) 88%,
+    rgb(25, 47, 46) 100%
+  );
+}
+
+.ro-hero__container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 0 20px 44px;
+  margin-top: -164px;
+}
+
+.ro-hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 740px;
+}
+
+.ro-hero__headline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
+}
+
+.ro-hero__headline-top {
+  color: var(--color-base-white);
+  font-size: 36px;
+  line-height: 1.15;
+  letter-spacing: -0.9px;
+}
+
+.ro-hero__headline-accent {
+  color: var(--color-secondary-400);
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.ro-hero__subtitle {
+  margin: 0;
+  color: var(--color-secondary-100);
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 620px;
+}
+
+.ro-hero__divider {
+  display: none;
+  width: 100%;
+  max-width: 680px;
+  height: 1px;
+  background-color: var(--color-secondary-800);
+}
+
+.ro-hero__features {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.ro-hero__features .ro-feature-pill {
+  padding: 7px 12px 7px 10px;
+}
+
+.ro-hero__features .ro-feature-pill__check {
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+}
+
+.ro-hero__cta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 4px;
+  order: 5;
+}
+
+.ro-hero__cta-row .ro-btn-primary {
+  width: 100%;
+}
+
+.ro-hero__secondary-link {
+  font-size: 12px;
+  color: var(--color-secondary-200);
+}
+
+@media (min-width: 992px) {
+  .ro-hero {
+    min-height: 728px;
+    display: flex;
+    align-items: center;
+  }
+
+  .ro-hero__media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 64%;
+    height: auto;
+  }
+
+  .ro-hero__img {
+    object-position: center;
+  }
+
+  .ro-hero__overlay {
+    background: linear-gradient(
+      90deg,
+      rgb(25, 47, 46) 0%,
+      rgba(25, 47, 46, 0.85) 35%,
+      rgba(25, 47, 46, 0.25) 72%,
+      rgba(25, 47, 46, 0.1) 100%
+    );
+  }
+
+  .ro-hero__container {
+    width: 100%;
+    margin-top: 0;
+    padding: 76px 80px 96px;
+  }
+
+  .ro-hero__content {
+    gap: 24px;
+  }
+
+  .ro-hero__headline {
+    gap: 4px;
+  }
+
+  .ro-hero__headline-top {
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -1.2px;
+  }
+
+  .ro-hero__headline-accent {
+    font-size: 60px;
+    line-height: 1;
+    letter-spacing: -1.5px;
+  }
+
+  .ro-hero__subtitle {
+    font-size: 20px;
+  }
+
+  .ro-hero__cta-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    width: auto;
+    margin-top: 0;
+    order: 3;
+  }
+
+  .ro-hero__cta-row .ro-btn-primary {
+    width: auto;
+  }
+
+  .ro-hero__secondary-link {
+    font-size: 16px;
+    color: var(--color-base-white);
+  }
+
+  .ro-hero__divider {
+    display: block;
+    order: 4;
+  }
+
+  .ro-hero__features {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ro-hero__features .ro-feature-pill {
+    padding: 8px 14px 8px 12px;
+  }
+
+  .ro-hero__features .ro-feature-pill__check {
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   02 / ¿CÓMO FUNCIONA?
+   -------------------------------------------------------------------------- */
+.ro-section-como-funciona {
+  background-color: var(--color-base-white);
+  padding: 56px 16px;
+}
+
+.ro-como-funciona__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  max-width: var(--container-desktop);
+  margin-inline: auto;
+}
+
+.ro-section-title-teal {
+  color: var(--color-secondary-600);
+  margin: 0;
+}
+
+.ro-como-funciona__intro {
+  color: var(--color-neutral-700);
+  max-width: 740px;
+  margin: 0;
+}
+
+.ro-steps-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: 964px;
+}
+
+.ro-step-item {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding-block: 16px;
+}
+
+.ro-step-item:not(:first-child)::before,
+.ro-step-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  width: 2px;
+  background-color: var(--color-border-default);
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ro-step-item:not(:first-child)::before {
+  top: 0;
+  bottom: 50%;
+}
+
+.ro-step-item:not(:last-child)::after {
+  top: 50%;
+  bottom: 0;
+}
+
+.ro-step-item__number {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-base-white);
+  border: var(--border-width-focus) solid var(--color-secondary-500);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  color: var(--color-secondary-500);
+  flex-shrink: 0;
+}
+
+.ro-step-item__text {
+  margin: 0;
+  color: var(--color-secondary-950);
+  font-size: var(--text-body-md);
+  line-height: var(--leading-normal);
+  flex: 1;
+}
+
+@media (min-width: 992px) {
+  .ro-section-como-funciona {
+    padding: 96px 80px;
+  }
+
+  .ro-como-funciona__inner {
+    gap: 48px;
+  }
+
+  .ro-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .ro-step-item {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-block: 0;
+    padding-inline: 32px;
+  }
+
+  .ro-step-item:not(:first-child)::before,
+  .ro-step-item:not(:last-child)::after {
+    top: 30px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    transform: translateY(-50%);
+  }
+
+  .ro-step-item:not(:first-child)::before {
+    left: 0;
+    right: 50%;
+  }
+
+  .ro-step-item:not(:last-child)::after {
+    left: 50%;
+    right: 0;
+  }
+
+  .ro-step-item__number {
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+  }
+
+  .ro-step-item__text {
+    width: 100%;
+    text-align: center;
+    flex: 0 1 auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   02B / MOTIVOS DE CONSULTA
+   -------------------------------------------------------------------------- */
+.ro-section-motivos {
+  background-color: var(--color-secondary-50);
+  padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.ro-section-motivos[hidden] {
+  display: none !important;
+}
+
+.ro-motivos__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-xl);
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.ro-motivos__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  text-align: left;
+}
+
+.ro-motivos__title {
+  color: var(--color-secondary-600);
+  margin: 0;
+}
+
+.ro-motivos__intro {
+  color: var(--color-neutral-700);
+  margin: 0;
+}
+
+.ro-motivos__visual {
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .ro-section-motivos {
+    padding: 96px 80px;
+  }
+
+  .ro-motivos__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    align-items: start;
+    gap: var(--spacing-3xl);
+    max-width: 1040px;
+  }
+
+  .ro-motivos__copy {
+    max-width: 480px;
+  }
+
+  .ro-motivos__visual .ro-stat-bento {
+    margin-inline: 0;
+    margin-inline-start: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   03 / PROFESIONALES (grilla y tarjetas definidas en components/pro-card.css)
+   -------------------------------------------------------------------------- */
+.ro-section-profesional {
+  background-color: var(--pro-bg, var(--color-secondary-950));
+  padding: 48px 0;
+}
+
+.ro-profesionales__title {
+  color: var(--pro-text, var(--color-base-white));
+  text-align: left;
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  padding-inline: var(--spacing-xl);
+}
+
+@media (min-width: 992px) {
+  .ro-section-profesional {
+    padding: 96px 0;
+  }
+
+  .ro-profesionales__title {
+    margin-bottom: 48px;
+    padding-inline: var(--spacing-md);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   04 / HORARIOS DISPONIBLES
+   -------------------------------------------------------------------------- */
+.ro-section-horarios {
+  background-color: var(--color-base-white);
+  padding: 56px 16px;
+}
+
+.ro-horarios__layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 858px;
+  margin-inline: auto;
+}
+
+.ro-horarios__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.ro-horarios__title {
+  color: var(--color-secondary-600);
+  text-align: center;
+  margin: 0;
+}
+
+.ro-horarios__tag {
+  align-self: center;
+  text-align: center;
+}
+
+.ro-horarios__list-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.ro-horarios__selector {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.ro-horarios__selector-label {
+  color: var(--color-secondary-900);
+}
+
+.ro-horarios__schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ro-schedule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-secondary-200);
+  border-radius: var(--radius-md);
+  min-height: 56px;
+  padding: 14px 20px;
+}
+
+.ro-schedule-item__day {
+  color: var(--color-secondary-800);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.ro-schedule-item__time {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ro-schedule-item--available .ro-schedule-item__time {
+  color: var(--color-secondary-800);
+  font-weight: var(--font-weight-bold);
+}
+
+.ro-schedule-item--unavailable .ro-schedule-item__time {
+  color: var(--color-secondary-600);
+  font-weight: var(--font-weight-regular);
+  opacity: 0.65;
+}
+
+.ro-horarios__note {
+  color: var(--color-secondary-700);
+  text-align: center;
+  margin: 8px 0 0;
+}
+
+@media (min-width: 992px) {
+  .ro-section-horarios {
+    padding: 96px 80px;
+  }
+
+  .ro-horarios__layout {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 64px;
+  }
+
+  .ro-horarios__header {
+    align-items: flex-end;
+    width: 280px;
+    max-width: 280px;
+    flex-shrink: 0;
+  }
+
+  .ro-horarios__title {
+    text-align: right;
+  }
+
+  .ro-horarios__selector-label {
+    text-align: right;
+  }
+
+  .ro-horarios__tag {
+    align-self: flex-end;
+    text-align: right;
+  }
+
+  .ro-horarios__list-wrap {
+    gap: 12px;
+  }
+
+  .ro-schedule-item {
+    padding: 16px 24px;
+  }
+
+  .ro-schedule-item__day,
+  .ro-schedule-item__time {
+    font-size: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   05 / FORMULARIO
+   -------------------------------------------------------------------------- */
+.ro-section-formulario {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-secondary-800);
+  background-image:
+    radial-gradient(
+      ellipse 70% 55% at 50% 42%,
+      rgba(102, 174, 173, 0.2) 0%,
+      rgba(44, 113, 113, 0.08) 52%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-secondary-700) 0%,
+      var(--color-secondary-800) 58%,
+      var(--color-secondary-900) 100%
+    );
+  padding: 48px 16px 64px;
+}
+
+.ro-section-formulario::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image:
+    linear-gradient(to right, #9fcaca 1px, transparent 1px),
+    linear-gradient(to bottom, #9fcaca 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: top center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 76% 70% at 50% 52%,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.85) 55%,
+    rgba(0, 0, 0, 1) 75%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 76% 70% at 50% 52%,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.85) 55%,
+    rgba(0, 0, 0, 1) 75%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.ro-formulario__title {
+  position: relative;
+  z-index: 1;
+  color: var(--color-base-white);
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto 32px;
+}
+
+.ro-form-card {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background-color: var(--color-base-white);
+  border: 1px solid rgba(159, 202, 202, 0.45);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 24px 48px -12px rgba(20, 23, 20, 0.35),
+    0 8px 20px -6px rgba(25, 47, 46, 0.25);
+  padding: 26px 20px 20px;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.ro-form-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 6px;
+  background-color: var(--color-secondary-400);
+}
+
+.ro-form-card__title {
+  color: var(--color-secondary-950);
+  margin: 0 0 6px;
+}
+
+.ro-form-card__subtitle {
+  color: var(--color-neutral-600);
+  margin: 0;
+}
+
+.ro-profesional-box,
+.ro-tutor-box {
+  background-color: var(--color-secondary-50);
+  border: 1.5px solid var(--color-secondary-500);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.ro-tutor-box__title {
+  color: var(--color-secondary-950);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  margin: 0 0 2px;
+}
+
+.ro-tutor-box__subtitle {
+  color: var(--color-secondary-700);
+  margin: 0 0 14px;
+}
+
+.ro-form-card__privacy {
+  color: var(--color-neutral-500);
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+@media (min-width: 992px) {
+  .ro-section-formulario {
+    padding: 96px 80px;
+  }
+
+  .ro-formulario__title {
+    margin-bottom: 48px;
+  }
+
+  .ro-form-card {
+    padding: 38px 32px 32px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   06 / PANTALLA DE CONFIRMACIÓN
+   -------------------------------------------------------------------------- */
+.ro-confirmation-screen {
+  min-height: 100dvh;
+  background-color: var(--color-secondary-950);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 64px 20px;
+}
+
+.ro-confirmation-screen[hidden] {
+  display: none !important;
+}
+
+.ro-confirmation-screen__title {
+  color: var(--color-base-white);
+  margin: 0 0 4px;
+}
+
+.ro-confirmation-screen__desc {
+  color: var(--color-secondary-100);
+  margin: 0;
+}
+
+.ro-confirmation-screen__note {
+  color: var(--color-base-white);
+  text-align: center;
+  max-width: 540px;
+  margin: 0;
+}
+
+.ro-confirmation-screen__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ro-confirmation-screen__pay-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--color-secondary-400);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ro-confirmation-screen__pay-link:hover,
+.ro-confirmation-screen__pay-link:focus-visible {
+  color: var(--color-secondary-300);
+}
+
+.ro-confirmation-screen__home-link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--color-secondary-300);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ro-confirmation-screen__home-link:hover,
+.ro-confirmation-screen__home-link:focus-visible {
+  color: var(--color-base-white);
+}
+
+.ro-payment-panel {
+  background-color: var(--color-secondary-900);
+  border: 1px solid var(--color-secondary-600);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  width: 100%;
+  max-width: 540px;
+  color: var(--color-secondary-100);
+}
+
+.ro-payment-panel__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-secondary-800);
+}
+
+.ro-payment-panel__row:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+  .ro-alert-success {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 20px;
+  }
+}
