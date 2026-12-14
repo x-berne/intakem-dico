@@ -107,8 +107,10 @@ Nunca uses `#FFFFFF` ni `#000000` puros:
 - **Secondary (`--color-brand-secondary`):** `#339999` (`--color-secondary-500` en Light, `#66AEAD` `--color-secondary-400` en Dark). Tono para verticales especializadas como la **Landing de Consulta Médica**.
 - **Accent (`--color-brand-accent`):** `#C5CF44` (`--color-accent-300`), usado para focos (`--color-border-active`, `2px`) y acentos puntuales.
 
-### Aplicación Semántica
-- Los tokens semánticos (`--color-bg-default`, `--color-bg-surface`, `--color-text-primary`, `--color-action-cta-bg`, `--color-border-default`) se configuran en `foundation/theme.css` según la paleta de la landing (`primary` en sitios generales, `secondary` en la landing de consulta médica).
+### Aplicación Semántica (`data-ro-theme`)
+- `foundation/theme.css` expone la escala activa `--color-theme-50..950` + `--color-theme-rgb` y los tokens semánticos (`--color-bg-surface`, `--color-bg-input`, `--color-text-brand`, `--color-action-cta-bg`, `--color-border-default`).
+- **Default (`:root` / `data-ro-theme="primary"`):** Mapea todo el sistema a `primary` (Homepage institucional).
+- **Vertical médica (`data-ro-theme="secondary"`):** Se activa en `<html data-ro-theme="secondary">` (o en un contenedor puntual) y cambia automáticamente `theme.css`, `components.css` y `bootstrap.bridge.css` a la escala `secondary`.
 
 ---
 

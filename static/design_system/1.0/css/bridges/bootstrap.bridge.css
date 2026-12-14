@@ -2,30 +2,31 @@
    RED ORIGEN - Design System 1.0 · Bridges / Bootstrap 5.3 Bridge
    ========================================================================== */
 
-:root {
+:root,
+[data-ro-theme] {
   --bs-font-sans-serif: var(--font-sans);
   --bs-font-monospace: var(--font-mono);
   --bs-body-font-family: var(--font-sans);
   --bs-body-bg: var(--color-bg-default);
   --bs-body-color: var(--color-text-primary);
-  --bs-primary: var(--color-secondary-500);
-  --bs-primary-rgb: 51, 153, 153;
-  --bs-secondary: var(--color-secondary-700);
+  --bs-primary: var(--color-action-cta-bg);
+  --bs-primary-rgb: var(--color-theme-rgb);
+  --bs-secondary: var(--color-theme-700);
   --bs-success: var(--color-status-success);
   --bs-danger: var(--color-status-danger);
-  --bs-border-color: var(--color-secondary-300);
+  --bs-border-color: var(--color-border-default);
   --bs-border-radius: var(--radius-md);
   --bs-border-radius-lg: var(--radius-xl);
   --bs-focus-ring-color: rgba(197, 207, 68, 0.35);
 }
 
-/* Bootstrap Form Controls -> RED ORIGEN Secondary Input / Textarea */
+/* Bootstrap Form Controls -> RED ORIGEN Themed Input / Textarea */
 .ro-form .form-label {
   display: inline-flex;
   align-items: baseline;
   gap: 2px;
   margin-bottom: 6px;
-  color: var(--color-secondary-950);
+  color: var(--color-theme-950);
   font-family: var(--font-sans);
   font-size: var(--text-label-md);
   font-weight: var(--font-weight-medium);
@@ -40,10 +41,10 @@
 .ro-form .form-control,
 .ro-form .form-select,
 .ro-select {
-  background-color: var(--color-secondary-100);
-  border: 1px solid var(--color-secondary-300);
+  background-color: var(--color-bg-input);
+  border: 1px solid var(--color-border-default);
   border-radius: var(--radius-md);
-  color: var(--color-secondary-950);
+  color: var(--color-theme-950);
   font-family: var(--font-sans);
   font-size: var(--text-body-sm);
   line-height: var(--leading-normal);
@@ -78,12 +79,12 @@
 .ro-form .form-control:focus,
 .ro-form .form-select:focus,
 .ro-select:focus {
-  background-color: var(--color-secondary-100);
-  border-color: var(--color-accent-300);
+  background-color: var(--color-bg-input);
+  border-color: var(--color-border-active);
   border-width: 2px;
   padding: 9px 13px;
   box-shadow: none;
-  color: var(--color-secondary-950);
+  color: var(--color-theme-950);
 }
 
 .ro-form .form-select:focus,
@@ -115,7 +116,7 @@
 
 .ro-form .form-text {
   margin-top: 6px;
-  color: var(--color-secondary-700);
+  color: var(--color-theme-700);
   font-size: var(--text-caption);
   line-height: var(--leading-normal);
 }

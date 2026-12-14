@@ -44,30 +44,30 @@
 }
 
 .ro-btn-primary {
-  background-color: var(--color-secondary-500);
+  background-color: var(--color-action-cta-bg);
   color: var(--color-base-white);
 }
 
 .ro-btn-primary:hover,
 .ro-btn-primary:focus-visible {
-  background-color: var(--color-secondary-600);
+  background-color: var(--color-action-cta-hover);
   color: var(--color-base-white);
 }
 
 .ro-btn-primary:active {
-  background-color: var(--color-secondary-700);
+  background-color: var(--color-action-cta-pressed);
   color: var(--color-base-white);
 }
 
 .ro-btn-dark {
-  background-color: var(--color-secondary-950);
+  background-color: var(--color-theme-950);
   color: var(--color-base-white);
   padding: 0.5rem 1rem;
 }
 
 .ro-btn-dark:hover,
 .ro-btn-dark:focus-visible {
-  background-color: var(--color-secondary-900);
+  background-color: var(--color-theme-900);
   color: var(--color-base-white);
 }
 
@@ -84,7 +84,7 @@
 
 .ro-btn-link-light:hover,
 .ro-btn-link-light:focus-visible {
-  color: var(--color-secondary-300);
+  color: var(--color-theme-300);
 }
 
 .ro-btn-link-light:focus-visible {
@@ -103,9 +103,9 @@
   max-width: 100%;
   padding: 5px 12px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--ro-tag-border, var(--color-secondary-300));
-  background-color: var(--ro-tag-bg, var(--color-secondary-100));
-  color: var(--ro-tag-color, var(--color-secondary-800));
+  border: 1px solid var(--ro-tag-border, var(--color-border-default));
+  background-color: var(--ro-tag-bg, var(--color-bg-input));
+  color: var(--ro-tag-color, var(--color-theme-800));
 }
 
 .ro-tag--outline {
@@ -113,20 +113,20 @@
 }
 
 .ro-tag--dark {
-  --ro-tag-bg: var(--color-secondary-800);
-  --ro-tag-border: var(--color-secondary-700);
-  --ro-tag-color: var(--color-secondary-200);
+  --ro-tag-bg: var(--color-theme-800);
+  --ro-tag-border: var(--color-theme-700);
+  --ro-tag-color: var(--color-theme-200);
 }
 
 .ro-feature-pill {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background-color: var(--color-secondary-900);
-  border: 1px solid var(--color-secondary-800);
+  background-color: var(--color-theme-900);
+  border: 1px solid var(--color-theme-800);
   border-radius: var(--radius-md);
   padding: 8px 14px 8px 12px;
-  color: var(--color-secondary-100);
+  color: var(--color-theme-100);
 }
 
 .ro-feature-pill__check {
@@ -136,7 +136,7 @@
   width: 20px;
   height: 20px;
   border-radius: var(--radius-full);
-  background-color: var(--color-secondary-500);
+  background-color: var(--color-action-cta-bg);
   color: var(--color-base-white);
   font-size: 12px;
   font-weight: var(--font-weight-bold);
@@ -153,14 +153,14 @@
 }
 
 .ro-faq-item {
-  background-color: var(--color-secondary-50);
-  border: 1px solid var(--color-secondary-300);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
   border-radius: var(--radius-lg);
   transition: border-color var(--motion-duration-fast) var(--motion-ease-standard);
 }
 
 .ro-faq-item[open] {
-  border-color: var(--color-secondary-500);
+  border-color: var(--color-action-cta-bg);
 }
 
 .ro-faq-summary {
@@ -171,7 +171,7 @@
   gap: 16px;
   padding: 18px 20px;
   cursor: pointer;
-  color: var(--color-secondary-900);
+  color: var(--color-theme-900);
   font-family: var(--font-sans);
   font-size: var(--text-label-lg);
   font-weight: var(--font-weight-medium);
@@ -193,7 +193,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-secondary-600);
+  color: var(--color-text-brand);
   font-size: 1rem;
   flex-shrink: 0;
   transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
@@ -215,7 +215,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  background-color: var(--color-secondary-950);
+  background-color: var(--color-theme-950);
   border: 1.5px solid var(--color-status-success);
   border-radius: var(--radius-lg);
   padding: 20px 22px;
