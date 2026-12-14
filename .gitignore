@@ -14,8 +14,23 @@ pnpm-debug.log*
 
 # environment variables
 .env
+.env.local
 .env.production
+.env.*.local
 
-# macOS-specific files
+# OS-specific files
 .DS_Store
+Thumbs.db
+desktop.ini
+
+# editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# HTML files (ignore all except main intake landing index.html)
+*.html
+!/index.html
+
 
