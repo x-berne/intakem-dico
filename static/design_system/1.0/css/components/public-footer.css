@@ -3,9 +3,45 @@
    ========================================================================== */
 
 .ro-footer {
-  background-color: var(--color-secondary-50);
-  border-top: 1px solid var(--color-secondary-200);
-  color: var(--color-secondary-700);
+  /* Tokens locales del componente (default: primary) */
+  --ro-footer-bg: var(--color-primary-50);
+  --ro-footer-border: var(--color-primary-200);
+  --ro-footer-text: var(--color-primary-700);
+  --ro-footer-text-strong: var(--color-primary-800);
+  --ro-footer-muted: var(--color-primary-600);
+  --ro-footer-brand: var(--color-primary-600);
+  --ro-footer-brand-hover: var(--color-primary-700);
+  --ro-footer-link-hover: var(--color-primary-950);
+  --ro-footer-icon: var(--color-primary-600);
+
+  background-color: var(--ro-footer-bg);
+  border-top: 1px solid var(--ro-footer-border);
+  color: var(--ro-footer-text);
+}
+
+/* Variantes de tema */
+.ro-footer--primary {
+  --ro-footer-bg: var(--color-primary-50);
+  --ro-footer-border: var(--color-primary-200);
+  --ro-footer-text: var(--color-primary-700);
+  --ro-footer-text-strong: var(--color-primary-800);
+  --ro-footer-muted: var(--color-primary-600);
+  --ro-footer-brand: var(--color-primary-600);
+  --ro-footer-brand-hover: var(--color-primary-700);
+  --ro-footer-link-hover: var(--color-primary-950);
+  --ro-footer-icon: var(--color-primary-600);
+}
+
+.ro-footer--secondary {
+  --ro-footer-bg: var(--color-secondary-50);
+  --ro-footer-border: var(--color-secondary-200);
+  --ro-footer-text: var(--color-secondary-700);
+  --ro-footer-text-strong: var(--color-secondary-800);
+  --ro-footer-muted: var(--color-secondary-600);
+  --ro-footer-brand: var(--color-secondary-500);
+  --ro-footer-brand-hover: var(--color-secondary-700);
+  --ro-footer-link-hover: var(--color-secondary-950);
+  --ro-footer-icon: var(--color-secondary-600);
 }
 
 .ro-footer__body {
@@ -37,13 +73,13 @@
 .ro-footer__brand {
   display: inline-flex;
   align-items: center;
-  color: var(--color-secondary-500);
+  color: var(--ro-footer-brand);
   text-decoration: none;
   transition: color var(--motion-duration-fast) var(--motion-ease-standard);
 }
 
 .ro-footer__brand:hover {
-  color: var(--color-secondary-700);
+  color: var(--ro-footer-brand-hover);
 }
 
 .ro-footer__brand:focus-visible {
@@ -60,7 +96,7 @@
 }
 
 .ro-footer__subtitle {
-  color: var(--color-secondary-700);
+  color: var(--ro-footer-text);
   line-height: var(--leading-tight);
   margin: 0;
 }
@@ -86,14 +122,14 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--color-secondary-700);
+  color: var(--ro-footer-text);
 }
 
 .ro-footer__link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--color-secondary-700);
+  color: var(--ro-footer-text);
   font-family: var(--font-sans);
   font-size: var(--text-body-md);
   font-weight: var(--font-weight-regular);
@@ -109,7 +145,7 @@
 
 .ro-footer__link:hover,
 .ro-footer__link:focus-visible {
-  color: var(--color-secondary-950);
+  color: var(--ro-footer-link-hover);
 }
 
 .ro-footer__link:focus-visible {
@@ -126,12 +162,12 @@
   justify-content: center;
   font-size: 18px;
   flex-shrink: 0;
-  color: var(--color-secondary-600);
+  color: var(--ro-footer-icon);
 }
 
 /* Barra inferior: aviso de confidencialidad + copyright */
 .ro-footer__bottom {
-  border-top: 1px solid var(--color-secondary-200);
+  border-top: 1px solid var(--ro-footer-border);
   padding-top: 24px;
   display: flex;
   flex-direction: column;
@@ -139,18 +175,18 @@
 }
 
 .ro-footer__privacy {
-  color: var(--color-secondary-700);
+  color: var(--ro-footer-text);
   margin: 0;
   max-width: 560px;
 }
 
 .ro-footer__privacy-lead {
   font-weight: var(--font-weight-bold);
-  color: var(--color-secondary-800);
+  color: var(--ro-footer-text-strong);
 }
 
 .ro-footer__copy {
-  color: var(--color-secondary-600);
+  color: var(--ro-footer-muted);
   margin: 0;
 }
 

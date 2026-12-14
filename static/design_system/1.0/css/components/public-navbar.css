@@ -3,15 +3,54 @@
    ========================================================================== */
 
 .ro-navbar {
-  background-color: var(--color-secondary-500);
+  /* Tokens locales del componente (default: primary) */
+  --ro-navbar-bg: var(--color-primary-600);
+  --ro-navbar-link-color: var(--color-primary-950);
+  --ro-navbar-link-hover: var(--color-base-white);
+  --ro-navbar-toggler-color: var(--color-base-white);
+  --ro-navbar-mobile-bg: var(--color-primary-700);
+  --ro-navbar-mobile-border: rgba(28, 48, 15, 0.16);
+  --ro-navbar-mobile-link-color: var(--color-base-white);
+  --ro-navbar-mobile-link-hover: var(--color-primary-100);
+  --ro-navbar-cta-bg: var(--color-primary-950);
+  --ro-navbar-cta-bg-hover: var(--color-primary-900);
+
+  background-color: var(--ro-navbar-bg);
   min-height: 64px;
-  padding: 0 20px;
+  padding: 0 24px;
   position: sticky;
   top: 0;
   z-index: 1030;
   transition: transform var(--motion-duration-base) var(--motion-ease-standard),
     opacity var(--motion-duration-base) var(--motion-ease-standard);
   will-change: transform, opacity;
+}
+
+/* Variantes de tema */
+.ro-navbar--primary {
+  --ro-navbar-bg: var(--color-primary-600);
+  --ro-navbar-link-color: var(--color-primary-950);
+  --ro-navbar-link-hover: var(--color-base-white);
+  --ro-navbar-toggler-color: var(--color-base-white);
+  --ro-navbar-mobile-bg: var(--color-primary-700);
+  --ro-navbar-mobile-border: rgba(28, 48, 15, 0.16);
+  --ro-navbar-mobile-link-color: var(--color-base-white);
+  --ro-navbar-mobile-link-hover: var(--color-primary-100);
+  --ro-navbar-cta-bg: var(--color-primary-950);
+  --ro-navbar-cta-bg-hover: var(--color-primary-900);
+}
+
+.ro-navbar--secondary {
+  --ro-navbar-bg: var(--color-secondary-500);
+  --ro-navbar-link-color: var(--color-secondary-950);
+  --ro-navbar-link-hover: var(--color-base-white);
+  --ro-navbar-toggler-color: var(--color-base-white);
+  --ro-navbar-mobile-bg: var(--color-secondary-600);
+  --ro-navbar-mobile-border: rgba(25, 47, 46, 0.16);
+  --ro-navbar-mobile-link-color: var(--color-base-white);
+  --ro-navbar-mobile-link-hover: var(--color-secondary-100);
+  --ro-navbar-cta-bg: var(--color-secondary-950);
+  --ro-navbar-cta-bg-hover: var(--color-secondary-900);
 }
 
 .ro-navbar--hidden {
@@ -55,7 +94,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  color: var(--color-secondary-950);
+  color: var(--ro-navbar-link-color);
   font-family: var(--font-sans);
   font-size: var(--text-label-md);
   font-weight: var(--font-weight-medium);
@@ -68,7 +107,7 @@
 
 .ro-navbar__link:hover,
 .ro-navbar__link:focus-visible {
-  color: var(--color-base-white);
+  color: var(--ro-navbar-link-hover);
 }
 
 .ro-navbar__link:focus-visible {
@@ -86,7 +125,7 @@
   background: transparent;
   border: 0;
   padding: 6px 4px;
-  color: var(--color-base-white);
+  color: var(--ro-navbar-toggler-color);
   font-family: var(--font-sans);
   font-size: var(--text-label-lg);
   font-weight: var(--font-weight-medium);
@@ -133,10 +172,10 @@
 }
 
 .ro-navbar__mobile-menu {
-  background-color: var(--color-secondary-600);
-  border-top: 1px solid rgba(25, 47, 46, 0.16);
-  margin-inline: -20px;
-  padding: 16px 20px 20px;
+  background-color: var(--ro-navbar-mobile-bg);
+  border-top: 1px solid var(--ro-navbar-mobile-border);
+  margin-inline: -24px;
+  padding: 16px 24px 20px;
 }
 
 .ro-navbar__mobile-links {
@@ -153,7 +192,7 @@
   align-items: center;
   gap: 0.35em;
   padding: 6px 0;
-  color: var(--color-base-white);
+  color: var(--ro-navbar-mobile-link-color);
   font-family: var(--font-sans);
   font-size: var(--text-label-lg);
   font-weight: var(--font-weight-medium);
@@ -162,7 +201,7 @@
 
 .ro-navbar__mobile-link:hover,
 .ro-navbar__mobile-link:focus-visible {
-  color: var(--color-secondary-100);
+  color: var(--ro-navbar-mobile-link-hover);
 }
 
 .ro-navbar__wsp-icon {
@@ -172,10 +211,19 @@
   flex-shrink: 0;
 }
 
+.ro-navbar .ro-btn-dark {
+  background-color: var(--ro-navbar-cta-bg);
+}
+
+.ro-navbar .ro-btn-dark:hover,
+.ro-navbar .ro-btn-dark:focus-visible {
+  background-color: var(--ro-navbar-cta-bg-hover);
+}
+
 @media (min-width: 992px) {
   .ro-navbar {
     min-height: 72px;
-    padding: 0 48px;
+    padding: 0 64px;
   }
 
   .ro-navbar__inner {
