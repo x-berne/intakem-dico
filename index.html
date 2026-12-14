@@ -52,6 +52,7 @@
     <link rel="stylesheet" href="./static/design_system/1.0/css/components/public-footer.css" />
     <link rel="stylesheet" href="./static/design_system/1.0/css/components/pro-card.css" />
     <link rel="stylesheet" href="./static/design_system/1.0/css/components/stat-bento.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/reprocann-card.css" />
     <link rel="stylesheet" href="./static/design_system/1.0/css/bridges/bootstrap.bridge.css" />
     <link rel="stylesheet" href="./static/design_system/1.0/css/modules/intake-medico.css" />
   </head>
@@ -629,6 +630,91 @@
               </p>
             </div>
           </div>
+        </section>
+
+        <!-- 04B / GESTIÓN REPROCANN -->
+        <section
+          id="gestion-reprocann"
+          class="ro-section-reprocann"
+          aria-labelledby="gestion-reprocann-heading"
+        >
+          <article class="ro-reprocann-card" data-aos="fade-up">
+            <div class="ro-reprocann-card__content">
+              <div class="ro-reprocann-card__header">
+                <p class="ro-reprocann-card__eyebrow">¿Querés iniciar una gestión?</p>
+                <h2
+                  id="gestion-reprocann-heading"
+                  class="ro-heading-lg ro-reprocann-card__title"
+                >
+                  Conocé el REPROCANN antes de iniciar tu trámite
+                </h2>
+                <p class="ro-body-md ro-reprocann-card__lead">
+                  El
+                  <a
+                    href="https://www.argentina.gob.ar/salud/cannabis-medicinal/reprocann"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ro-reprocann-card__link"
+                    >REPROCANN</a
+                  >
+                  es el registro nacional que autoriza a pacientes con indicación médica a acceder
+                  al cannabis medicinal de forma legal: cultivando para sí, a través de un familiar
+                  o de una organización autorizada.
+                </p>
+              </div>
+
+              <div class="ro-reprocann-card__data">
+                <ul class="ro-reprocann-card__stats" aria-label="Datos oficiales del REPROCANN">
+                  <li class="ro-reprocann-card__stat">
+                    <span class="ro-reprocann-card__stat-value">344.353</span>
+                    <span class="ro-reprocann-card__stat-label">
+                      trámites de pacientes vigentes
+                    </span>
+                  </li>
+                  <li class="ro-reprocann-card__stat">
+                    <span class="ro-reprocann-card__stat-value">204</span>
+                    <span class="ro-reprocann-card__stat-label">
+                      organizaciones autorizadas a cultivar
+                    </span>
+                  </li>
+                  <li class="ro-reprocann-card__stat">
+                    <span class="ro-reprocann-card__stat-value">827</span>
+                    <span class="ro-reprocann-card__stat-label">
+                      médicos habilitados para indicar
+                    </span>
+                  </li>
+                </ul>
+
+                <p class="ro-caption ro-reprocann-card__source">
+                  Fuente: Ministerio de Salud, respuesta a pedido de acceso a la información
+                  (septiembre 2026). Cuenta trámites, no personas.
+                </p>
+              </div>
+            </div>
+
+            <div class="ro-reprocann-card__aside">
+              <figure class="ro-reprocann-card__media">
+                <div class="ro-reprocann-card__frame">
+                  <img
+                    src="./static/assets/reprocann-card.webp"
+                    alt="Persona con guantes sosteniendo un plantín de cannabis medicinal en maceta"
+                    class="ro-reprocann-card__img"
+                    loading="lazy"
+                  />
+                </div>
+              </figure>
+
+              <a
+                href="#comenzar-gestion"
+                class="ro-btn ro-btn-primary ro-reprocann-card__cta"
+              >
+                <span>Comenzar gestión</span>
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </div>
+          </article>
         </section>
 
         <!-- 05 / FORMULARIO -->

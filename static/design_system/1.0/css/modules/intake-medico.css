@@ -493,6 +493,26 @@
 }
 
 /* --------------------------------------------------------------------------
+   03B / GESTIÓN REPROCANN (.ro-reprocann-card en tema primary)
+   -------------------------------------------------------------------------- */
+.ro-section-reprocann {
+  background-color: var(--color-base-white);
+  padding: var(--spacing-3xl) var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+  .ro-section-reprocann {
+    padding-inline: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 992px) {
+  .ro-section-reprocann {
+    padding: var(--spacing-5xl) var(--spacing-xl);
+  }
+}
+
+/* --------------------------------------------------------------------------
    04 / HORARIOS DISPONIBLES
    -------------------------------------------------------------------------- */
 .ro-section-horarios {
