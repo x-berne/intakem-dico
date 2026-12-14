@@ -7,6 +7,7 @@
   --pro-bg: var(--color-secondary-950);
   --pro-card: var(--color-secondary-900);
   --pro-border: var(--color-secondary-600);
+  --pro-divider: color-mix(in srgb, var(--pro-border) 50%, transparent);
   --pro-text: var(--color-secondary-50);
   --pro-text-2: var(--color-secondary-200);
   --pro-accent: var(--color-secondary-500);
@@ -23,6 +24,7 @@
     --pro-bg: var(--color-secondary-100);
     --pro-card: var(--color-base-white);
     --pro-border: var(--color-secondary-200);
+    --pro-divider: var(--color-secondary-200);
     --pro-text: var(--color-secondary-950);
     --pro-text-2: var(--color-secondary-800);
     --pro-accent: var(--color-secondary-600);
@@ -58,18 +60,63 @@
   gap: 10px;
 }
 
-@media (min-width: 640px) {
+@media (max-width: 639.98px) {
+  .pro-grid > li:not(:first-child) {
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--pro-divider);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 991.98px) {
   .pro-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    column-gap: 0;
+    row-gap: var(--spacing-xl);
+  }
+
+  .pro-grid > li:nth-child(odd) {
+    padding-right: 16px;
+  }
+
+  .pro-grid > li:nth-child(even) {
+    padding-left: 16px;
+    border-left: 1px solid var(--pro-divider);
+  }
+
+  .pro-grid > li:nth-child(n + 3) {
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--pro-divider);
   }
 }
 
 @media (min-width: 992px) {
   .pro-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    column-gap: 0;
+    row-gap: var(--spacing-xl);
     padding: 0 var(--spacing-md);
+  }
+
+  .pro-grid > li {
+    padding-inline: 20px;
+  }
+
+  .pro-grid > li:nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .pro-grid > li:nth-child(3n) {
+    padding-right: 0;
+  }
+
+  .pro-grid > li:not(:nth-child(3n + 1)) {
+    border-left: 1px solid var(--pro-divider);
+  }
+
+  .pro-grid > li:nth-child(n + 4) {
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--pro-divider);
   }
 }
 
@@ -77,6 +124,11 @@
 .pro-grid:has(> li:only-child) {
   grid-template-columns: minmax(0, 360px);
   justify-content: center;
+}
+
+.pro-grid:has(> li:only-child) > li {
+  padding: 0;
+  border: 0;
 }
 
 /* Tarjeta de profesional */
