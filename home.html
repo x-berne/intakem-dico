@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es" data-ro-theme="primary">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RED ORIGEN | Cooperativa de Cannabis Medicinal</title>
+    <meta
+      name="description"
+      content="ORIGEN democratiza el acceso a terapias cannábicas seguras y eficaces en Argentina, integrando cultivo agroecológico, investigación científica, trazabilidad y salud integral."
+    />
+    <meta name="theme-color" content="#409900" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content="RED ORIGEN" />
+    <meta property="og:title" content="RED ORIGEN | Cooperativa de Cannabis Medicinal" />
+    <meta
+      property="og:description"
+      content="Ciencia médica, cultivo regenerativo y salud integral. Cooperativa de cannabis medicinal en Argentina bajo el enfoque #UnaSolaSalud."
+    />
+    <meta property="og:image" content="./static/assets/og-image.jpg" />
+    <link rel="icon" type="image/svg+xml" href="./static/assets/favicon.svg" />
+
+    <!-- Google Fonts: Space Grotesk, Geist, Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;700&family=Geist:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS: Bootstrap, Icons, AOS y Design System 1.0 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"
+    />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/fonts.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/tokens.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/theme.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/foundation/motion.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/components.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/public-navbar.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/public-footer.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/bridges/bootstrap.bridge.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/modules/homepage.css" />
+  </head>
+  <body>
+    <svg aria-hidden="true" focusable="false" style="display: none">
+      <symbol id="ro-icon-arrow-right" viewBox="0 0 16 16">
+        <path d="M2.5 8h10.5" />
+        <path d="M8.5 3.5L13 8l-4.5 4.5" />
+      </symbol>
+      <symbol id="ro-icon-arrow-up-right" viewBox="0 0 16 16">
+        <path d="M4 12L12 4" />
+        <path d="M5.5 4H12v6.5" />
+      </symbol>
+      <symbol id="ro-icon-arrow-return" viewBox="0 0 16 16">
+        <path d="M13 4v4.5a2 2 0 0 1-2 2H3.5" />
+        <path d="M6.5 7.5L3.5 10.5l3 3" />
+      </symbol>
+      <symbol id="ro-icon-chevron-down" viewBox="0 0 16 16">
+        <path d="M3.5 6L8 10.5L12.5 6" />
+      </symbol>
+      <symbol id="ro-icon-close" viewBox="0 0 16 16">
+        <path d="M3.5 3.5L12.5 12.5" />
+        <path d="M12.5 3.5L3.5 12.5" />
+      </symbol>
+    </svg>
+
+    <!-- NAVBAR -->
+    <nav class="ro-navbar ro-navbar--primary" aria-label="Navegación principal">
+      <div class="ro-navbar__inner">
+        <a href="#inicio" class="ro-navbar__brand" aria-label="RED ORIGEN — Inicio">
+          <img
+            src="./static/assets/logo-red-origen.svg"
+            alt="RED ORIGEN"
+            class="ro-navbar__logo"
+            width="160"
+            height="34"
+          />
+        </a>
+
+        <!-- Desktop links -->
+        <ul class="ro-navbar__links d-none d-lg-flex">
+          <li>
+            <a class="ro-navbar__link" href="#proposito">
+              Nosotros
+              <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                <use href="#ro-icon-arrow-right" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="ro-navbar__link" href="#operaciones">
+              Proceso
+              <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                <use href="#ro-icon-arrow-right" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="ro-navbar__link" href="#portafolio">
+              Portafolio
+              <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                <use href="#ro-icon-arrow-right" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="ro-navbar__link" href="#impacto">
+              Impacto
+              <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                <use href="#ro-icon-arrow-right" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a class="ro-navbar__link" href="#paradigma">
+              Paradigma
+              <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                <use href="#ro-icon-arrow-right" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Desktop CTA -->
+        <a href="./index.html" class="ro-btn ro-btn-dark d-none d-lg-inline-flex">
+          <span>Consulta médica</span>
+          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+            <use href="#ro-icon-arrow-up-right" />
+          </svg>
+        </a>
+
+        <!-- Mobile Toggler -->
+        <button
+          class="ro-navbar__toggler d-lg-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mobileNavMenu"
+          aria-controls="mobileNavMenu"
+          aria-expanded="false"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="ro-navbar__toggler-open">
+            <span>Menú</span>
+            <span class="ro-navbar__toggler-icon" aria-hidden="true">
+              <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                <use href="#ro-icon-chevron-down" />
+              </svg>
+            </span>
+          </span>
+          <span class="ro-navbar__toggler-close" aria-hidden="true">
+            <svg class="ro-arrow-icon ro-navbar__close-icon" aria-hidden="true" focusable="false">
+              <use href="#ro-icon-close" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Mobile Collapse Menu -->
+      <div class="collapse d-lg-none" id="mobileNavMenu">
+        <div class="ro-navbar__mobile-menu">
+          <ul class="ro-navbar__mobile-links">
+            <li>
+              <a class="ro-navbar__mobile-link" href="#proposito">
+                Nosotros
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="ro-navbar__mobile-link" href="#operaciones">
+                Proceso
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="ro-navbar__mobile-link" href="#portafolio">
+                Portafolio
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="ro-navbar__mobile-link" href="#impacto">
+                Impacto
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="ro-navbar__mobile-link" href="#paradigma">
+                Paradigma
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+          <a href="./index.html" class="ro-btn ro-btn-dark w-100">
+            <span>Consulta médica</span>
+            <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+              <use href="#ro-icon-arrow-up-right" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 01 / HERO -->
+    <header id="inicio" class="ro-home-hero">
+      <div class="ro-home-container">
+        <div class="ro-home-hero__grid">
+          <div data-aos="fade-up">
+            <span class="ro-tag ro-overline">
+              COOPERATIVA DE CANNABIS MEDICINAL · #UNASOLASALUD
+            </span>
+            <h1 class="ro-display-md mt-3 mb-3">
+              CIENCIA MÉDICA, CULTIVO REGENERATIVO Y SALUD INTEGRAL
+            </h1>
+            <p class="ro-body-lg ro-home-lead">
+              ORIGEN democratiza el acceso a terapias cannábicas seguras y eficaces en Argentina,
+              integrando cultivo avanzado, investigación científica, trazabilidad completa y salud
+              humana y animal.
+            </p>
+
+            <div class="ro-home-hero__actions mt-4">
+              <a href="./index.html" class="ro-btn ro-btn-primary">
+                Acceder a Consulta Médica
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-up-right" />
+                </svg>
+              </a>
+              <a href="#proposito" class="ro-btn ro-btn-outline">
+                Conocer la cooperativa
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="ro-home-hero__badges mt-4" aria-label="Pilares institucionales">
+              <span class="ro-tag ro-tag--outline ro-label-sm">REPROCANN</span>
+              <span class="ro-tag ro-tag--outline ro-label-sm">Salud Humana &amp; Veterinaria</span>
+              <span class="ro-tag ro-tag--outline ro-label-sm">I+D y Trazabilidad</span>
+            </div>
+          </div>
+
+          <div
+            class="ro-home-placeholder"
+            role="img"
+            aria-label="Foto sugerida: Cultivo agroecológico y Laboratorio ORIGEN"
+            data-aos="fade-up"
+            data-aos-delay="120"
+          >
+            <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
+            <span class="ro-home-placeholder__label">
+              Foto sugerida: Cultivo agroecológico / Laboratorio ORIGEN
+            </span>
+            <span class="ro-home-placeholder__hint">Placeholder visual · 4:3</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 02 / PROPÓSITO Y PRINCIPIOS -->
+      <section
+        id="proposito"
+        class="ro-home-section ro-home-section--surface"
+        aria-labelledby="proposito-heading"
+      >
+        <div class="ro-home-container">
+          <div class="ro-home-header" data-aos="fade-up">
+            <span class="ro-tag ro-overline">01 / PROPÓSITO E IDENTIDAD</span>
+            <h2 id="proposito-heading" class="ro-heading-xl">PROPÓSITO Y PRINCIPIOS</h2>
+            <p class="ro-body-lg ro-home-lead">
+              Nacimos en 2021 junto a la implementación del REPROCANN en Argentina para eliminar el
+              estigma, promover el enfoque #UnaSolaSalud —integrando salud humana, animal y
+              ambiental— y garantizar terapias cannábicas seguras, trazables y accesibles.
+            </p>
+          </div>
+
+          <div class="ro-home-mv-grid" data-aos="fade-up" data-aos-delay="60">
+            <article class="ro-home-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-bullseye"></i>
+              </div>
+              <h3 class="ro-heading-md">MISIÓN</h3>
+              <p class="ro-body-md">
+                Impulsar la investigación científica aplicada, la elaboración de derivados de alta
+                calidad, la formación comunitaria continua y la aplicación de lineamientos
+                agronómicos responsables.
+              </p>
+            </article>
+
+            <article class="ro-home-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-eye"></i>
+              </div>
+              <h3 class="ro-heading-md">VISIÓN</h3>
+              <p class="ro-body-md">
+                Consolidarnos como referencia nacional en el uso terapéutico y comunitario del
+                cannabis medicinal, combinando ética, innovación científica y un modelo cooperativo
+                con proyección replicable.
+              </p>
+            </article>
+          </div>
+
+          <div class="ro-home-values my-4" aria-label="Valores institucionales" data-aos="fade-up" data-aos-delay="100">
+            <span class="ro-overline">Valores</span>
+            <span class="ro-tag ro-label-md">Innovación</span>
+            <span class="ro-tag ro-label-md">Transparencia</span>
+            <span class="ro-tag ro-label-md">Calidad</span>
+            <span class="ro-tag ro-label-md">Compromiso</span>
+          </div>
+
+          <div class="ro-home-principles-grid" data-aos="fade-up" data-aos-delay="140">
+            <article class="ro-home-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-people"></i>
+              </div>
+              <h3 class="ro-heading-sm">NUESTRA COMUNIDAD</h3>
+              <p class="ro-body-sm">
+                Acompañamiento cercano a pacientes, familias y profesionales, construyendo redes
+                solidarias de acceso equitativo.
+              </p>
+            </article>
+
+            <article class="ro-home-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <h3 class="ro-heading-sm">LA TRANSPARENCIA</h3>
+              <p class="ro-body-sm">
+                Trazabilidad verificable en cada etapa productiva, cumplimiento REPROCANN y
+                comunicación clara con la comunidad.
+              </p>
+            </article>
+
+            <article class="ro-home-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-award"></i>
+              </div>
+              <h3 class="ro-heading-sm">LA CALIDAD</h3>
+              <p class="ro-body-sm">
+                Cultivo orgánico, análisis cromatográficos y controles rigurosos para garantizar
+                derivados seguros y consistentes.
+              </p>
+            </article>
+
+            <article class="ro-home-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-diagram-3"></i>
+              </div>
+              <h3 class="ro-heading-sm">LA ESCALABILIDAD</h3>
+              <p class="ro-body-sm">
+                Procesos cooperativos estandarizados que permiten crecer de forma sostenible y
+                replicar la experiencia en el país.
+              </p>
+            </article>
+
+            <article class="ro-home-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-lightbulb"></i>
+              </div>
+              <h3 class="ro-heading-sm">LA INNOVACIÓN</h3>
+              <p class="ro-body-sm">
+                Investigación aplicada, tecnología de extracción y evidencia clínica para mejorar
+                continuamente cada formulación.
+              </p>
+            </article>
+
+            <article class="ro-home-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-globe-americas"></i>
+              </div>
+              <h3 class="ro-heading-sm">LA SOSTENIBILIDAD</h3>
+              <p class="ro-body-sm">
+                Prácticas regenerativas, insumos agroecológicos y procesos recuperables que cuidan
+                el suelo y el entorno.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / DE LA GENÉTICA AL PRODUCTO FINAL -->
+      <section
+        id="operaciones"
+        class="ro-home-section"
+        aria-labelledby="operaciones-heading"
+      >
+        <div class="ro-home-container">
+          <div class="ro-home-header" data-aos="fade-up">
+            <span class="ro-tag ro-overline">02 / MODELO OPERATIVO</span>
+            <h2 id="operaciones-heading" class="ro-heading-xl">
+              DE LA GENÉTICA AL PRODUCTO FINAL
+            </h2>
+            <p class="ro-body-lg ro-home-lead">
+              Un esquema verticalmente integrado que articula banco de genéticas, guardería de
+              plantas madre y cultivadores registrados en REPROCANN bajo métodos orgánicos en la
+              región pampeana.
+            </p>
+          </div>
+
+          <div class="ro-home-phases-grid" data-aos="fade-up" data-aos-delay="80">
+            <article class="ro-home-phase-card">
+              <span class="ro-home-phase-num ro-numeric-md">01</span>
+              <h3 class="ro-heading-sm">GUARDERÍA</h3>
+              <p class="ro-body-sm">
+                Conservación del banco genético, mantenimiento de plantas madre estabilizadas y
+                propagación clonal controlada.
+              </p>
+            </article>
+
+            <article class="ro-home-phase-card">
+              <span class="ro-home-phase-num ro-numeric-md">02</span>
+              <h3 class="ro-heading-sm">PRODUCCIÓN</h3>
+              <p class="ro-body-sm">
+                Cultivo agroecológico en la región pampeana a cargo de cultivadores registrados en
+                REPROCANN con seguimiento agronómico.
+              </p>
+            </article>
+
+            <article class="ro-home-phase-card">
+              <span class="ro-home-phase-num ro-numeric-md">03</span>
+              <h3 class="ro-heading-sm">PROCESADO</h3>
+              <p class="ro-body-sm">
+                Cosecha, secado, curado y extracción limpia con equipamiento de precisión y
+                recuperación sostenible de solventes.
+              </p>
+            </article>
+
+            <article class="ro-home-phase-card">
+              <span class="ro-home-phase-num ro-numeric-md">04</span>
+              <h3 class="ro-heading-sm">ELABORACIÓN</h3>
+              <p class="ro-body-sm">
+                Formulación estandarizada, cromatografías de control y envasado trazable listo para
+                el acompañamiento terapéutico.
+              </p>
+            </article>
+          </div>
+
+          <div
+            class="ro-home-placeholder ro-home-placeholder--wide mt-4"
+            role="img"
+            aria-label="Foto sugerida: Guardería de plantas madre y extractor Figmay"
+            data-aos="fade-up"
+            data-aos-delay="120"
+          >
+            <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
+            <span class="ro-home-placeholder__label">
+              Foto sugerida: Guardería de plantas madre y extractor Figmay
+            </span>
+            <span class="ro-home-placeholder__hint">Placeholder visual · 16:9</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 / PORTAFOLIO DE PRODUCTOS -->
+      <section
+        id="portafolio"
+        class="ro-home-section ro-home-section--surface"
+        aria-labelledby="portafolio-heading"
+      >
+        <div class="ro-home-container">
+          <div class="ro-home-header" data-aos="fade-up">
+            <span class="ro-tag ro-overline">03 / PORTAFOLIO</span>
+            <h2 id="portafolio-heading" class="ro-heading-xl">PORTAFOLIO DE PRODUCTOS</h2>
+            <p class="ro-body-lg ro-home-lead">
+              Cinco líneas desarrolladas con rigor técnico y trazabilidad completa para responder a
+              distintas necesidades terapéuticas en salud humana y veterinaria.
+            </p>
+          </div>
+
+          <div class="ro-home-portfolio-grid" data-aos="fade-up" data-aos-delay="80">
+            <article class="ro-home-product-card ro-home-product-card--featured">
+              <div
+                class="ro-home-placeholder ro-home-placeholder--compact"
+                role="img"
+                aria-label="Foto sugerida: Aceites Medicinales Línea ORIGEN y Línea ANIMALIA"
+              >
+                <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
+                <span class="ro-home-placeholder__label">
+                  Foto sugerida: Frascos Línea ORIGEN y Línea ANIMALIA
+                </span>
+                <span class="ro-home-placeholder__hint">Placeholder visual · 16:10</span>
+              </div>
+
+              <h3 class="ro-heading-md">ACEITES MEDICINALES</h3>
+              <p class="ro-body-md">
+                Dos líneas formuladas junto a nuestro equipo médico y veterinario aliado, con
+                dosificaciones consistentes y perfiles específicos de cannabinoides.
+              </p>
+              <ul class="ro-home-product-list">
+                <li>Formulación clínica y veterinaria con seguimiento profesional</li>
+                <li>Perfiles de cannabinoides estandarizados y trazables por lote</li>
+                <li>Control cromatográfico para asegurar dosificaciones reproducibles</li>
+              </ul>
+
+              <div class="ro-home-product-tags">
+                <span class="ro-tag ro-overline">Línea ORIGEN (Humanos)</span>
+                <span class="ro-tag ro-overline">Línea ANIMALIA (Veterinaria)</span>
+              </div>
+            </article>
+
+            <article class="ro-home-product-card">
+              <div
+                class="ro-home-placeholder ro-home-placeholder--compact"
+                role="img"
+                aria-label="Foto sugerida: Plantas madre y esquejes pre-enraizados"
+              >
+                <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
+                <span class="ro-home-placeholder__label">
+                  Foto sugerida: Plantas madre y esquejes pre-enraizados
+                </span>
+                <span class="ro-home-placeholder__hint">Placeholder visual · 16:10</span>
+              </div>
+              <h3 class="ro-heading-sm">MADRES Y ESQUEJES</h3>
+              <p class="ro-body-sm">
+                Garantía genética de plantas madre estabilizadas y pre-enraizamiento controlado para
+                cultivadores registrados.
+              </p>
+            </article>
+
+            <article class="ro-home-product-card">
+              <div
+                class="ro-home-placeholder ro-home-placeholder--compact"
+                role="img"
+                aria-label="Foto sugerida: Extracciones y resinas en etanol de grado alimenticio"
+              >
+                <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
+                <span class="ro-home-placeholder__label">
+                  Foto sugerida: Extracciones y resinas en laboratorio
+                </span>
+                <span class="ro-home-placeholder__hint">Placeholder visual · 16:10</span>
+              </div>
+              <h3 class="ro-heading-sm">EXTRACCIONES Y RESINAS</h3>
+              <p class="ro-body-sm">
+                Etanol de grado alimenticio y filtrado a baja temperatura, sin residuos de
+                solventes, preservando el efecto séquito en un proceso sostenible y recuperable.
+              </p>
+            </article>
+
+            <article class="ro-home-product-card">
+              <div
+                class="ro-home-placeholder ro-home-placeholder--compact"
+                role="img"
+                aria-label="Foto sugerida: Ungüentos tópicos con cannabinoides"
+              >
+                <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
+                <span class="ro-home-placeholder__label">
+                  Foto sugerida: Ungüentos tópicos con ingredientes naturales
+                </span>
+                <span class="ro-home-placeholder__hint">Placeholder visual · 16:10</span>
+              </div>
+              <h3 class="ro-heading-sm">UNGÜENTOS</h3>
+              <p class="ro-body-sm">
+                Aplicaciones tópicas formuladas con cannabinoides e ingredientes naturales para
+                brindar alivio localizado.
+              </p>
+            </article>
+
+            <article class="ro-home-product-card">
+              <div
+                class="ro-home-placeholder ro-home-placeholder--compact"
+                role="img"
+                aria-label="Foto sugerida: Tinturas madres y sinergia herbal"
+              >
+                <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
+                <span class="ro-home-placeholder__label">
+                  Foto sugerida: Tinturas madres con plantas medicinales
+                </span>
+                <span class="ro-home-placeholder__hint">Placeholder visual · 16:10</span>
+              </div>
+              <h3 class="ro-heading-sm">TINTURAS MADRES</h3>
+              <p class="ro-body-sm">
+                Sinergia de cannabis con plantas medicinales seleccionadas para líneas
+                respiratorias, relajantes y digestivas.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 / ALIANZA HOSPITAL SAN JOSÉ, IMPACTO Y TRAYECTORIA -->
+      <section
+        id="impacto"
+        class="ro-home-section"
+        aria-labelledby="impacto-heading"
+      >
+        <div class="ro-home-container">
+          <div class="ro-home-header" data-aos="fade-up">
+            <span class="ro-tag ro-overline">04 / IMPACTO Y TRAYECTORIA</span>
+            <h2 id="impacto-heading" class="ro-heading-xl">
+              ALIANZA HOSPITALARIA, IMPACTO Y TRAYECTORIA
+            </h2>
+            <p class="ro-body-lg ro-home-lead">
+              Trabajo sostenido junto al sistema público de salud, métricas que respaldan la demanda
+              en Argentina y una evolución operativa consolidada entre 2021 y 2025.
+            </p>
+          </div>
+
+          <div class="ro-home-alliance-grid" data-aos="fade-up" data-aos-delay="60">
+            <article class="ro-home-card ro-home-card--surface">
+              <span class="ro-tag ro-overline align-self-start">PERGAMINO · REGIÓN SANITARIA IV</span>
+              <h3 class="ro-heading-md mt-2">ALIANZA HOSPITAL HIGA SAN JOSÉ</h3>
+              <p class="ro-body-md">
+                Desde 2022 sostenemos una articulación institucional junto al Hospital Interzonal
+                General de Agudos San José, estructurada en dos ejes clave:
+              </p>
+              <ul class="ro-home-product-list">
+                <li>
+                  Talleres abiertos y gratuitos a la comunidad sobre cannabis terapéutico y acceso
+                  seguro.
+                </li>
+                <li>
+                  Acompañamiento y provisión de preparados al Consultorio Cannábico para trastornos
+                  del sueño, dolor crónico, epilepsia y TEA.
+                </li>
+              </ul>
+            </article>
+
+            <div
+              class="ro-home-placeholder"
+              role="img"
+              aria-label="Foto sugerida: Talleres comunitarios en Hospital HIGA San José"
+            >
+              <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
+              <span class="ro-home-placeholder__label">
+                Foto sugerida: Talleres comunitarios en Hospital HIGA San José
+              </span>
+              <span class="ro-home-placeholder__hint">Placeholder visual · 4:3</span>
+            </div>
+          </div>
+
+          <div class="ro-home-metrics-grid mt-4 mt-lg-5" aria-label="Métricas de impacto" data-aos="fade-up" data-aos-delay="100">
+            <article class="ro-home-metric ro-home-metric--high">
+              <span class="ro-home-metric__value">+200.000</span>
+              <span class="ro-home-metric__label ro-body-sm">
+                Usuarios registrados en REPROCANN
+              </span>
+            </article>
+
+            <article class="ro-home-metric ro-home-metric--mid">
+              <span class="ro-home-metric__value">+40.000</span>
+              <span class="ro-home-metric__label ro-body-sm">
+                Cultivadores registrados en Argentina
+              </span>
+            </article>
+
+            <article class="ro-home-metric ro-home-metric--low">
+              <span class="ro-home-metric__value">76%</span>
+              <span class="ro-home-metric__label ro-body-sm">
+                Pacientes que prefieren telemedicina
+              </span>
+            </article>
+
+            <article class="ro-home-metric ro-home-metric--outline">
+              <span class="ro-home-metric__value">2021–2025</span>
+              <span class="ro-home-metric__label ro-body-sm">
+                Años de consolidación operativa y clínica
+              </span>
+            </article>
+          </div>
+
+          <ol class="ro-home-timeline list-unstyled mt-4 mt-lg-5 mb-0" aria-label="Trayectoria 2021 a 2025" data-aos="fade-up" data-aos-delay="140">
+            <li class="ro-home-timeline__item">
+              <span class="ro-home-timeline__year ro-numeric-md">2021</span>
+              <ul class="ro-home-timeline__list">
+                <li>Conformación del grupo de trabajo interno.</li>
+                <li>Primeros acuerdos con el Hospital San José (Pergamino).</li>
+              </ul>
+            </li>
+
+            <li class="ro-home-timeline__item">
+              <span class="ro-home-timeline__year ro-numeric-md">2022</span>
+              <ul class="ro-home-timeline__list">
+                <li>Obtención de la personería jurídica cooperativa y red de cultivadores.</li>
+                <li>Investigación RSO y cromatografías en 3 genéticas seleccionadas.</li>
+              </ul>
+            </li>
+
+            <li class="ro-home-timeline__item">
+              <span class="ro-home-timeline__year ro-numeric-md">2023</span>
+              <ul class="ro-home-timeline__list">
+                <li>Implementación de buenas prácticas operativas y herramientas de TI.</li>
+                <li>Incorporación del extractor de resina Figmay.</li>
+              </ul>
+            </li>
+
+            <li class="ro-home-timeline__item">
+              <span class="ro-home-timeline__year ro-numeric-md">2024</span>
+              <ul class="ro-home-timeline__list">
+                <li>Ampliación de infraestructura exterior y laboratorio.</li>
+                <li>Talleres públicos con acompañamiento para trámites REPROCANN.</li>
+              </ul>
+            </li>
+
+            <li class="ro-home-timeline__item">
+              <span class="ro-home-timeline__year ro-numeric-md">2025</span>
+              <ul class="ro-home-timeline__list">
+                <li>Plataforma propia de evidencia clínica y trazabilidad aplicada.</li>
+                <li>Lanzamiento del Proyecto Red Origen ONG.</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 06 / EL NUEVO PARADIGMA DE LA SALUD -->
+      <section
+        id="paradigma"
+        class="ro-home-section ro-home-section--dark"
+        aria-labelledby="paradigma-heading"
+      >
+        <div class="ro-home-container">
+          <div class="ro-home-header" data-aos="fade-up">
+            <span class="ro-tag ro-tag--dark ro-overline">05 / NUEVO PARADIGMA</span>
+            <h2 id="paradigma-heading" class="ro-heading-xl">EL NUEVO PARADIGMA DE LA SALUD</h2>
+            <p class="ro-body-lg ro-home-lead">
+              Acompañamos la transición desde la gestión fragmentada de la enfermedad hacia la
+              promoción activa del bienestar integral, la prevención y la medicina centrada en las
+              personas.
+            </p>
+          </div>
+
+          <div class="ro-home-paradigm-grid" data-aos="fade-up" data-aos-delay="80">
+            <article class="ro-home-dark-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-heart-pulse"></i>
+              </div>
+              <h3 class="ro-heading-sm">ATENCIÓN INTEGRADA Y EMPATÍA</h3>
+              <p class="ro-body-sm">
+                Escucha clínica activa y seguimiento continuo que considera el contexto físico,
+                emocional y comunitario de cada persona.
+              </p>
+            </article>
+
+            <article class="ro-home-dark-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-journal-medical"></i>
+              </div>
+              <h3 class="ro-heading-sm">MEDICINA INTEGRATIVA</h3>
+              <p class="ro-body-sm">
+                En sintonía con la Estrategia OMS 2025–2034, articulando prácticas médicas
+                convencionales con terapias cannábicas basadas en evidencia.
+              </p>
+            </article>
+
+            <article class="ro-home-dark-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-laptop"></i>
+              </div>
+              <h3 class="ro-heading-sm">TECNOLOGÍA Y TELEMEDICINA</h3>
+              <p class="ro-body-sm">
+                Con el 76% de preferencia en pacientes, la telemedicina impulsa el diagnóstico
+                precoz, el acceso federal y la privacidad ética de los datos.
+              </p>
+            </article>
+
+            <article class="ro-home-dark-card">
+              <div class="ro-home-icon-badge" aria-hidden="true">
+                <i class="bi bi-compass"></i>
+              </div>
+              <h3 class="ro-heading-sm">NUEVA CULTURA DEL AUTOCUIDADO</h3>
+              <p class="ro-body-sm">
+                Información rigurosa y educación comunitaria para fortalecer decisiones informadas y
+                hábitos sostenibles de bienestar.
+              </p>
+            </article>
+          </div>
+
+          <blockquote class="ro-home-quote mt-4 mt-lg-5" data-aos="fade-up" data-aos-delay="120">
+            <p class="ro-heading-sm mb-0">
+              «EL BIENESTAR INTEGRAL COMIENZA CUANDO LA CIENCIA, LA EMPATÍA Y LA COMUNIDAD TRABAJAN
+              EN RED.»
+            </p>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- 07 / CONSULTA MÉDICA Y RESPONSABILIDAD SOCIAL -->
+      <section
+        id="contacto"
+        class="ro-home-section"
+        aria-labelledby="contacto-heading"
+      >
+        <div class="ro-home-container">
+          <div class="ro-home-cta-grid" data-aos="fade-up">
+            <article class="ro-home-cta-card ro-home-cta-card--primary">
+              <span class="ro-tag ro-tag--dark ro-overline align-self-start">CONSULTORIO VIRTUAL</span>
+              <h2 id="contacto-heading" class="ro-heading-lg">
+                ¿BUSCÁS ACOMPAÑAMIENTO MÉDICO EN CANNABIS TERAPÉUTICO?
+              </h2>
+              <p class="ro-body-md ro-home-lead">
+                Accedé a una consulta online por videollamada con profesionales especializados en
+                cannabis medicinal y orientación REPROCANN desde cualquier punto de Argentina.
+              </p>
+              <div class="mt-auto pt-2">
+                <a href="./index.html" class="ro-btn ro-btn-primary">
+                  Ir a Consulta Médica Online
+                  <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                    <use href="#ro-icon-arrow-up-right" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="ro-home-cta-card ro-home-cta-card--rse">
+              <span class="ro-tag ro-overline align-self-start">RESPONSABILIDAD SOCIAL</span>
+              <h2 class="ro-heading-md">COMPROMISO SOCIAL Y COMUNIDAD</h2>
+              <ul class="ro-home-rse-list">
+                <li>Alianza sostenida con el Hospital HIGA San José</li>
+                <li>Educación comunitaria abierta y gratuita</li>
+                <li>Promoción del uso responsable y acompañado</li>
+                <li>Impulso a la investigación científica y evidencia clínica</li>
+                <li>Gestión cooperativa regida por ética y transparencia</li>
+              </ul>
+              <div class="mt-auto pt-2">
+                <a
+                  href="https://wa.me/5492477312071"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="ro-btn ro-btn-outline"
+                >
+                  <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                  <span>Contactar por WhatsApp</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="ro-footer ro-footer--primary" aria-label="Pie de página">
+      <div class="ro-footer__body">
+        <div class="ro-footer__inner">
+          <div class="ro-footer__grid">
+            <div class="ro-footer__brand-col">
+              <a href="#inicio" class="ro-footer__brand" aria-label="RED ORIGEN — Volver al inicio">
+                <svg
+                  class="ro-footer__logo"
+                  viewBox="0 0 160 34"
+                  fill="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M16.879 0.190367C13.5475 0.195978 10.2924 1.18661 7.52512 3.03709C4.7578 4.88756 2.60244 7.51482 1.33142 10.5869C0.0604035 13.6589 -0.269238 17.0379 0.384155 20.2968C1.03755 23.5556 2.64465 26.5482 5.00238 28.8962C7.3601 31.2442 10.3626 32.8424 13.6306 33.4887C16.8985 34.135 20.2851 33.8005 23.3625 32.5273C26.4399 31.2542 29.0699 29.0997 30.9202 26.336C32.7705 23.5723 33.7581 20.3234 33.7581 17C33.748 12.54 31.9656 8.2659 28.8015 5.11483C25.6374 1.96377 21.3499 0.19286 16.879 0.190367ZM16.879 30.6123C14.181 30.6086 11.5447 29.807 9.3032 28.309C7.06171 26.811 5.31569 24.6838 4.2858 22.1961C3.25592 19.7085 2.98839 16.9721 3.51705 14.3328C4.0457 11.6935 5.3468 9.2698 7.25591 7.36798C9.16501 5.46616 11.5964 4.17159 14.2429 3.64789C16.8893 3.12418 19.632 3.39486 22.1243 4.42569C24.6166 5.45653 26.7466 7.20126 28.2451 9.43938C29.7437 11.6775 30.5435 14.3085 30.5435 17C30.5384 20.6119 29.0966 24.0742 26.5346 26.6265C23.9725 29.1788 20.4998 30.6123 16.879 30.6123Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M10.1559 23.7825L12.1377 21.6163C12.1723 21.5765 12.1956 21.5281 12.205 21.4763C12.2144 21.4245 12.2096 21.3711 12.1912 21.3217C12.1727 21.2723 12.1413 21.2289 12.1002 21.1958C12.0591 21.1627 12.0098 21.1413 11.9576 21.1338L5.83181 20.3203L6.27749 16.9243L10.7817 17.5203C10.838 17.5208 10.8933 17.5053 10.941 17.4754C10.9886 17.4456 11.0267 17.4027 11.0507 17.3519C11.0747 17.3011 11.0835 17.2445 11.0762 17.1888C11.0688 17.1331 11.0456 17.0807 11.0093 17.0378L6.86541 12.3081L9.48261 10.0378L14.6317 15.9405C14.6605 15.9718 14.6957 15.9964 14.735 16.0128C14.7743 16.0291 14.8167 16.0367 14.8592 16.0351H14.9541C15.0124 16.0138 15.0627 15.9752 15.0984 15.9245C15.134 15.8737 15.1531 15.8133 15.1532 15.7513V7.17152H18.5954V15.7419C18.594 15.8017 18.6115 15.8605 18.6456 15.9097C18.6797 15.959 18.7285 15.9963 18.785 16.0162C18.8193 16.025 18.8551 16.025 18.8894 16.0162C18.9717 16.0145 19.0501 15.9805 19.1075 15.9216L24.2565 10.0188L26.8547 12.2702L22.7203 17C22.6856 17.0482 22.6669 17.1061 22.6669 17.1655C22.6669 17.2249 22.6856 17.2828 22.7203 17.3311C22.7448 17.3774 22.7817 17.4161 22.8269 17.4428C22.8721 17.4695 22.9238 17.4833 22.9764 17.4824L27.4996 16.9243L27.9547 20.3203L21.81 21.1338C21.7566 21.1398 21.706 21.1608 21.664 21.1942C21.6221 21.2277 21.5905 21.2724 21.5729 21.323C21.5554 21.3732 21.5523 21.4273 21.564 21.4791C21.5757 21.531 21.6018 21.5785 21.6393 21.6163L23.6212 23.7825L21.0704 26.0906L17.0687 21.7582C17.0113 21.6992 16.9329 21.6652 16.8506 21.6636C16.7685 21.6662 16.6905 21.7001 16.6325 21.7582L12.6593 26.0906L10.1559 23.7825Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M81.778 24.0947C80.5785 24.1053 79.3942 23.8261 78.3263 23.2811C77.2652 22.7484 76.3725 21.9332 75.7471 20.9257C75.0731 19.7815 74.7438 18.4679 74.7988 17.1419V16.8108C74.7428 15.4847 75.072 14.1707 75.7471 13.027C76.369 12.0119 77.2622 11.1897 78.3263 10.6526C79.3978 10.1174 80.5797 9.83875 81.778 9.83875C82.9763 9.83875 84.1581 10.1174 85.2297 10.6526C86.2938 11.1897 87.1869 12.0119 87.8089 13.027C88.4839 14.1707 88.8132 15.4847 88.7572 16.8108V17.1419C88.8121 18.4679 88.4829 19.7815 87.8089 20.9257C87.1834 21.9332 86.2908 22.7484 85.2297 23.2811C84.1617 23.8261 82.9775 24.1053 81.778 24.0947ZM81.778 20.85C82.7161 20.876 83.6275 20.5367 84.3193 19.9041C84.6713 19.5643 84.9451 19.1523 85.1219 18.6967C85.2987 18.241 85.3743 17.7525 85.3435 17.2649V16.7257C85.3711 16.2381 85.2922 15.7504 85.1121 15.2963C84.9319 14.8422 84.655 14.4326 84.3004 14.0959C83.5951 13.4856 82.6927 13.1496 81.759 13.1496C80.8253 13.1496 79.923 13.4856 79.2177 14.0959C78.8646 14.4337 78.5887 14.8435 78.4087 15.2973C78.2287 15.7511 78.1488 16.2383 78.1746 16.7257V17.2649C78.1508 17.7506 78.2316 18.2358 78.4116 18.6878C78.5915 19.1397 78.8664 19.548 79.2177 19.8852C79.9113 20.5293 80.8307 20.8758 81.778 20.85Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M89.1365 23.7163V20.4622H91.9149V13.5283H89.4494V10.2743H95.139V12.2229H95.6226C95.8522 11.5185 96.3133 10.912 96.9312 10.5013C97.5768 10.0846 98.3341 9.87343 99.1027 9.89587C99.6998 9.86965 100.296 9.968 100.853 10.1846C101.409 10.4013 101.915 10.7314 102.336 11.154C103.232 12.2254 103.671 13.6041 103.56 14.9946V15.5905L100.023 15.9122V15.5338C100.055 14.8918 99.8525 14.2601 99.4536 13.7554C99.237 13.5244 98.9712 13.345 98.6757 13.2304C98.3803 13.1158 98.0628 13.0689 97.7467 13.0932C97.4074 13.0765 97.0688 13.1387 96.7578 13.275C96.4467 13.4112 96.1717 13.6178 95.9545 13.8783C95.4799 14.5297 95.2484 15.3261 95.3002 16.1297V20.4622H98.3915V23.7163H89.1365Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M104.441 23.7163V20.4622H109.05V13.5283H104.811V10.2743H112.483V20.4622H116.389V23.7163H104.441ZM110.69 8.86478C110.352 8.86943 110.016 8.80561 109.703 8.67716C109.39 8.54872 109.107 8.35832 108.87 8.11748C108.624 7.88169 108.43 7.59782 108.299 7.28365C108.169 6.96949 108.105 6.63181 108.111 6.29178C108.105 5.95033 108.169 5.61118 108.299 5.29546C108.43 4.97973 108.624 4.6942 108.87 4.45663C109.108 4.21753 109.392 4.02827 109.705 3.89995C110.017 3.77163 110.352 3.70682 110.69 3.70932C111.029 3.70522 111.364 3.76929 111.677 3.8977C111.99 4.02612 112.274 4.21622 112.511 4.45663C112.758 4.69315 112.954 4.97849 113.084 5.29447C113.215 5.61044 113.278 5.9501 113.27 6.29178C113.278 6.63212 113.215 6.9705 113.085 7.285C112.954 7.5995 112.759 7.88311 112.511 8.11748C112.275 8.35967 111.992 8.55095 111.678 8.67949C111.365 8.80804 111.029 8.8711 110.69 8.86478Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M120.097 29.1366V25.892H127.067C127.56 25.892 127.797 25.6177 127.797 25.0785V21.7676H127.313C127.006 22.407 126.543 22.9597 125.967 23.3757C125.121 23.9144 124.123 24.1665 123.122 24.0947C122.069 24.1116 121.031 23.8366 120.126 23.3001C119.226 22.7432 118.501 21.9472 118.03 21.0014C117.47 19.8406 117.2 18.5618 117.243 17.2743V16.7919C117.205 15.5097 117.489 14.2384 118.068 13.0932C118.571 12.1239 119.332 11.3121 120.268 10.7472C121.175 10.2024 122.216 9.92069 123.274 9.93371C124.18 9.88847 125.08 10.0983 125.872 10.5391C126.519 10.9611 127.032 11.5583 127.351 12.2608H127.835V10.2743H131.258V27.0271C131.269 27.3052 131.223 27.5826 131.123 27.8426C131.024 28.1027 130.873 28.3401 130.68 28.5407C130.484 28.739 130.248 28.8944 129.989 28.997C129.729 29.0996 129.451 29.1472 129.172 29.1366H120.097ZM124.222 20.85C124.703 20.8691 125.182 20.7882 125.629 20.6123C126.076 20.4364 126.482 20.1694 126.82 19.8284C127.478 19.0998 127.82 18.1403 127.769 17.1608V16.8297C127.82 15.8503 127.478 14.8907 126.82 14.1621C126.118 13.5078 125.193 13.1439 124.232 13.1439C123.271 13.1439 122.345 13.5078 121.643 14.1621C121.301 14.516 121.035 14.9362 120.862 15.3967C120.689 15.8572 120.613 16.3481 120.638 16.8392V17.1703C120.614 17.6627 120.69 18.1548 120.863 18.6167C121.036 19.0785 121.301 19.5005 121.643 19.8568C121.983 20.1884 122.387 20.4475 122.83 20.6183C123.273 20.7891 123.747 20.8679 124.222 20.85Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M139.489 24.0947C138.25 24.1185 137.026 23.8254 135.933 23.2433C134.903 22.6813 134.062 21.8292 133.515 20.7933C132.902 19.6043 132.602 18.2796 132.643 16.9432V16.7824C132.62 15.5169 132.948 14.2698 133.591 13.1783C134.185 12.1714 135.036 11.3391 136.056 10.7662C137.094 10.1797 138.269 9.87929 139.461 9.89587C140.492 9.86843 141.516 10.0721 142.457 10.4918C143.242 10.854 143.941 11.3798 144.505 12.0337C145.025 12.6473 145.43 13.349 145.7 14.1054C145.931 14.8041 146.043 15.5362 146.032 16.2716V18.0878H136.17C136.185 18.4699 136.283 18.8442 136.458 19.1842C136.634 19.5242 136.882 19.8216 137.185 20.0554C137.819 20.5707 138.615 20.8455 139.432 20.8311C140.121 20.8691 140.806 20.7081 141.405 20.3676C141.813 20.109 142.141 19.7422 142.353 19.3081L145.302 21.0014C145.065 21.5194 144.744 21.9955 144.354 22.4109C143.816 22.9501 143.169 23.3692 142.457 23.6406C141.509 23.9926 140.499 24.1471 139.489 24.0947ZM136.227 15.1838H142.59C142.532 14.8661 142.412 14.563 142.236 14.2919C142.06 14.0208 141.832 13.787 141.566 13.604C140.932 13.1679 140.173 12.9488 139.404 12.9797C138.645 12.9532 137.901 13.1906 137.299 13.6513C136.786 14.0343 136.41 14.5716 136.227 15.1838Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M147.445 23.7163V10.2743H150.868V12.2797H151.361C151.649 11.5451 152.173 10.9264 152.85 10.5202C153.583 10.0931 154.42 9.87698 155.268 9.89587C156.096 9.88165 156.914 10.0735 157.648 10.454C158.386 10.8407 158.985 11.4453 159.365 12.1851C159.823 13.1232 160.041 14.1599 160 15.2027V23.7163H156.577V16.073C156.625 15.261 156.379 14.4587 155.885 13.8121C155.636 13.531 155.327 13.31 154.98 13.1657C154.634 13.0215 154.259 12.9579 153.884 12.9797C153.453 12.9532 153.021 13.0325 152.628 13.2106C152.235 13.3887 151.891 13.6602 151.627 14.0013C151.087 14.8043 150.821 15.7598 150.868 16.7257V23.7163H147.445Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M45.5734 23.6974H43.9614V19.2135C43.9794 18.9392 43.8987 18.6675 43.7338 18.4473C43.6252 18.3498 43.4975 18.2759 43.3587 18.2303C43.2199 18.1847 43.0732 18.1684 42.9278 18.1824H38.7364V23.6974H37.1244V10.2932H41.9226C42.5399 10.2816 43.154 10.3842 43.7338 10.5959C44.2081 10.7697 44.6409 11.0403 45.0044 11.3905C45.3429 11.7138 45.6052 12.1079 45.7725 12.5445C45.9462 12.9878 46.0362 13.4592 46.038 13.9351V14.5027C46.0302 15.0284 45.8865 15.5432 45.6208 15.9973C45.3303 16.5099 44.8812 16.9148 44.3407 17.1514V17.3784C44.7024 17.4138 45.0392 17.5784 45.2889 17.8419C45.5223 18.1331 45.6374 18.5011 45.6113 18.873L45.5734 23.6974ZM38.7364 16.6878H41.7235C42.4491 16.7472 43.1713 16.5385 43.7527 16.1013C43.9818 15.8814 44.1599 15.6143 44.2745 15.3185C44.3892 15.0228 44.4376 14.7056 44.4165 14.3892V14.0486C44.4279 13.7446 44.3746 13.4416 44.2602 13.1595C44.1458 12.8775 43.9728 12.6228 43.7527 12.4121C43.1825 11.9505 42.4553 11.7268 41.7235 11.7878H38.7364V16.6878Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M47.4604 10.2932H55.5965V11.7878H49.0725V16.2716H55.4827V17.7568H49.0725V22.2406H55.7103V23.7352H47.4604V10.2932Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M57.1327 10.2932H61.5421C62.1998 10.2348 62.8626 10.3103 63.4902 10.5152C64.1178 10.7201 64.6971 11.0501 65.1929 11.4851C66.0523 12.5505 66.4636 13.907 66.3403 15.2689V18.7216C66.4636 20.0836 66.0523 21.4401 65.1929 22.5055C64.6971 22.9405 64.1178 23.2704 63.4902 23.4753C62.8626 23.6802 62.1998 23.7558 61.5421 23.6974H57.1327V22.1838H58.2801V11.7783H57.1327V10.2932ZM61.3145 22.2028C61.8286 22.2115 62.3417 22.1542 62.8412 22.0325C63.2411 21.9343 63.6076 21.7319 63.9033 21.446C64.2044 21.141 64.4202 20.7627 64.5291 20.3487C64.6748 19.7803 64.7418 19.1947 64.7283 18.6081V15.3919C64.7423 14.8022 64.6753 14.2134 64.5291 13.6419C64.4202 13.2278 64.2044 12.8495 63.9033 12.5445C63.6076 12.2586 63.2411 12.0562 62.8412 11.9581C62.3417 11.8363 61.8286 11.7791 61.3145 11.7878H59.8921V22.1933L61.3145 22.2028Z"
+                  />
+                  <path
+                    fill="currentColor"
+                    d="M72.2385 15.3162H68.8722V18.6743H72.2385V15.3162Z"
+                  />
+                </svg>
+              </a>
+              <p class="ro-body-md ro-footer__subtitle">Cooperativa de cannabis medicinal</p>
+            </div>
+
+            <div class="ro-footer__col">
+              <ul class="ro-footer__contact" aria-label="Contacto y redes">
+                <li class="ro-footer__contact-item ro-body-md">
+                  <i class="bi bi-geo-alt ro-footer__icon" aria-hidden="true"></i>
+                  <span>Pergamino, Buenos Aires, ARG.</span>
+                </li>
+                <li>
+                  <a
+                    href="https://redorigen.com.ar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ro-footer__link"
+                  >
+                    <i class="bi bi-globe ro-footer__icon" aria-hidden="true"></i>
+                    <span>redorigen.com.ar</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.instagram.com/cooperativa.origen/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ro-footer__link"
+                  >
+                    <i class="bi bi-instagram ro-footer__icon" aria-hidden="true"></i>
+                    <span>cooperativa.origen</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://wa.me/5492477312071"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="ro-footer__link"
+                  >
+                    <i class="bi bi-whatsapp ro-footer__icon" aria-hidden="true"></i>
+                    <span>2477 31 2071</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <nav class="ro-footer__col" aria-label="Navegación del pie de página">
+              <ul class="ro-footer__links">
+                <li>
+                  <a class="ro-footer__link" href="#proposito">
+                    Nosotros
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-arrow-right" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="ro-footer__link" href="#operaciones">
+                    Proceso
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-arrow-right" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="ro-footer__link" href="#portafolio">
+                    Portafolio
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-arrow-right" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="ro-footer__link" href="#impacto">
+                    Impacto
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-arrow-right" />
+                    </svg>
+                  </a>
+                </li>
+                <li>
+                  <a class="ro-footer__link" href="./index.html">
+                    Consulta médica
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-arrow-up-right" />
+                    </svg>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          <div class="ro-footer__bottom">
+            <p class="ro-body-sm ro-footer__privacy">
+              <strong class="ro-footer__privacy-lead">Confidencialidad y rigor institucional.</strong>
+              Trabajamos con trazabilidad, acompañamiento profesional y respeto por el marco
+              normativo vigente en Argentina.
+            </p>
+            <p class="ro-body-sm ro-footer__copy">© 2026 RED ORIGEN. Todos los derechos reservados.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      (function () {
+        var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (window.AOS) {
+          window.AOS.init({
+            duration: prefersReducedMotion ? 0 : 600,
+            once: true,
+            offset: 48,
+            disable: prefersReducedMotion
+          });
+        }
+
+        var mobileNav = document.getElementById("mobileNavMenu");
+        if (mobileNav && window.bootstrap && window.bootstrap.Collapse) {
+          var mobileLinks = mobileNav.querySelectorAll("a");
+          mobileLinks.forEach(function (link) {
+            link.addEventListener("click", function () {
+              if (mobileNav.classList.contains("show")) {
+                window.bootstrap.Collapse.getOrCreateInstance(mobileNav).hide();
+              }
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
