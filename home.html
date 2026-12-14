@@ -50,6 +50,16 @@
     <link rel="stylesheet" href="./static/design_system/1.0/css/components/components.css" />
     <link rel="stylesheet" href="./static/design_system/1.0/css/components/public-navbar.css" />
     <link rel="stylesheet" href="./static/design_system/1.0/css/components/public-footer.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/pro-card.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/partner-strip.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/media-frame.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/process-steps.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/tabs.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/product-card.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/timeline.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/quote-card.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/cta-banner.css" />
+    <link rel="stylesheet" href="./static/design_system/1.0/css/components/modal.css" />
     <link rel="stylesheet" href="./static/design_system/1.0/css/bridges/bootstrap.bridge.css" />
     <link rel="stylesheet" href="./static/design_system/1.0/css/modules/homepage.css" />
   </head>
@@ -124,8 +134,8 @@
             </a>
           </li>
           <li>
-            <a class="ro-navbar__link" href="#paradigma">
-              Paradigma
+            <a class="ro-navbar__link" href="#faq">
+              Preguntas
               <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
                 <use href="#ro-icon-arrow-right" />
               </svg>
@@ -204,8 +214,8 @@
               </a>
             </li>
             <li>
-              <a class="ro-navbar__mobile-link" href="#paradigma">
-                Paradigma
+              <a class="ro-navbar__mobile-link" href="#faq">
+                Preguntas
                 <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
                   <use href="#ro-icon-arrow-right" />
                 </svg>
@@ -261,22 +271,61 @@
             </div>
           </div>
 
-          <div
-            class="ro-home-placeholder"
-            role="img"
-            aria-label="Foto sugerida: Cultivo agroecológico y Laboratorio ORIGEN"
+          <figure
+            class="ro-media-frame ro-media-frame--placeholder"
             data-aos="fade-up"
             data-aos-delay="120"
           >
-            <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
-            <span class="ro-home-placeholder__label">
-              Foto sugerida: Cultivo agroecológico / Laboratorio ORIGEN
-            </span>
-            <span class="ro-home-placeholder__hint">Placeholder visual · 4:3</span>
-          </div>
+            <div
+              class="ro-media-frame__box"
+              role="img"
+              aria-label="Foto sugerida: Cultivo agroecológico y Laboratorio ORIGEN"
+            >
+              <i class="bi bi-image ro-media-frame__icon" aria-hidden="true"></i>
+              <span class="ro-media-frame__label">
+                Foto sugerida: Cultivo agroecológico / Laboratorio ORIGEN
+              </span>
+              <span class="ro-media-frame__hint">Placeholder visual · 4:3</span>
+            </div>
+            <figcaption class="ro-media-frame__caption">
+              Región pampeana · Cultivo agroecológico y trazabilidad por lote.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </header>
+
+    <!-- 01B / BARRA DE AVALES Y ALIANZAS (.ro-partner-strip) -->
+    <section
+      class="ro-partner-strip ro-partner-strip--primary"
+      aria-label="Respaldo institucional y alianzas"
+    >
+      <div class="ro-partner-strip__inner">
+        <p class="ro-overline ro-partner-strip__label">Respaldo y articulación</p>
+        <ul class="ro-partner-strip__list">
+          <li class="ro-partner-strip__item">
+            <i class="bi bi-hospital ro-partner-strip__icon" aria-hidden="true"></i>
+            <span>Hospital HIGA San José</span>
+          </li>
+          <li class="ro-partner-strip__item">
+            <i class="bi bi-geo-alt ro-partner-strip__icon" aria-hidden="true"></i>
+            <span>Región Sanitaria IV</span>
+          </li>
+          <li class="ro-partner-strip__item">
+            <i class="bi bi-shield-check ro-partner-strip__icon" aria-hidden="true"></i>
+            <span>Marco REPROCANN</span>
+          </li>
+          <li class="ro-partner-strip__item">
+            <i class="bi bi-eyedropper ro-partner-strip__icon" aria-hidden="true"></i>
+            <span>Control Cromatográfico</span>
+          </li>
+          <li class="ro-partner-strip__item">
+            <i class="bi bi-heart-pulse ro-partner-strip__icon" aria-hidden="true"></i>
+            <span>Red Médica &amp; Veterinaria</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
     <main>
       <!-- 02 / PROPÓSITO Y PRINCIPIOS -->
@@ -286,7 +335,7 @@
         aria-labelledby="proposito-heading"
       >
         <div class="ro-home-container">
-          <div class="ro-home-header" data-aos="fade-up">
+          <div class="ro-section-header" data-aos="fade-up">
             <span class="ro-tag ro-overline">01 / PROPÓSITO E IDENTIDAD</span>
             <h2 id="proposito-heading" class="ro-heading-xl">PROPÓSITO Y PRINCIPIOS</h2>
             <p class="ro-body-lg ro-home-lead">
@@ -297,8 +346,8 @@
           </div>
 
           <div class="ro-home-mv-grid" data-aos="fade-up" data-aos-delay="60">
-            <article class="ro-home-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-bullseye"></i>
               </div>
               <h3 class="ro-heading-md">MISIÓN</h3>
@@ -309,8 +358,8 @@
               </p>
             </article>
 
-            <article class="ro-home-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-eye"></i>
               </div>
               <h3 class="ro-heading-md">VISIÓN</h3>
@@ -322,7 +371,12 @@
             </article>
           </div>
 
-          <div class="ro-home-values my-4" aria-label="Valores institucionales" data-aos="fade-up" data-aos-delay="100">
+          <div
+            class="ro-home-values my-4"
+            aria-label="Valores institucionales"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
             <span class="ro-overline">Valores</span>
             <span class="ro-tag ro-label-md">Innovación</span>
             <span class="ro-tag ro-label-md">Transparencia</span>
@@ -331,8 +385,8 @@
           </div>
 
           <div class="ro-home-principles-grid" data-aos="fade-up" data-aos-delay="140">
-            <article class="ro-home-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-people"></i>
               </div>
               <h3 class="ro-heading-sm">NUESTRA COMUNIDAD</h3>
@@ -342,8 +396,8 @@
               </p>
             </article>
 
-            <article class="ro-home-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-shield-check"></i>
               </div>
               <h3 class="ro-heading-sm">LA TRANSPARENCIA</h3>
@@ -353,8 +407,8 @@
               </p>
             </article>
 
-            <article class="ro-home-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-award"></i>
               </div>
               <h3 class="ro-heading-sm">LA CALIDAD</h3>
@@ -364,8 +418,8 @@
               </p>
             </article>
 
-            <article class="ro-home-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-diagram-3"></i>
               </div>
               <h3 class="ro-heading-sm">LA ESCALABILIDAD</h3>
@@ -375,8 +429,8 @@
               </p>
             </article>
 
-            <article class="ro-home-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-lightbulb"></i>
               </div>
               <h3 class="ro-heading-sm">LA INNOVACIÓN</h3>
@@ -386,8 +440,8 @@
               </p>
             </article>
 
-            <article class="ro-home-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-globe-americas"></i>
               </div>
               <h3 class="ro-heading-sm">LA SOSTENIBILIDAD</h3>
@@ -400,14 +454,14 @@
         </div>
       </section>
 
-      <!-- 03 / DE LA GENÉTICA AL PRODUCTO FINAL -->
+      <!-- 03 / DE LA GENÉTICA AL PRODUCTO FINAL (.ro-process-grid) -->
       <section
         id="operaciones"
         class="ro-home-section"
         aria-labelledby="operaciones-heading"
       >
         <div class="ro-home-container">
-          <div class="ro-home-header" data-aos="fade-up">
+          <div class="ro-section-header" data-aos="fade-up">
             <span class="ro-tag ro-overline">02 / MODELO OPERATIVO</span>
             <h2 id="operaciones-heading" class="ro-heading-xl">
               DE LA GENÉTICA AL PRODUCTO FINAL
@@ -419,68 +473,92 @@
             </p>
           </div>
 
-          <div class="ro-home-phases-grid" data-aos="fade-up" data-aos-delay="80">
-            <article class="ro-home-phase-card">
-              <span class="ro-home-phase-num ro-numeric-md">01</span>
+          <ol
+            class="ro-process-grid ro-process-grid--primary"
+            aria-label="Etapas del modelo operativo"
+            data-aos="fade-up"
+            data-aos-delay="80"
+          >
+            <li class="ro-step-card">
+              <div class="ro-step-card__head">
+                <span class="ro-step-card__num">01</span>
+                <span class="ro-step-card__meta">Genética</span>
+              </div>
               <h3 class="ro-heading-sm">GUARDERÍA</h3>
               <p class="ro-body-sm">
                 Conservación del banco genético, mantenimiento de plantas madre estabilizadas y
                 propagación clonal controlada.
               </p>
-            </article>
+            </li>
 
-            <article class="ro-home-phase-card">
-              <span class="ro-home-phase-num ro-numeric-md">02</span>
+            <li class="ro-step-card">
+              <div class="ro-step-card__head">
+                <span class="ro-step-card__num">02</span>
+                <span class="ro-step-card__meta">Cultivo</span>
+              </div>
               <h3 class="ro-heading-sm">PRODUCCIÓN</h3>
               <p class="ro-body-sm">
                 Cultivo agroecológico en la región pampeana a cargo de cultivadores registrados en
                 REPROCANN con seguimiento agronómico.
               </p>
-            </article>
+            </li>
 
-            <article class="ro-home-phase-card">
-              <span class="ro-home-phase-num ro-numeric-md">03</span>
+            <li class="ro-step-card">
+              <div class="ro-step-card__head">
+                <span class="ro-step-card__num">03</span>
+                <span class="ro-step-card__meta">Extracción</span>
+              </div>
               <h3 class="ro-heading-sm">PROCESADO</h3>
               <p class="ro-body-sm">
                 Cosecha, secado, curado y extracción limpia con equipamiento de precisión y
                 recuperación sostenible de solventes.
               </p>
-            </article>
+            </li>
 
-            <article class="ro-home-phase-card">
-              <span class="ro-home-phase-num ro-numeric-md">04</span>
+            <li class="ro-step-card">
+              <div class="ro-step-card__head">
+                <span class="ro-step-card__num">04</span>
+                <span class="ro-step-card__meta">Laboratorio</span>
+              </div>
               <h3 class="ro-heading-sm">ELABORACIÓN</h3>
               <p class="ro-body-sm">
                 Formulación estandarizada, cromatografías de control y envasado trazable listo para
                 el acompañamiento terapéutico.
               </p>
-            </article>
-          </div>
+            </li>
+          </ol>
 
-          <div
-            class="ro-home-placeholder ro-home-placeholder--wide mt-4"
-            role="img"
-            aria-label="Foto sugerida: Guardería de plantas madre y extractor Figmay"
+          <figure
+            class="ro-media-frame ro-media-frame--wide ro-media-frame--placeholder mt-4"
             data-aos="fade-up"
             data-aos-delay="120"
           >
-            <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
-            <span class="ro-home-placeholder__label">
-              Foto sugerida: Guardería de plantas madre y extractor Figmay
-            </span>
-            <span class="ro-home-placeholder__hint">Placeholder visual · 16:9</span>
-          </div>
+            <div
+              class="ro-media-frame__box"
+              role="img"
+              aria-label="Foto sugerida: Guardería de plantas madre y extractor Figmay"
+            >
+              <i class="bi bi-image ro-media-frame__icon" aria-hidden="true"></i>
+              <span class="ro-media-frame__label">
+                Foto sugerida: Guardería de plantas madre y extractor Figmay
+              </span>
+              <span class="ro-media-frame__hint">Placeholder visual · 16:9</span>
+            </div>
+            <figcaption class="ro-media-frame__caption">
+              Trazabilidad integral desde planta madre hasta cromatografía de lote final.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- 04 / PORTAFOLIO DE PRODUCTOS -->
+      <!-- 04 / PORTAFOLIO DE PRODUCTOS (.ro-tabs + .ro-product-card + .ro-modal) -->
       <section
         id="portafolio"
         class="ro-home-section ro-home-section--surface"
         aria-labelledby="portafolio-heading"
       >
         <div class="ro-home-container">
-          <div class="ro-home-header" data-aos="fade-up">
+          <div class="ro-section-header" data-aos="fade-up">
             <span class="ro-tag ro-overline">03 / PORTAFOLIO</span>
             <h2 id="portafolio-heading" class="ro-heading-xl">PORTAFOLIO DE PRODUCTOS</h2>
             <p class="ro-body-lg ro-home-lead">
@@ -489,112 +567,357 @@
             </p>
           </div>
 
-          <div class="ro-home-portfolio-grid" data-aos="fade-up" data-aos-delay="80">
-            <article class="ro-home-product-card ro-home-product-card--featured">
-              <div
-                class="ro-home-placeholder ro-home-placeholder--compact"
-                role="img"
-                aria-label="Foto sugerida: Aceites Medicinales Línea ORIGEN y Línea ANIMALIA"
+          <div class="ro-tabs ro-tabs--primary" data-aos="fade-up" data-aos-delay="80">
+            <div
+              class="ro-tabs__list"
+              focusgroup="tablist nomemory"
+              aria-label="Filtrar portafolio por línea terapéutica"
+            >
+              <button
+                type="button"
+                class="ro-tabs__tab"
+                id="tab-portafolio-todas"
+                aria-selected="true"
+                focusgroupstart
               >
-                <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
-                <span class="ro-home-placeholder__label">
-                  Foto sugerida: Frascos Línea ORIGEN y Línea ANIMALIA
-                </span>
-                <span class="ro-home-placeholder__hint">Placeholder visual · 16:10</span>
-              </div>
-
-              <h3 class="ro-heading-md">ACEITES MEDICINALES</h3>
-              <p class="ro-body-md">
-                Dos líneas formuladas junto a nuestro equipo médico y veterinario aliado, con
-                dosificaciones consistentes y perfiles específicos de cannabinoides.
-              </p>
-              <ul class="ro-home-product-list">
-                <li>Formulación clínica y veterinaria con seguimiento profesional</li>
-                <li>Perfiles de cannabinoides estandarizados y trazables por lote</li>
-                <li>Control cromatográfico para asegurar dosificaciones reproducibles</li>
-              </ul>
-
-              <div class="ro-home-product-tags">
-                <span class="ro-tag ro-overline">Línea ORIGEN (Humanos)</span>
-                <span class="ro-tag ro-overline">Línea ANIMALIA (Veterinaria)</span>
-              </div>
-            </article>
-
-            <article class="ro-home-product-card">
-              <div
-                class="ro-home-placeholder ro-home-placeholder--compact"
-                role="img"
-                aria-label="Foto sugerida: Plantas madre y esquejes pre-enraizados"
+                <span>Todas las líneas</span>
+                <span class="ro-tabs__count">5</span>
+              </button>
+              <button
+                type="button"
+                class="ro-tabs__tab"
+                id="tab-portafolio-humana"
+                aria-selected="false"
               >
-                <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
-                <span class="ro-home-placeholder__label">
-                  Foto sugerida: Plantas madre y esquejes pre-enraizados
-                </span>
-                <span class="ro-home-placeholder__hint">Placeholder visual · 16:10</span>
-              </div>
-              <h3 class="ro-heading-sm">MADRES Y ESQUEJES</h3>
-              <p class="ro-body-sm">
-                Garantía genética de plantas madre estabilizadas y pre-enraizamiento controlado para
-                cultivadores registrados.
-              </p>
-            </article>
-
-            <article class="ro-home-product-card">
-              <div
-                class="ro-home-placeholder ro-home-placeholder--compact"
-                role="img"
-                aria-label="Foto sugerida: Extracciones y resinas en etanol de grado alimenticio"
+                <span>Salud Humana · ORIGEN</span>
+                <span class="ro-tabs__count">4</span>
+              </button>
+              <button
+                type="button"
+                class="ro-tabs__tab"
+                id="tab-portafolio-veterinaria"
+                aria-selected="false"
               >
-                <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
-                <span class="ro-home-placeholder__label">
-                  Foto sugerida: Extracciones y resinas en laboratorio
-                </span>
-                <span class="ro-home-placeholder__hint">Placeholder visual · 16:10</span>
-              </div>
-              <h3 class="ro-heading-sm">EXTRACCIONES Y RESINAS</h3>
-              <p class="ro-body-sm">
-                Etanol de grado alimenticio y filtrado a baja temperatura, sin residuos de
-                solventes, preservando el efecto séquito en un proceso sostenible y recuperable.
-              </p>
-            </article>
+                <span>Salud Veterinaria · ANIMALIA</span>
+                <span class="ro-tabs__count">2</span>
+              </button>
+            </div>
 
-            <article class="ro-home-product-card">
+            <div class="ro-tabs__panels">
+              <!-- Panel 1: Todas las líneas -->
               <div
-                class="ro-home-placeholder ro-home-placeholder--compact"
-                role="img"
-                aria-label="Foto sugerida: Ungüentos tópicos con cannabinoides"
+                class="ro-tabs__panel"
+                role="tabpanel"
+                aria-labelledby="tab-portafolio-todas"
+                tabindex="0"
               >
-                <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
-                <span class="ro-home-placeholder__label">
-                  Foto sugerida: Ungüentos tópicos con ingredientes naturales
-                </span>
-                <span class="ro-home-placeholder__hint">Placeholder visual · 16:10</span>
-              </div>
-              <h3 class="ro-heading-sm">UNGÜENTOS</h3>
-              <p class="ro-body-sm">
-                Aplicaciones tópicas formuladas con cannabinoides e ingredientes naturales para
-                brindar alivio localizado.
-              </p>
-            </article>
+                <div class="ro-tabs__panel-inner">
+                  <div class="ro-product-grid">
+                    <article class="ro-product-card ro-product-card--featured">
+                      <figure class="ro-media-frame ro-media-frame--compact ro-media-frame--placeholder">
+                        <div
+                          class="ro-media-frame__box"
+                          role="img"
+                          aria-label="Foto sugerida: Aceites Medicinales Línea ORIGEN y Línea ANIMALIA"
+                        >
+                          <i class="bi bi-image ro-media-frame__icon" aria-hidden="true"></i>
+                          <span class="ro-media-frame__label">
+                            Foto sugerida: Frascos Línea ORIGEN y Línea ANIMALIA
+                          </span>
+                          <span class="ro-media-frame__hint">Placeholder visual · 16:10</span>
+                        </div>
+                      </figure>
 
-            <article class="ro-home-product-card">
-              <div
-                class="ro-home-placeholder ro-home-placeholder--compact"
-                role="img"
-                aria-label="Foto sugerida: Tinturas madres y sinergia herbal"
-              >
-                <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
-                <span class="ro-home-placeholder__label">
-                  Foto sugerida: Tinturas madres con plantas medicinales
-                </span>
-                <span class="ro-home-placeholder__hint">Placeholder visual · 16:10</span>
+                      <h3 class="ro-heading-md">ACEITES MEDICINALES</h3>
+                      <p class="ro-body-md">
+                        Dos líneas formuladas junto a nuestro equipo médico y veterinario aliado,
+                        con dosificaciones consistentes y perfiles específicos de cannabinoides.
+                      </p>
+                      <ul class="ro-product-card__list">
+                        <li>Formulación clínica y veterinaria con seguimiento profesional</li>
+                        <li>Perfiles de cannabinoides estandarizados y trazables por lote</li>
+                        <li>Control cromatográfico para asegurar dosificaciones reproducibles</li>
+                      </ul>
+
+                      <div class="ro-product-card__footer">
+                        <div class="ro-product-card__tags">
+                          <span class="ro-tag ro-overline">Línea ORIGEN (Humanos)</span>
+                          <span class="ro-tag ro-overline">Línea ANIMALIA (Veterinaria)</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="ro-btn ro-btn-outline ro-product-card__action"
+                          command="show-modal"
+                          commandfor="modal-aceites"
+                        >
+                          <span>Ver ficha técnica</span>
+                          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                            <use href="#ro-icon-arrow-up-right" />
+                          </svg>
+                        </button>
+                      </div>
+                    </article>
+
+                    <article class="ro-product-card">
+                      <figure class="ro-media-frame ro-media-frame--compact ro-media-frame--placeholder">
+                        <div
+                          class="ro-media-frame__box"
+                          role="img"
+                          aria-label="Foto sugerida: Plantas madre y esquejes pre-enraizados"
+                        >
+                          <i class="bi bi-image ro-media-frame__icon" aria-hidden="true"></i>
+                          <span class="ro-media-frame__label">
+                            Foto sugerida: Plantas madre y esquejes pre-enraizados
+                          </span>
+                          <span class="ro-media-frame__hint">Placeholder visual · 16:10</span>
+                        </div>
+                      </figure>
+                      <h3 class="ro-heading-sm">MADRES Y ESQUEJES</h3>
+                      <p class="ro-body-sm">
+                        Garantía genética de plantas madre estabilizadas y pre-enraizamiento
+                        controlado para cultivadores registrados.
+                      </p>
+                      <div class="ro-product-card__footer">
+                        <div class="ro-product-card__tags">
+                          <span class="ro-tag ro-overline">Banco genético</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="ro-btn ro-btn-outline ro-product-card__action"
+                          command="show-modal"
+                          commandfor="modal-genetica"
+                        >
+                          <span>Ver ficha</span>
+                          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                            <use href="#ro-icon-arrow-up-right" />
+                          </svg>
+                        </button>
+                      </div>
+                    </article>
+
+                    <article class="ro-product-card">
+                      <figure class="ro-media-frame ro-media-frame--compact ro-media-frame--placeholder">
+                        <div
+                          class="ro-media-frame__box"
+                          role="img"
+                          aria-label="Foto sugerida: Extracciones y resinas en etanol de grado alimenticio"
+                        >
+                          <i class="bi bi-image ro-media-frame__icon" aria-hidden="true"></i>
+                          <span class="ro-media-frame__label">
+                            Foto sugerida: Extracciones y resinas en laboratorio
+                          </span>
+                          <span class="ro-media-frame__hint">Placeholder visual · 16:10</span>
+                        </div>
+                      </figure>
+                      <h3 class="ro-heading-sm">EXTRACCIONES Y RESINAS</h3>
+                      <p class="ro-body-sm">
+                        Etanol de grado alimenticio y filtrado a baja temperatura, sin residuos de
+                        solventes, preservando el efecto séquito en un proceso sostenible y
+                        recuperable.
+                      </p>
+                      <div class="ro-product-card__footer">
+                        <div class="ro-product-card__tags">
+                          <span class="ro-tag ro-overline">Proceso limpio</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="ro-btn ro-btn-outline ro-product-card__action"
+                          command="show-modal"
+                          commandfor="modal-extracciones"
+                        >
+                          <span>Ver ficha</span>
+                          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                            <use href="#ro-icon-arrow-up-right" />
+                          </svg>
+                        </button>
+                      </div>
+                    </article>
+
+                    <article class="ro-product-card">
+                      <figure class="ro-media-frame ro-media-frame--compact ro-media-frame--placeholder">
+                        <div
+                          class="ro-media-frame__box"
+                          role="img"
+                          aria-label="Foto sugerida: Ungüentos tópicos con cannabinoides"
+                        >
+                          <i class="bi bi-image ro-media-frame__icon" aria-hidden="true"></i>
+                          <span class="ro-media-frame__label">
+                            Foto sugerida: Ungüentos tópicos con ingredientes naturales
+                          </span>
+                          <span class="ro-media-frame__hint">Placeholder visual · 16:10</span>
+                        </div>
+                      </figure>
+                      <h3 class="ro-heading-sm">UNGÜENTOS</h3>
+                      <p class="ro-body-sm">
+                        Aplicaciones tópicas formuladas con cannabinoides e ingredientes naturales
+                        para brindar alivio localizado.
+                      </p>
+                      <div class="ro-product-card__footer">
+                        <div class="ro-product-card__tags">
+                          <span class="ro-tag ro-overline">Uso tópico</span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="ro-product-card">
+                      <figure class="ro-media-frame ro-media-frame--compact ro-media-frame--placeholder">
+                        <div
+                          class="ro-media-frame__box"
+                          role="img"
+                          aria-label="Foto sugerida: Tinturas madres y sinergia herbal"
+                        >
+                          <i class="bi bi-image ro-media-frame__icon" aria-hidden="true"></i>
+                          <span class="ro-media-frame__label">
+                            Foto sugerida: Tinturas madres con plantas medicinales
+                          </span>
+                          <span class="ro-media-frame__hint">Placeholder visual · 16:10</span>
+                        </div>
+                      </figure>
+                      <h3 class="ro-heading-sm">TINTURAS MADRES</h3>
+                      <p class="ro-body-sm">
+                        Sinergia de cannabis con plantas medicinales seleccionadas para líneas
+                        respiratorias, relajantes y digestivas.
+                      </p>
+                      <div class="ro-product-card__footer">
+                        <div class="ro-product-card__tags">
+                          <span class="ro-tag ro-overline">Sinergia herbal</span>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
               </div>
-              <h3 class="ro-heading-sm">TINTURAS MADRES</h3>
-              <p class="ro-body-sm">
-                Sinergia de cannabis con plantas medicinales seleccionadas para líneas
-                respiratorias, relajantes y digestivas.
-              </p>
-            </article>
+
+              <!-- Panel 2: Salud Humana -->
+              <div
+                class="ro-tabs__panel"
+                role="tabpanel"
+                aria-labelledby="tab-portafolio-humana"
+                hidden="until-found"
+              >
+                <div class="ro-tabs__panel-inner">
+                  <div class="ro-product-grid">
+                    <article class="ro-product-card ro-product-card--featured">
+                      <h3 class="ro-heading-md">ACEITES MEDICINALES · LÍNEA ORIGEN</h3>
+                      <p class="ro-body-md">
+                        Formulados para acompañar protocolos médicos en dolor crónico, trastornos
+                        del sueño, ansiedad, epilepsia y cuidados integrales, con control
+                        cromatográfico por lote.
+                      </p>
+                      <ul class="ro-product-card__list">
+                        <li>Dosificaciones reproducibles y perfiles estandarizados de CBD / THC</li>
+                        <li>Acompañamiento clínico mediante telemedicina federal</li>
+                      </ul>
+                      <div class="ro-product-card__footer">
+                        <div class="ro-product-card__tags">
+                          <span class="ro-tag ro-overline">Línea ORIGEN</span>
+                          <span class="ro-tag ro-overline">REPROCANN</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="ro-btn ro-btn-outline ro-product-card__action"
+                          command="show-modal"
+                          commandfor="modal-aceites"
+                        >
+                          <span>Ver ficha técnica</span>
+                          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                            <use href="#ro-icon-arrow-up-right" />
+                          </svg>
+                        </button>
+                      </div>
+                    </article>
+
+                    <article class="ro-product-card">
+                      <h3 class="ro-heading-sm">EXTRACCIONES Y RESINAS</h3>
+                      <p class="ro-body-sm">
+                        Concentrados de espectro completo obtenidos con etanol de grado alimenticio
+                        y filtrado a baja temperatura, preservando terpenos y cannabinoides.
+                      </p>
+                      <div class="ro-product-card__footer">
+                        <button
+                          type="button"
+                          class="ro-btn ro-btn-outline ro-product-card__action"
+                          command="show-modal"
+                          commandfor="modal-extracciones"
+                        >
+                          <span>Ver ficha</span>
+                          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                            <use href="#ro-icon-arrow-up-right" />
+                          </svg>
+                        </button>
+                      </div>
+                    </article>
+
+                    <article class="ro-product-card">
+                      <h3 class="ro-heading-sm">UNGÜENTOS TÓPICOS</h3>
+                      <p class="ro-body-sm">
+                        Fórmulas de aplicación cutánea con extractos cannábicos e ingredientes
+                        naturales para alivio muscular y articular localizado.
+                      </p>
+                    </article>
+
+                    <article class="ro-product-card">
+                      <h3 class="ro-heading-sm">TINTURAS MADRES</h3>
+                      <p class="ro-body-sm">
+                        Combinaciones herbales pensadas para el acompañamiento respiratorio,
+                        digestivo y de descanso cotidiano.
+                      </p>
+                    </article>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel 3: Salud Veterinaria -->
+              <div
+                class="ro-tabs__panel"
+                role="tabpanel"
+                aria-labelledby="tab-portafolio-veterinaria"
+                hidden="until-found"
+              >
+                <div class="ro-tabs__panel-inner">
+                  <div class="ro-product-grid">
+                    <article class="ro-product-card ro-product-card--featured">
+                      <h3 class="ro-heading-md">ACEITES VETERINARIOS · LÍNEA ANIMALIA</h3>
+                      <p class="ro-body-md">
+                        Desarrollados bajo el enfoque #UnaSolaSalud junto a profesionales
+                        veterinarios aliados para acompañar el bienestar animal con dosis seguras y
+                        controladas.
+                      </p>
+                      <ul class="ro-product-card__list">
+                        <li>Concentraciones adaptadas a clínica veterinaria de pequeños animales</li>
+                        <li>Acompañamiento en dolor osteoarticular, epilepsia y ansiedad</li>
+                        <li>Trazabilidad completa y análisis de perfil cannabinoide por lote</li>
+                      </ul>
+                      <div class="ro-product-card__footer">
+                        <div class="ro-product-card__tags">
+                          <span class="ro-tag ro-overline">Línea ANIMALIA</span>
+                          <span class="ro-tag ro-overline">#UnaSolaSalud</span>
+                        </div>
+                        <button
+                          type="button"
+                          class="ro-btn ro-btn-outline ro-product-card__action"
+                          command="show-modal"
+                          commandfor="modal-aceites"
+                        >
+                          <span>Ver ficha técnica</span>
+                          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                            <use href="#ro-icon-arrow-up-right" />
+                          </svg>
+                        </button>
+                      </div>
+                    </article>
+
+                    <article class="ro-product-card">
+                      <h3 class="ro-heading-sm">UNGÜENTOS DE USO LOCAL</h3>
+                      <p class="ro-body-sm">
+                        Preparados tópicos suaves formulados con ingredientes naturales para
+                        acompañar el cuidado dermatológico y localizado con orientación profesional.
+                      </p>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -606,7 +929,7 @@
         aria-labelledby="impacto-heading"
       >
         <div class="ro-home-container">
-          <div class="ro-home-header" data-aos="fade-up">
+          <div class="ro-section-header" data-aos="fade-up">
             <span class="ro-tag ro-overline">04 / IMPACTO Y TRAYECTORIA</span>
             <h2 id="impacto-heading" class="ro-heading-xl">
               ALIANZA HOSPITALARIA, IMPACTO Y TRAYECTORIA
@@ -618,14 +941,14 @@
           </div>
 
           <div class="ro-home-alliance-grid" data-aos="fade-up" data-aos-delay="60">
-            <article class="ro-home-card ro-home-card--surface">
+            <article class="ro-card ro-card--surface">
               <span class="ro-tag ro-overline align-self-start">PERGAMINO · REGIÓN SANITARIA IV</span>
               <h3 class="ro-heading-md mt-2">ALIANZA HOSPITAL HIGA SAN JOSÉ</h3>
               <p class="ro-body-md">
                 Desde 2022 sostenemos una articulación institucional junto al Hospital Interzonal
                 General de Agudos San José, estructurada en dos ejes clave:
               </p>
-              <ul class="ro-home-product-list">
+              <ul class="ro-product-card__list">
                 <li>
                   Talleres abiertos y gratuitos a la comunidad sobre cannabis terapéutico y acceso
                   seguro.
@@ -637,85 +960,100 @@
               </ul>
             </article>
 
-            <div
-              class="ro-home-placeholder"
-              role="img"
-              aria-label="Foto sugerida: Talleres comunitarios en Hospital HIGA San José"
-            >
-              <i class="bi bi-image ro-home-placeholder__icon" aria-hidden="true"></i>
-              <span class="ro-home-placeholder__label">
-                Foto sugerida: Talleres comunitarios en Hospital HIGA San José
-              </span>
-              <span class="ro-home-placeholder__hint">Placeholder visual · 4:3</span>
-            </div>
+            <figure class="ro-media-frame ro-media-frame--placeholder">
+              <div
+                class="ro-media-frame__box"
+                role="img"
+                aria-label="Foto sugerida: Talleres comunitarios en Hospital HIGA San José"
+              >
+                <i class="bi bi-image ro-media-frame__icon" aria-hidden="true"></i>
+                <span class="ro-media-frame__label">
+                  Foto sugerida: Talleres comunitarios en Hospital HIGA San José
+                </span>
+                <span class="ro-media-frame__hint">Placeholder visual · 4:3</span>
+              </div>
+              <figcaption class="ro-media-frame__caption">
+                Encuentros abiertos junto a equipos de salud y familias en Pergamino.
+              </figcaption>
+            </figure>
           </div>
 
-          <div class="ro-home-metrics-grid mt-4 mt-lg-5" aria-label="Métricas de impacto" data-aos="fade-up" data-aos-delay="100">
-            <article class="ro-home-metric ro-home-metric--high">
-              <span class="ro-home-metric__value">+200.000</span>
-              <span class="ro-home-metric__label ro-body-sm">
+          <div
+            class="ro-home-metrics-grid mt-4 mt-lg-5"
+            aria-label="Métricas de impacto"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <article class="ro-metric-card ro-metric-card--high">
+              <span class="ro-metric-card__value">+200.000</span>
+              <span class="ro-metric-card__label">
                 Usuarios registrados en REPROCANN
               </span>
             </article>
 
-            <article class="ro-home-metric ro-home-metric--mid">
-              <span class="ro-home-metric__value">+40.000</span>
-              <span class="ro-home-metric__label ro-body-sm">
+            <article class="ro-metric-card ro-metric-card--mid">
+              <span class="ro-metric-card__value">+40.000</span>
+              <span class="ro-metric-card__label">
                 Cultivadores registrados en Argentina
               </span>
             </article>
 
-            <article class="ro-home-metric ro-home-metric--low">
-              <span class="ro-home-metric__value">76%</span>
-              <span class="ro-home-metric__label ro-body-sm">
+            <article class="ro-metric-card ro-metric-card--low">
+              <span class="ro-metric-card__value">76%</span>
+              <span class="ro-metric-card__label">
                 Pacientes que prefieren telemedicina
               </span>
             </article>
 
-            <article class="ro-home-metric ro-home-metric--outline">
-              <span class="ro-home-metric__value">2021–2025</span>
-              <span class="ro-home-metric__label ro-body-sm">
+            <article class="ro-metric-card ro-metric-card--outline">
+              <span class="ro-metric-card__value">2021–2025</span>
+              <span class="ro-metric-card__label">
                 Años de consolidación operativa y clínica
               </span>
             </article>
           </div>
 
-          <ol class="ro-home-timeline list-unstyled mt-4 mt-lg-5 mb-0" aria-label="Trayectoria 2021 a 2025" data-aos="fade-up" data-aos-delay="140">
-            <li class="ro-home-timeline__item">
-              <span class="ro-home-timeline__year ro-numeric-md">2021</span>
-              <ul class="ro-home-timeline__list">
+          <ol
+            class="ro-timeline ro-timeline--primary mt-4 mt-lg-5"
+            aria-label="Trayectoria 2021 a 2025"
+            data-aos="fade-up"
+            data-aos-delay="140"
+          >
+            <li class="ro-timeline__item">
+              <span class="ro-timeline__year">2021</span>
+              <ul class="ro-timeline__list">
                 <li>Conformación del grupo de trabajo interno.</li>
                 <li>Primeros acuerdos con el Hospital San José (Pergamino).</li>
               </ul>
             </li>
 
-            <li class="ro-home-timeline__item">
-              <span class="ro-home-timeline__year ro-numeric-md">2022</span>
-              <ul class="ro-home-timeline__list">
+            <li class="ro-timeline__item">
+              <span class="ro-timeline__year">2022</span>
+              <ul class="ro-timeline__list">
                 <li>Obtención de la personería jurídica cooperativa y red de cultivadores.</li>
                 <li>Investigación RSO y cromatografías en 3 genéticas seleccionadas.</li>
               </ul>
             </li>
 
-            <li class="ro-home-timeline__item">
-              <span class="ro-home-timeline__year ro-numeric-md">2023</span>
-              <ul class="ro-home-timeline__list">
+            <li class="ro-timeline__item">
+              <span class="ro-timeline__year">2023</span>
+              <ul class="ro-timeline__list">
                 <li>Implementación de buenas prácticas operativas y herramientas de TI.</li>
                 <li>Incorporación del extractor de resina Figmay.</li>
               </ul>
             </li>
 
-            <li class="ro-home-timeline__item">
-              <span class="ro-home-timeline__year ro-numeric-md">2024</span>
-              <ul class="ro-home-timeline__list">
+            <li class="ro-timeline__item">
+              <span class="ro-timeline__year">2024</span>
+              <ul class="ro-timeline__list">
                 <li>Ampliación de infraestructura exterior y laboratorio.</li>
                 <li>Talleres públicos con acompañamiento para trámites REPROCANN.</li>
               </ul>
             </li>
 
-            <li class="ro-home-timeline__item">
-              <span class="ro-home-timeline__year ro-numeric-md">2025</span>
-              <ul class="ro-home-timeline__list">
+            <li class="ro-timeline__item">
+              <span class="ro-timeline__year">2025</span>
+              <ul class="ro-timeline__list">
                 <li>Plataforma propia de evidencia clínica y trazabilidad aplicada.</li>
                 <li>Lanzamiento del Proyecto Red Origen ONG.</li>
               </ul>
@@ -731,7 +1069,7 @@
         aria-labelledby="paradigma-heading"
       >
         <div class="ro-home-container">
-          <div class="ro-home-header" data-aos="fade-up">
+          <div class="ro-section-header" data-aos="fade-up">
             <span class="ro-tag ro-tag--dark ro-overline">05 / NUEVO PARADIGMA</span>
             <h2 id="paradigma-heading" class="ro-heading-xl">EL NUEVO PARADIGMA DE LA SALUD</h2>
             <p class="ro-body-lg ro-home-lead">
@@ -742,8 +1080,8 @@
           </div>
 
           <div class="ro-home-paradigm-grid" data-aos="fade-up" data-aos-delay="80">
-            <article class="ro-home-dark-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card ro-card--dark">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-heart-pulse"></i>
               </div>
               <h3 class="ro-heading-sm">ATENCIÓN INTEGRADA Y EMPATÍA</h3>
@@ -753,8 +1091,8 @@
               </p>
             </article>
 
-            <article class="ro-home-dark-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card ro-card--dark">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-journal-medical"></i>
               </div>
               <h3 class="ro-heading-sm">MEDICINA INTEGRATIVA</h3>
@@ -764,8 +1102,8 @@
               </p>
             </article>
 
-            <article class="ro-home-dark-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card ro-card--dark">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-laptop"></i>
               </div>
               <h3 class="ro-heading-sm">TECNOLOGÍA Y TELEMEDICINA</h3>
@@ -775,8 +1113,8 @@
               </p>
             </article>
 
-            <article class="ro-home-dark-card">
-              <div class="ro-home-icon-badge" aria-hidden="true">
+            <article class="ro-card ro-card--dark">
+              <div class="ro-icon-badge" aria-hidden="true">
                 <i class="bi bi-compass"></i>
               </div>
               <h3 class="ro-heading-sm">NUEVA CULTURA DEL AUTOCUIDADO</h3>
@@ -787,33 +1125,217 @@
             </article>
           </div>
 
-          <blockquote class="ro-home-quote mt-4 mt-lg-5" data-aos="fade-up" data-aos-delay="120">
-            <p class="ro-heading-sm mb-0">
+          <blockquote
+            class="ro-quote-card ro-quote-card--dark mt-4 mt-lg-5"
+            data-aos="fade-up"
+            data-aos-delay="120"
+          >
+            <p class="ro-heading-sm ro-quote-card__text">
               «EL BIENESTAR INTEGRAL COMIENZA CUANDO LA CIENCIA, LA EMPATÍA Y LA COMUNIDAD TRABAJAN
               EN RED.»
             </p>
+            <footer class="ro-quote-card__footer">
+              <cite class="ro-quote-card__author">Cooperativa RED ORIGEN</cite>
+              <span aria-hidden="true">·</span>
+              <span>Enfoque #UnaSolaSalud</span>
+            </footer>
           </blockquote>
         </div>
       </section>
 
-      <!-- 07 / CONSULTA MÉDICA Y RESPONSABILIDAD SOCIAL -->
+      <!-- 07 / EQUIPO PROFESIONAL (reutiliza pro-card.css de la landing) -->
+      <section
+        id="equipo"
+        class="ro-home-section ro-home-section--surface ro-home-team"
+        data-theme="dark"
+        aria-labelledby="equipo-heading"
+      >
+        <div class="ro-home-container">
+          <div class="ro-section-header ro-section-header--center" data-aos="fade-up">
+            <span class="ro-tag ro-overline">06 / EQUIPO MÉDICO</span>
+            <h2 id="equipo-heading" class="ro-heading-xl">ACOMPAÑAMIENTO PROFESIONAL</h2>
+            <p class="ro-body-lg ro-home-lead">
+              Articulamos el trabajo cooperativo con profesionales especializados en cannabis
+              medicinal y orientación REPROCANN mediante telemedicina en todo el país.
+            </p>
+          </div>
+
+          <ul class="pro-grid" data-aos="fade-up" data-aos-delay="80">
+            <li>
+              <article class="pro" style="--pro-photo-pos: 50% 25%">
+                <div class="pro__media">
+                  <div class="pro__photo">
+                    <img
+                      src="./static/assets/profesional-florencia-ferrari.jpg"
+                      alt="Dra. Florencia Ferrari"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="pro__fade" aria-hidden="true"></div>
+                  <div class="pro__head">
+                    <h3 class="pro__name">Dra. Florencia Ferrari</h3>
+                    <span class="pro__mp">MP 64.617</span>
+                  </div>
+                </div>
+                <div class="pro__body">
+                  <ul class="pro__tags">
+                    <li class="ro-tag ro-overline">Profesional REPROCANN</li>
+                    <li class="ro-tag ro-overline">Cannabis medicinal</li>
+                  </ul>
+                  <p class="pro__bio">
+                    Médica especializada en terapias cannábicas, seguimiento personalizado y
+                    orientación clínica en telemedicina para pacientes de todo el país.
+                  </p>
+                </div>
+                <a href="./index.html#formulario" class="pro__cta">
+                  <span>Solicitar consulta</span>
+                  <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                    <use href="#ro-icon-arrow-up-right" />
+                  </svg>
+                </a>
+              </article>
+              <a href="./index.html#profesionales" class="pro__hours-link">
+                <span>Ver disponibilidad y horarios</span>
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-right" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 08 / PREGUNTAS FRECUENTES (reutiliza acordeón nativo .ro-faq-* de components.css) -->
+      <section
+        id="faq"
+        class="ro-home-section"
+        aria-labelledby="faq-heading"
+      >
+        <div class="ro-home-container">
+          <div class="ro-home-faq-layout">
+            <div class="ro-section-header mb-0" data-aos="fade-up">
+              <span class="ro-tag ro-overline">07 / PREGUNTAS FRECUENTES</span>
+              <h2 id="faq-heading" class="ro-heading-xl">DUDAS SOBRE RED ORIGEN</h2>
+              <p class="ro-body-lg ro-home-lead">
+                Respuestas claras sobre nuestro modelo cooperativo, el marco legal REPROCANN, la
+                calidad de los derivados y cómo iniciar una consulta médica.
+              </p>
+              <a href="./index.html#como-funciona" class="ro-btn ro-btn-outline mt-2">
+                <span>Ver más sobre Telemedicina</span>
+                <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                  <use href="#ro-icon-arrow-up-right" />
+                </svg>
+              </a>
+            </div>
+
+            <div
+              class="ro-faq-list"
+              aria-label="Preguntas frecuentes institucionales"
+              data-aos="fade-up"
+              data-aos-delay="80"
+            >
+              <details class="ro-faq-item">
+                <summary class="ro-faq-summary">
+                  <span>¿Qué es la Cooperativa RED ORIGEN?</span>
+                  <span class="ro-faq-chevron" aria-hidden="true">
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-chevron-down" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="ro-faq-body">
+                  Somos una cooperativa de cannabis medicinal nacida en 2021 en Pergamino, Buenos
+                  Aires, que integra cultivo agroecológico, investigación aplicada, trazabilidad y
+                  acompañamiento profesional bajo el enfoque #UnaSolaSalud.
+                </div>
+              </details>
+
+              <details class="ro-faq-item">
+                <summary class="ro-faq-summary">
+                  <span>¿Cómo puedo acceder a una consulta médica y al REPROCANN?</span>
+                  <span class="ro-faq-chevron" aria-hidden="true">
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-chevron-down" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="ro-faq-body">
+                  Podés solicitar un turno en nuestro consultorio virtual desde cualquier punto de
+                  Argentina. El profesional evalúa tu caso por videollamada y te orienta de forma
+                  personalizada sobre el tratamiento y los requisitos vigentes de REPROCANN.
+                </div>
+              </details>
+
+              <details class="ro-faq-item">
+                <summary class="ro-faq-summary">
+                  <span>¿Cómo garantizan la calidad y trazabilidad de los preparados?</span>
+                  <span class="ro-faq-chevron" aria-hidden="true">
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-chevron-down" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="ro-faq-body">
+                  Cada lote proviene de plantas madre estabilizadas cultivadas de forma orgánica,
+                  pasa por extracción limpia con etanol de grado alimenticio y se valida mediante
+                  análisis cromatográficos que certifican su perfil de cannabinoides.
+                </div>
+              </details>
+
+              <details class="ro-faq-item">
+                <summary class="ro-faq-summary">
+                  <span>¿Trabajan también con salud animal?</span>
+                  <span class="ro-faq-chevron" aria-hidden="true">
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-chevron-down" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="ro-faq-body">
+                  Sí. A través de nuestra Línea ANIMALIA y la articulación con profesionales
+                  veterinarios aliados desarrollamos preparados trazables adaptados a la clínica
+                  veterinaria dentro del enfoque #UnaSolaSalud.
+                </div>
+              </details>
+
+              <details class="ro-faq-item">
+                <summary class="ro-faq-summary">
+                  <span>¿Cómo participar de los talleres abiertos a la comunidad?</span>
+                  <span class="ro-faq-chevron" aria-hidden="true">
+                    <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+                      <use href="#ro-icon-chevron-down" />
+                    </svg>
+                  </span>
+                </summary>
+                <div class="ro-faq-body">
+                  Junto al Hospital HIGA San José organizamos encuentros gratuitos sobre cannabis
+                  terapéutico y orientación REPROCANN. Anunciamos las fechas en nuestro Instagram
+                  (@cooperativa.origen) y también podés consultarnos por WhatsApp.
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 / CONSULTA MÉDICA Y RESPONSABILIDAD SOCIAL (.ro-cta-banner) -->
       <section
         id="contacto"
-        class="ro-home-section"
+        class="ro-home-section ro-home-section--surface"
         aria-labelledby="contacto-heading"
       >
         <div class="ro-home-container">
-          <div class="ro-home-cta-grid" data-aos="fade-up">
-            <article class="ro-home-cta-card ro-home-cta-card--primary">
+          <div class="ro-cta-grid" data-aos="fade-up">
+            <article class="ro-cta-banner ro-cta-banner--primary">
               <span class="ro-tag ro-tag--dark ro-overline align-self-start">CONSULTORIO VIRTUAL</span>
               <h2 id="contacto-heading" class="ro-heading-lg">
                 ¿BUSCÁS ACOMPAÑAMIENTO MÉDICO EN CANNABIS TERAPÉUTICO?
               </h2>
-              <p class="ro-body-md ro-home-lead">
+              <p class="ro-body-md ro-cta-banner__lead">
                 Accedé a una consulta online por videollamada con profesionales especializados en
                 cannabis medicinal y orientación REPROCANN desde cualquier punto de Argentina.
               </p>
-              <div class="mt-auto pt-2">
+              <div class="ro-cta-banner__actions">
                 <a href="./index.html" class="ro-btn ro-btn-primary">
                   Ir a Consulta Médica Online
                   <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
@@ -823,17 +1345,17 @@
               </div>
             </article>
 
-            <article class="ro-home-cta-card ro-home-cta-card--rse">
+            <article class="ro-cta-banner">
               <span class="ro-tag ro-overline align-self-start">RESPONSABILIDAD SOCIAL</span>
               <h2 class="ro-heading-md">COMPROMISO SOCIAL Y COMUNIDAD</h2>
-              <ul class="ro-home-rse-list">
+              <ul class="ro-cta-banner__list">
                 <li>Alianza sostenida con el Hospital HIGA San José</li>
                 <li>Educación comunitaria abierta y gratuita</li>
                 <li>Promoción del uso responsable y acompañado</li>
                 <li>Impulso a la investigación científica y evidencia clínica</li>
                 <li>Gestión cooperativa regida por ética y transparencia</li>
               </ul>
-              <div class="mt-auto pt-2">
+              <div class="ro-cta-banner__actions">
                 <a
                   href="https://wa.me/5492477312071"
                   target="_blank"
@@ -986,8 +1508,8 @@
                   </a>
                 </li>
                 <li>
-                  <a class="ro-footer__link" href="#impacto">
-                    Impacto
+                  <a class="ro-footer__link" href="#faq">
+                    Preguntas frecuentes
                     <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
                       <use href="#ro-icon-arrow-right" />
                     </svg>
@@ -1017,33 +1539,196 @@
       </div>
     </footer>
 
+    <!-- MODALES NATIVOS (<dialog class="ro-modal">) PARA FICHAS TÉCNICAS -->
+    <dialog
+      id="modal-aceites"
+      class="ro-modal"
+      closedby="any"
+      aria-labelledby="modal-aceites-title"
+    >
+      <div class="ro-modal__header">
+        <div class="ro-modal__heading-group">
+          <span class="ro-tag ro-overline">FICHA TÉCNICA · PORTAFOLIO</span>
+          <h1 id="modal-aceites-title" class="ro-heading-md ro-modal__title">
+            ACEITES MEDICINALES (ORIGEN &amp; ANIMALIA)
+          </h1>
+        </div>
+        <button
+          type="button"
+          class="ro-modal__close"
+          command="close"
+          commandfor="modal-aceites"
+          aria-label="Cerrar ficha técnica"
+          autofocus
+        >
+          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+            <use href="#ro-icon-close" />
+          </svg>
+        </button>
+      </div>
+      <div class="ro-modal__body">
+        <p class="ro-body-md mb-0">
+          Preparados estandarizados desarrollados junto a profesionales de salud humana y
+          veterinaria, con trazabilidad por lote desde el banco de genéticas hasta el envase final.
+        </p>
+        <dl class="ro-modal__specs">
+          <div class="ro-modal__spec-row">
+            <dt>Líneas disponibles</dt>
+            <dd>Línea ORIGEN (Humanos) y Línea ANIMALIA (Veterinaria)</dd>
+          </div>
+          <div class="ro-modal__spec-row">
+            <dt>Control de calidad</dt>
+            <dd>Análisis cromatográfico de cannabinoides por lote</dd>
+          </div>
+          <div class="ro-modal__spec-row">
+            <dt>Origen vegetal</dt>
+            <dd>Cultivo agroecológico en región pampeana (REPROCANN)</dd>
+          </div>
+          <div class="ro-modal__spec-row">
+            <dt>Acceso</dt>
+            <dd>Mediante evaluación y acompañamiento profesional</dd>
+          </div>
+        </dl>
+      </div>
+      <form method="dialog" class="ro-modal__footer">
+        <button type="submit" value="close" class="ro-btn ro-btn-outline">Cerrar</button>
+        <a href="./index.html" class="ro-btn ro-btn-primary">
+          <span>Solicitar consulta médica</span>
+          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+            <use href="#ro-icon-arrow-up-right" />
+          </svg>
+        </a>
+      </form>
+    </dialog>
+
+    <dialog
+      id="modal-genetica"
+      class="ro-modal"
+      closedby="any"
+      aria-labelledby="modal-genetica-title"
+    >
+      <div class="ro-modal__header">
+        <div class="ro-modal__heading-group">
+          <span class="ro-tag ro-overline">FICHA TÉCNICA · GUARDERÍA</span>
+          <h1 id="modal-genetica-title" class="ro-heading-md ro-modal__title">
+            MADRES Y ESQUEJES
+          </h1>
+        </div>
+        <button
+          type="button"
+          class="ro-modal__close"
+          command="close"
+          commandfor="modal-genetica"
+          aria-label="Cerrar ficha técnica"
+          autofocus
+        >
+          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+            <use href="#ro-icon-close" />
+          </svg>
+        </button>
+      </div>
+      <div class="ro-modal__body">
+        <p class="ro-body-md mb-0">
+          Conservación de banco genético propio con plantas madre estabilizadas y propagación
+          clonal controlada para cultivadores solidarios y usuarios registrados en REPROCANN.
+        </p>
+        <dl class="ro-modal__specs">
+          <div class="ro-modal__spec-row">
+            <dt>Estabilidad</dt>
+            <dd>Genéticas caracterizadas con cromatografía previa</dd>
+          </div>
+          <div class="ro-modal__spec-row">
+            <dt>Entrega</dt>
+            <dd>Esquejes pre-enraizados bajo protocolos sanitarios</dd>
+          </div>
+          <div class="ro-modal__spec-row">
+            <dt>Soporte</dt>
+            <dd>Lineamientos agronómicos y cultivo agroecológico</dd>
+          </div>
+          <div class="ro-modal__spec-row">
+            <dt>Marco legal</dt>
+            <dd>Exclusivo para registros vigentes en REPROCANN</dd>
+          </div>
+        </dl>
+      </div>
+      <form method="dialog" class="ro-modal__footer">
+        <button type="submit" value="close" class="ro-btn ro-btn-outline">Cerrar</button>
+        <a
+          href="https://wa.me/5492477312071"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ro-btn ro-btn-primary"
+        >
+          <i class="bi bi-whatsapp" aria-hidden="true"></i>
+          <span>Consultar por WhatsApp</span>
+        </a>
+      </form>
+    </dialog>
+
+    <dialog
+      id="modal-extracciones"
+      class="ro-modal"
+      closedby="any"
+      aria-labelledby="modal-extracciones-title"
+    >
+      <div class="ro-modal__header">
+        <div class="ro-modal__heading-group">
+          <span class="ro-tag ro-overline">FICHA TÉCNICA · LABORATORIO</span>
+          <h1 id="modal-extracciones-title" class="ro-heading-md ro-modal__title">
+            EXTRACCIONES Y RESINAS
+          </h1>
+        </div>
+        <button
+          type="button"
+          class="ro-modal__close"
+          command="close"
+          commandfor="modal-extracciones"
+          aria-label="Cerrar ficha técnica"
+          autofocus
+        >
+          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+            <use href="#ro-icon-close" />
+          </svg>
+        </button>
+      </div>
+      <div class="ro-modal__body">
+        <p class="ro-body-md mb-0">
+          Proceso de extracción de espectro completo en circuito cerrado con equipamiento Figmay,
+          priorizando la pureza química y la preservación del efecto séquito.
+        </p>
+        <dl class="ro-modal__specs">
+          <div class="ro-modal__spec-row">
+            <dt>Solvente</dt>
+            <dd>Etanol de grado alimenticio con recuperación sostenible</dd>
+          </div>
+          <div class="ro-modal__spec-row">
+            <dt>Filtrado</dt>
+            <dd>A baja temperatura, libre de residuos de solventes</dd>
+          </div>
+          <div class="ro-modal__spec-row">
+            <dt>Perfil</dt>
+            <dd>Espectro completo preservando terpenos y cannabinoides</dd>
+          </div>
+          <div class="ro-modal__spec-row">
+            <dt>Validación</dt>
+            <dd>Control cromatográfico por lote de extracción</dd>
+          </div>
+        </dl>
+      </div>
+      <form method="dialog" class="ro-modal__footer">
+        <button type="submit" value="close" class="ro-btn ro-btn-outline">Cerrar</button>
+        <a href="./index.html" class="ro-btn ro-btn-primary">
+          <span>Solicitar consulta médica</span>
+          <svg class="ro-arrow-icon" aria-hidden="true" focusable="false">
+            <use href="#ro-icon-arrow-up-right" />
+          </svg>
+        </a>
+      </form>
+    </dialog>
+
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-    <script>
-      (function () {
-        var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (window.AOS) {
-          window.AOS.init({
-            duration: prefersReducedMotion ? 0 : 600,
-            once: true,
-            offset: 48,
-            disable: prefersReducedMotion
-          });
-        }
-
-        var mobileNav = document.getElementById("mobileNavMenu");
-        if (mobileNav && window.bootstrap && window.bootstrap.Collapse) {
-          var mobileLinks = mobileNav.querySelectorAll("a");
-          mobileLinks.forEach(function (link) {
-            link.addEventListener("click", function () {
-              if (mobileNav.classList.contains("show")) {
-                window.bootstrap.Collapse.getOrCreateInstance(mobileNav).hide();
-              }
-            });
-          });
-        }
-      })();
-    </script>
+    <script src="./static/js/homepage-ui.js"></script>
   </body>
 </html>

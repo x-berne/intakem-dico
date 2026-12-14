@@ -1,0 +1,103 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Components / Process Steps
+   Tarjetas numeradas secuenciales con Geist Mono (tabular-nums).
+   ========================================================================== */
+
+.ro-process-grid {
+  --ro-step-bg: var(--color-base-white);
+  --ro-step-border: var(--color-border-default);
+  --ro-step-accent: var(--color-theme-600);
+  --ro-step-connector: var(--color-theme-300);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ro-process-grid--primary {
+  --ro-step-accent: var(--color-primary-600);
+  --ro-step-connector: var(--color-primary-300);
+}
+
+.ro-process-grid--secondary {
+  --ro-step-accent: var(--color-secondary-500);
+  --ro-step-connector: var(--color-secondary-300);
+}
+
+.ro-step-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md-sm);
+  background-color: var(--ro-step-bg);
+  border: 1px solid var(--ro-step-border);
+  border-top: 3px solid var(--ro-step-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  min-width: 0;
+  height: 100%;
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.ro-step-card:hover {
+  border-color: var(--ro-step-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.ro-step-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.ro-step-card__num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-numeric-md);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ro-step-accent);
+}
+
+.ro-step-card__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--color-neutral-500);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+@media (min-width: 768px) {
+  .ro-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 992px) {
+  .ro-process-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ro-step-card:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 28px;
+    right: calc(-1 * var(--spacing-lg));
+    width: var(--spacing-lg);
+    height: 1.5px;
+    background-color: var(--ro-step-connector);
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ro-step-card {
+    transition: none;
+  }
+}

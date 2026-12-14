@@ -71,6 +71,44 @@
   color: var(--color-base-white);
 }
 
+.ro-btn-outline {
+  background-color: transparent;
+  border: 1px solid var(--color-theme-600);
+  color: var(--color-theme-800);
+}
+
+.ro-btn-outline:hover,
+.ro-btn-outline:focus-visible {
+  background-color: var(--color-theme-100);
+  border-color: var(--color-theme-700);
+  color: var(--color-theme-900);
+}
+
+.ro-btn-outline:active {
+  background-color: var(--color-theme-200);
+  border-color: var(--color-theme-800);
+  color: var(--color-theme-950);
+}
+
+.ro-btn-outline-light {
+  background-color: transparent;
+  border: 1px solid var(--color-theme-300);
+  color: var(--color-base-white);
+}
+
+.ro-btn-outline-light:hover,
+.ro-btn-outline-light:focus-visible {
+  background-color: rgba(var(--color-theme-rgb), 0.22);
+  border-color: var(--color-theme-200);
+  color: var(--color-base-white);
+}
+
+.ro-btn-outline-light:active {
+  background-color: rgba(var(--color-theme-rgb), 0.34);
+  border-color: var(--color-theme-100);
+  color: var(--color-base-white);
+}
+
 .ro-btn-link-light {
   color: var(--color-base-white);
   font-family: var(--font-sans);
@@ -208,6 +246,189 @@
   color: var(--color-neutral-700);
   font-size: var(--text-body-sm);
   line-height: var(--leading-normal);
+}
+
+/* Animación progresiva de apertura/cierre para <details> nativo */
+.ro-faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.ro-faq-item:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ro-faq-item::details-content {
+    transition: block-size var(--motion-duration-normal) var(--motion-ease-standard),
+      content-visibility var(--motion-duration-normal) var(--motion-ease-standard);
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Encabezado de sección reutilizable */
+.ro-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md-sm);
+  max-width: 760px;
+  margin-bottom: var(--spacing-xl);
+}
+
+.ro-section-header > * {
+  margin: 0;
+}
+
+.ro-section-header--center {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+@media (min-width: 992px) {
+  .ro-section-header {
+    margin-bottom: var(--spacing-2xl);
+  }
+}
+
+/* Ícono badge reutilizable */
+.ro-icon-badge {
+  --ro-icon-badge-bg: var(--color-theme-100);
+  --ro-icon-badge-color: var(--color-theme-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--ro-icon-badge-bg);
+  color: var(--ro-icon-badge-color);
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+.ro-icon-badge--dark {
+  --ro-icon-badge-bg: var(--color-theme-800);
+  --ro-icon-badge-color: var(--color-accent-300);
+}
+
+/* Tarjeta base reutilizable con tokens locales */
+.ro-card {
+  --ro-card-bg: var(--color-base-white);
+  --ro-card-border: var(--color-border-default);
+  --ro-card-border-hover: var(--color-theme-500);
+  --ro-card-color: var(--color-text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md-sm);
+  background-color: var(--ro-card-bg);
+  border: 1px solid var(--ro-card-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  color: var(--ro-card-color);
+  min-width: 0;
+  height: 100%;
+  transition: border-color var(--motion-duration-fast) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.ro-card:hover {
+  border-color: var(--ro-card-border-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.ro-card--surface {
+  --ro-card-bg: var(--color-bg-surface);
+}
+
+.ro-card--dark {
+  --ro-card-bg: var(--color-theme-900);
+  --ro-card-border: var(--color-theme-800);
+  --ro-card-border-hover: var(--color-theme-600);
+  --ro-card-color: var(--color-base-white);
+}
+
+.ro-card--dark:hover {
+  box-shadow: none;
+}
+
+.ro-card--dark .ro-icon-badge {
+  --ro-icon-badge-bg: var(--color-theme-800);
+  --ro-icon-badge-color: var(--color-accent-300);
+}
+
+/* Tarjeta de métrica / KPI lineal */
+.ro-metric-card {
+  --ro-metric-bg: var(--color-bg-surface);
+  --ro-metric-border: var(--color-border-default);
+  --ro-metric-color: var(--color-theme-900);
+  --ro-metric-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-md-sm);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--ro-metric-bg);
+  border: 1px solid var(--ro-metric-border);
+  color: var(--ro-metric-color);
+  box-shadow: var(--ro-metric-shadow);
+  min-width: 0;
+  height: 100%;
+}
+
+.ro-metric-card--high {
+  --ro-metric-bg: var(--color-theme-900);
+  --ro-metric-border: transparent;
+  --ro-metric-color: var(--color-theme-50);
+  --ro-metric-shadow: var(--shadow-inset-highlight);
+}
+
+.ro-metric-card--mid {
+  --ro-metric-bg: var(--color-theme-700);
+  --ro-metric-border: transparent;
+  --ro-metric-color: var(--color-theme-50);
+  --ro-metric-shadow: var(--shadow-inset-highlight-mid);
+}
+
+.ro-metric-card--low {
+  --ro-metric-bg: var(--color-theme-200);
+  --ro-metric-border: var(--color-theme-300);
+  --ro-metric-color: var(--color-theme-900);
+}
+
+.ro-metric-card--outline {
+  --ro-metric-bg: transparent;
+  --ro-metric-border: var(--color-theme-700);
+  --ro-metric-color: var(--color-theme-900);
+  border-width: 1.5px;
+}
+
+.ro-metric-card__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-display-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  margin: 0;
+}
+
+.ro-metric-card__label {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-snug);
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ro-card,
+  .ro-btn-outline,
+  .ro-btn-outline-light {
+    transition: none;
+  }
 }
 
 /* Alert de confirmación RED ORIGEN */

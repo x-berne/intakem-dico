@@ -1,0 +1,151 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Components / Modal (<dialog> nativo)
+   Usa el top-layer nativo de HTML <dialog>, contención de scroll moderna y
+   escopado estricto en [open] para respetar el estado cerrado nativo.
+   ========================================================================== */
+
+.ro-modal {
+  --ro-modal-bg: var(--color-base-white);
+  --ro-modal-border: var(--color-border-default);
+  --ro-modal-color: var(--color-text-primary);
+  --ro-modal-backdrop: rgba(20, 23, 20, 0.62);
+  width: min(640px, calc(100vw - 2rem));
+  max-height: min(86dvh, 760px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ro-modal-border);
+  border-radius: var(--radius-xl);
+  background-color: var(--ro-modal-bg);
+  color: var(--ro-modal-color);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.ro-modal:modal {
+  overscroll-behavior: contain;
+}
+
+.ro-modal::backdrop {
+  background-color: var(--ro-modal-backdrop);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.ro-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ro-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background-color: var(--color-bg-surface);
+  border-bottom: 1px solid var(--ro-modal-border);
+}
+
+.ro-modal__heading-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.ro-modal__title {
+  margin: 0;
+}
+
+.ro-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-default);
+  background-color: var(--color-base-white);
+  color: var(--color-theme-900);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard),
+    border-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.ro-modal__close:hover {
+  background-color: var(--color-theme-100);
+  border-color: var(--color-theme-500);
+}
+
+.ro-modal__close:focus-visible {
+  outline: 2px solid var(--color-border-active);
+  outline-offset: 2px;
+}
+
+.ro-modal__body {
+  padding: var(--spacing-lg);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.ro-modal__specs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-sm);
+  margin: 0;
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.ro-modal__spec-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ro-modal__spec-row dt {
+  font-family: var(--font-sans);
+  font-size: var(--text-overline);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-neutral-600);
+}
+
+.ro-modal__spec-row dd {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-sm);
+  color: var(--color-text-primary);
+}
+
+.ro-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: 1px solid var(--ro-modal-border);
+  background-color: var(--color-bg-surface);
+}
+
+@media (min-width: 576px) {
+  .ro-modal__specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ro-modal__close {
+    transition: none;
+  }
+}

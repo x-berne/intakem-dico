@@ -1,0 +1,91 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Components / Partner Strip
+   Banda sobria de avales institucionales, alianzas y marco normativo.
+   ========================================================================== */
+
+.ro-partner-strip {
+  --ro-partner-bg: var(--color-base-white);
+  --ro-partner-border: var(--color-border-default);
+  --ro-partner-label-color: var(--color-neutral-600);
+  --ro-partner-item-bg: var(--color-bg-surface);
+  --ro-partner-item-border: var(--color-theme-200);
+  --ro-partner-item-color: var(--color-theme-900);
+  --ro-partner-icon-color: var(--color-theme-600);
+  background-color: var(--ro-partner-bg);
+  border-bottom: 1px solid var(--ro-partner-border);
+  padding: var(--spacing-md) var(--spacing-md);
+}
+
+.ro-partner-strip--primary {
+  --ro-partner-icon-color: var(--color-primary-600);
+}
+
+.ro-partner-strip--secondary {
+  --ro-partner-icon-color: var(--color-secondary-500);
+}
+
+.ro-partner-strip__inner {
+  width: 100%;
+  max-width: var(--container-desktop);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md-sm);
+}
+
+.ro-partner-strip__label {
+  color: var(--ro-partner-label-color);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.ro-partner-strip__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ro-partner-strip__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--ro-partner-item-bg);
+  border: 1px solid var(--ro-partner-item-border);
+  color: var(--ro-partner-item-color);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+}
+
+.ro-partner-strip__icon {
+  color: var(--ro-partner-icon-color);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .ro-partner-strip {
+    padding-inline: var(--spacing-lg);
+  }
+}
+
+@media (min-width: 992px) {
+  .ro-partner-strip {
+    padding: var(--spacing-md) var(--spacing-xl);
+  }
+
+  .ro-partner-strip__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+  }
+}

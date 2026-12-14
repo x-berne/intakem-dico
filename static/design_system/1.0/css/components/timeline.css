@@ -1,0 +1,123 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Components / Timeline
+   Línea de tiempo institucional responsive (vertical mobile -> grid desktop).
+   ========================================================================== */
+
+.ro-timeline {
+  --ro-timeline-line: var(--color-theme-300);
+  --ro-timeline-accent: var(--color-theme-600);
+  --ro-timeline-card-bg: var(--color-base-white);
+  --ro-timeline-card-border: var(--color-border-default);
+  --ro-timeline-year-bg: var(--color-theme-100);
+  --ro-timeline-year-border: var(--color-theme-300);
+  --ro-timeline-year-color: var(--color-theme-900);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-left: var(--spacing-lg);
+  border-left: 2px solid var(--ro-timeline-line);
+  list-style: none;
+  margin: 0;
+}
+
+.ro-timeline--primary {
+  --ro-timeline-accent: var(--color-primary-600);
+}
+
+.ro-timeline--secondary {
+  --ro-timeline-accent: var(--color-secondary-500);
+}
+
+.ro-timeline__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background-color: var(--ro-timeline-card-bg);
+  border: 1px solid var(--ro-timeline-card-border);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.ro-timeline__item::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--spacing-lg) - 6px);
+  top: 20px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--ro-timeline-accent);
+  border: 2px solid var(--color-bg-default);
+}
+
+.ro-timeline__year {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--ro-timeline-year-bg);
+  border: 1px solid var(--ro-timeline-year-border);
+  color: var(--ro-timeline-year-color);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-numeric-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+}
+
+.ro-timeline__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-neutral-700);
+}
+
+.ro-timeline__list li {
+  position: relative;
+  padding-left: 0.875rem;
+}
+
+.ro-timeline__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-theme-500);
+}
+
+@media (min-width: 992px) {
+  .ro-timeline {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-md);
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .ro-timeline__item {
+    border-top: 3px solid var(--ro-timeline-accent);
+    height: 100%;
+  }
+
+  .ro-timeline__item::before {
+    content: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ro-timeline {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,48 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Components / Quote Card
+   Cita editorial o manifiesto institucional con atribución opcional.
+   ========================================================================== */
+
+.ro-quote-card {
+  --ro-quote-bg: var(--color-bg-surface);
+  --ro-quote-border: var(--color-theme-600);
+  --ro-quote-color: var(--color-theme-950);
+  --ro-quote-meta-color: var(--color-neutral-600);
+  margin: 0;
+  padding: var(--spacing-lg);
+  border-left: 3px solid var(--ro-quote-border);
+  background-color: var(--ro-quote-bg);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  color: var(--ro-quote-color);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.ro-quote-card--dark {
+  --ro-quote-bg: rgba(var(--color-theme-rgb), 0.12);
+  --ro-quote-border: var(--color-accent-300);
+  --ro-quote-color: var(--color-theme-50);
+  --ro-quote-meta-color: var(--color-theme-200);
+}
+
+.ro-quote-card__text {
+  margin: 0;
+}
+
+.ro-quote-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: var(--leading-normal);
+  color: var(--ro-quote-meta-color);
+}
+
+.ro-quote-card__author {
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  color: inherit;
+}

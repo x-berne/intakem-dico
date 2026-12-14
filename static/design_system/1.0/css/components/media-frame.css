@@ -1,0 +1,114 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Components / Media Frame
+   Contenedor editorial para fotografía real o estado placeholder con caption.
+   ========================================================================== */
+
+.ro-media-frame {
+  --ro-media-bg: var(--color-theme-100);
+  --ro-media-border: var(--color-theme-300);
+  --ro-media-icon-bg: var(--color-theme-200);
+  --ro-media-icon-color: var(--color-theme-700);
+  --ro-media-label-color: var(--color-theme-900);
+  --ro-media-hint-color: var(--color-neutral-600);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+  min-width: 0;
+}
+
+.ro-media-frame__box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--ro-media-bg);
+  border: 1px solid var(--ro-media-border);
+}
+
+.ro-media-frame--wide .ro-media-frame__box {
+  aspect-ratio: 16 / 9;
+}
+
+.ro-media-frame--compact .ro-media-frame__box {
+  aspect-ratio: 16 / 10;
+}
+
+.ro-media-frame--square .ro-media-frame__box {
+  aspect-ratio: 1 / 1;
+}
+
+.ro-media-frame__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Estado placeholder editorial */
+.ro-media-frame--placeholder .ro-media-frame__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  text-align: center;
+  border-width: 1.5px;
+  border-style: dashed;
+}
+
+.ro-media-frame__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--ro-media-icon-bg);
+  color: var(--ro-media-icon-color);
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.ro-media-frame__label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  color: var(--ro-media-label-color);
+  margin: 0;
+}
+
+.ro-media-frame__hint {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: var(--leading-normal);
+  color: var(--ro-media-hint-color);
+  max-width: 36ch;
+  margin: 0;
+}
+
+.ro-media-frame__caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: var(--leading-normal);
+  color: var(--color-neutral-600);
+  margin: 0;
+}
+
+.ro-media-frame--dark {
+  --ro-media-bg: var(--color-theme-900);
+  --ro-media-border: var(--color-theme-700);
+  --ro-media-icon-bg: var(--color-theme-800);
+  --ro-media-icon-color: var(--color-theme-200);
+  --ro-media-label-color: var(--color-base-white);
+  --ro-media-hint-color: var(--color-theme-200);
+}
+
+.ro-media-frame--dark .ro-media-frame__caption {
+  color: var(--color-theme-200);
+}
