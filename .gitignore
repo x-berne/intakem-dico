@@ -29,12 +29,16 @@ desktop.ini
 *.swp
 *.swo
 
-# HTML files (ignore all except main intake landing index.html)
+# HTML files (ignore all except main intake landings)
 *.html
 !/index.html
+!/veterinaria.html
 
 # local scripts
 scripts/
+
+# brag outputs
+brag-output*/
 
 
 
