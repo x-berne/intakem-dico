@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "historyId": "bb1fa0b0-de56-4e92-8e2b-609bd423352c",
+  "currentRevision": "ffff6463-9986-4528-b1b2-594f3955ce3f",
+  "pendingChanges": false,
+  "files": {
+    "assets/img/hero-telemedicina-1280.webp": {
+      "hash": "50dd9d1afa78e0f54581d10740ce43e57b8cd2bd02977c2c211ddbc37633ff1e",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\50\\50dd9d1afa78e0f54581d10740ce43e57b8cd2bd02977c2c211ddbc37633ff1e"
+    },
+    "assets/img/icon-whatsapp.svg": {
+      "hash": "971aa28f1d5c8fcbf81dd069a4eb0ddf6d568e0996a7b229193bc97582701fa6",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\97\\971aa28f1d5c8fcbf81dd069a4eb0ddf6d568e0996a7b229193bc97582701fa6"
+    },
+    "assets/img/logo-red-origen.svg": {
+      "hash": "a04b17f5bc1c0dfc9ff402f44fb8fa0bad407da66a8612367b86d62298d86277",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\a0\\a04b17f5bc1c0dfc9ff402f44fb8fa0bad407da66a8612367b86d62298d86277"
+    },
+    "assets/img/profesional-florencia-ferrari-800.webp": {
+      "hash": "ae0f4e68dae25fe8217719d375f345030e079563e8a7f139bb8741ce6fe1e522",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\ae\\ae0f4e68dae25fe8217719d375f345030e079563e8a7f139bb8741ce6fe1e522"
+    },
+    "assets/img/profesional-lucia-benitez-800.webp": {
+      "hash": "a4fc75b34e4ee92962964739d1ac760ef7e3168941ae7868eee5908a63528486",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\a4\\a4fc75b34e4ee92962964739d1ac760ef7e3168941ae7868eee5908a63528486"
+    },
+    "assets/img/profesional-martin-echeverria-800.webp": {
+      "hash": "7a2c7a368d471a89f70d0e9cf456898731a27c457f1969a6d2b5c64bf221e3a8",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\7a\\7a2c7a368d471a89f70d0e9cf456898731a27c457f1969a6d2b5c64bf221e3a8"
+    },
+    "assets/sfx/impact/impactBell_heavy_000.ogg": {
+      "hash": "94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\94\\94b8bb5f2d43ab65e4bcc32b28562416e9bc2c51d9fd4be1e333660ee52f977f"
+    },
+    "assets/sfx/impact/impactSoft_medium_001.ogg": {
+      "hash": "7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\76\\7642a4fd43e547afe4f7adfadb3dabb681c0ff512f52c1674bae30a726841faf"
+    },
+    "assets/sfx/interface/bong_001.ogg": {
+      "hash": "d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\d2\\d21d0f0b782445db579d11e2506b24cd1ac9d664ee33aeaf807761aa7b6fd710"
+    },
+    "assets/sfx/interface/click_003.ogg": {
+      "hash": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\2f\\2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292"
+    },
+    "assets/sfx/ui/click2.ogg": {
+      "hash": "c394b46bc6737f7f7edfbfa3031ce621b7a43d498d456d6198364eee9cd3e306",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\c3\\c394b46bc6737f7f7edfbfa3031ce621b7a43d498d456d6198364eee9cd3e306"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "dfb5191b0c344b1f0faf2f3d5eae13cf3881076d52cb1d6c90d9e520639edad4",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\df\\dfb5191b0c344b1f0faf2f3d5eae13cf3881076d52cb1d6c90d9e520639edad4"
+    },
+    "assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3": {
+      "hash": "5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1",
+      "content": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\58\\5888d4bd2ba0119b87a94e502ae2cc401c08192945cc5e5c2f8e8a33aa47a0a1"
+    }
+  },
+  "revisions": {
+    "ffff6463-9986-4528-b1b2-594f3955ce3f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797310180150,
+      "endedAt": 1797310180153,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\f2\\f261781fb29b3cc155d258ff2958975839f17f07a8ca63c6bc9289dfa85dd380",
+          "after": "C:\\Users\\User\\.cache\\hyperframes\\history\\bb1fa0b0-de56-4e92-8e2b-609bd423352c\\blobs\\df\\dfb5191b0c344b1f0faf2f3d5eae13cf3881076d52cb1d6c90d9e520639edad4"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "ffff6463-9986-4528-b1b2-594f3955ce3f",
+      "id": "22314966-28c6-4e8f-94a9-7903fc98053a"
+    },
+    "revisions": {
+      "ffff6463-9986-4528-b1b2-594f3955ce3f": [
+        {
+          "id": "22314966-28c6-4e8f-94a9-7903fc98053a",
+          "scope": "project",
+          "report": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\22314966-28c6-4e8f-94a9-7903fc98053a.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": false,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797310194432,
+          "contentHash": "cca90cc29dd0a13ba2fb0b39052b8e42a9b8cc06820e6690ad1f4d25cb1d86a6",
+          "revision": "ffff6463-9986-4528-b1b2-594f3955ce3f",
+          "inputFingerprint": "95a2e6e8f82b86efc6fc02f283b085fb6a2c3a779d760a44e50a6bc6289ae716",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "e44e500e-d899-4183-b8d7-65738687d284",
+        "scope": "project",
+        "report": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\.hyperframes\\artifacts\\checks\\e44e500e-d899-4183-b8d7-65738687d284.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": false,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797310128186,
+        "contentHash": "05fd27cf122f9ea472496cf161ffb4fa60aa20fe6b8cb8f1ad946aebdb9ac20f",
+        "revision": null,
+        "inputFingerprint": "5d5e70ce4ddb58b628413955d6af66b95f02bc695951e1dae22d072760f3ca84",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "c4da5c0f-36e8-41bb-8a42-8ca8f4a0db83",
+      "completedAt": 1797310326325,
+      "output": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\brag.mp4",
+      "status": "completed",
+      "revision": "ffff6463-9986-4528-b1b2-594f3955ce3f"
+    },
+    "retainedRevisions": [
+      "ffff6463-9986-4528-b1b2-594f3955ce3f"
+    ]
+  }
+}

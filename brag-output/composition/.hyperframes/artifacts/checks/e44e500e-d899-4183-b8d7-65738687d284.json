@@ -1,0 +1,1532 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 15,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_non_transform_motion",
+        "severity": "error",
+        "message": "GSAP tween on \"#ui-cursor\" uses motion that snaps to integer device pixels: left, top. Layout and text-reflow properties snap during browser layout; roundProps rounds the tween value. Slow motion or an ease-out tail then stutters under the seek-by-frame capture engine. Animate transforms (x/y/scale/opacity) instead.",
+        "selector": "#ui-cursor",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "replace left/top with the transform equivalent (x, y), e.g. tl.fromTo(\"#ui-cursor\", { x: -1300 }, { x: 0, ...yourAnimation }). Transforms interpolate sub-pixel and stay smooth at any speed."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#hero-glow\" runs from 0.2s to 4.56s, past its enclosing clip's window (0s to 4.5s), so it is still animating when the beat ends.",
+        "selector": "#hero-glow",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Finish the tween at or before 4.5s, or extend the enclosing clip's data-duration to cover 4.56s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#scene-1\" runs from 4.25s to 4.65s, past its enclosing clip's window (0s to 4.5s), so it is still animating when the beat ends.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Finish the tween at or before 4.5s, or extend the enclosing clip's data-duration to cover 4.65s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#scene-2\" runs from 8.74s to 9.12s, past its enclosing clip's window (4.5s to 9s), so it is still animating when the beat ends.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Finish the tween at or before 9s, or extend the enclosing clip's data-duration to cover 9.12s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#scene-3\" runs from 15.35s to 15.75s, past its enclosing clip's window (9s to 15.5s), so it is still animating when the beat ends.",
+        "selector": "#scene-3",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Finish the tween at or before 15.5s, or extend the enclosing clip's data-duration to cover 15.75s."
+      },
+      {
+        "code": "gsap_tween_exceeds_duration",
+        "severity": "warning",
+        "message": "GSAP to on \"#outro-glow\" runs from 15.6s to 20.1s, past the composition's 20s data-duration, so the animation is cut off before finishing.",
+        "selector": "#outro-glow",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten or start the tween earlier so it ends at or before 20s, or extend the composition's data-duration to at least 20.1s."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 630 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-1\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-2\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-3\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-3",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "timed_element_missing_clip_class",
+        "severity": "warning",
+        "message": "<section id=\"scene-4\"> has timing attributes but no class=\"clip\". The runtime still hides it outside its time range, but Studio and the GSAP clip-ownership rules use .clip to recognise a clip, so leaving it off makes the element harder to edit and to lint.",
+        "selector": "#scene-4",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add class=\"clip\" to the element so Studio and the linter can recognise it as a clip."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-1\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-1",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-1\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-2\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-2",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-2\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-3\"> is a timeline element that contains nested <div id=\"flow-pros\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-3",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-3\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"scene-4\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#scene-4",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Proyectos\\RED-ORIGEN\\Landing consulta medica\\brag-output\\composition\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"scene-4\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-hero\" is 0.18s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.18s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-bento\" is 0.18s but its slot (data-duration) is 0.40s — the slot is shortened to the media length when rendered. Set data-duration to ~0.18s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-click\" is 0.06s but its slot (data-duration) is 0.30s — the slot is shortened to the media length when rendered. Set data-duration to ~0.06s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      },
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-confirm\" is 0.12s but its slot (data-duration) is 0.50s — the slot is shortened to the media length when rendered. Set data-duration to ~0.12s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "20",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 2,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.111,
+        "selector": "#hero-glow",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -145.31,
+          "top": 434.69,
+          "right": 685.31,
+          "bottom": 1265.31,
+          "width": 830.62,
+          "height": 830.62
+        },
+        "containerSelector": "#scene-1",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 145.31,
+          "bottom": 185.31
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -145.31,
+          "y": 434.69,
+          "width": 830.62,
+          "height": 830.62
+        },
+        "firstSeen": 1.111,
+        "lastSeen": 3.333,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.111,
+          3.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.111,
+        "selector": "#hero-img",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 673.4,
+          "top": -24.68,
+          "right": 1958.35,
+          "bottom": 1104.68,
+          "width": 1284.95,
+          "height": 1129.36
+        },
+        "containerSelector": "div.hero-media",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 691.2,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1228.8,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 17.8,
+          "right": 38.35,
+          "top": 24.68,
+          "bottom": 24.68
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hero-img",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 673.4,
+          "y": -24.68,
+          "width": 1284.95,
+          "height": 1129.36
+        },
+        "firstSeen": 1.111,
+        "lastSeen": 3.333,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.111,
+          3.333
+        ]
+      }
+    ],
+    "duration": 20,
+    "samples": [
+      1.111,
+      3.333,
+      5.556,
+      7.778,
+      10,
+      12.222,
+      14.444,
+      16.667,
+      18.889,
+      19.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.47:1; WCAG AA requires 4.5:1.",
+        "text": "Insomnio",
+        "fg": "rgb(250,250,250)",
+        "bg": "rgb(126,169,169)",
+        "ratio": 2.47,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(56,56,56)",
+        "large": false,
+        "selector": "div > section:nth-of-type(2) > div > div:nth-of-type(2) > ul > li:nth-of-type(3) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1359.374267578125,
+          "y": 395.44091796875,
+          "width": 92.0802001953125,
+          "height": 27.5379638671875
+        },
+        "time": 5.556,
+        "times": [
+          5.556
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.47:1; WCAG AA requires 3:1.",
+        "text": "15%",
+        "fg": "rgb(250,250,250)",
+        "bg": "rgb(126,169,169)",
+        "ratio": 2.47,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(82,82,82)",
+        "large": true,
+        "selector": "div > section:nth-of-type(2) > div > div:nth-of-type(2) > ul > li:nth-of-type(3) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1359.374267578125,
+          "y": 424.9458923339844,
+          "width": 107.647216796875,
+          "height": 81.63052368164062
+        },
+        "time": 5.556,
+        "times": [
+          5.556
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.111,
+      5.556,
+      10,
+      14.444,
+      18.889
+    ],
+    "checked": 79,
+    "passed": 77
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"A través de nuestro consultorio cannábico virtual podés c...\" (16 words) is on screen 3.60 s (±0.01 s), under its 3.97 s floor: hold it about 0.5 s + 0.3 s a word (5.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "A través de nuestro consultorio cannábico virtual podés conectarte por videollamada con profesionales habilitados en REPROCANN.",
+        "selector": "#hero-subtitle",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 104,
+          "y": 655.09,
+          "width": 755.02,
+          "height": 113.27999999999997
+        },
+        "time": 0.867,
+        "words": 16,
+        "seconds": 3.602,
+        "floorSeconds": 3.975,
+        "measured": [
+          {
+            "time": 0.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 0.875,
+            "opacity": 0.53,
+            "heightPx": 113
+          },
+          {
+            "time": 1,
+            "opacity": 0.9,
+            "heightPx": 113
+          },
+          {
+            "time": 1.125,
+            "opacity": 0.98,
+            "heightPx": 113
+          },
+          {
+            "time": 1.25,
+            "opacity": 1,
+            "heightPx": 113
+          },
+          {
+            "time": 4,
+            "opacity": 1,
+            "heightPx": 113
+          },
+          {
+            "time": 4.125,
+            "opacity": 1,
+            "heightPx": 113
+          },
+          {
+            "time": 4.25,
+            "opacity": 1,
+            "heightPx": 113
+          },
+          {
+            "time": 4.375,
+            "opacity": 0.9,
+            "heightPx": 113
+          },
+          {
+            "time": 4.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 4.75,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Psiquiatra infantil y referente del espacio de cannabis t...\" (13 words) is on screen 3.00 s (±0.01 s), under its 3.30 s floor: hold it about 0.5 s + 0.3 s a word (4.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Psiquiatra infantil y referente del espacio de cannabis terapéutico del HIGA San José.",
+        "selector": "#pro-card-1 > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 121,
+          "y": 766.62,
+          "width": 413.28,
+          "height": 46.639999999999986
+        },
+        "time": 9.367,
+        "words": 13,
+        "seconds": 3,
+        "floorSeconds": 3.3,
+        "measured": [
+          {
+            "time": 9,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.375,
+            "opacity": 0.53,
+            "heightPx": 47
+          },
+          {
+            "time": 9.5,
+            "opacity": 0.92,
+            "heightPx": 47
+          },
+          {
+            "time": 9.625,
+            "opacity": 0.99,
+            "heightPx": 47
+          },
+          {
+            "time": 9.75,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 11.875,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12.125,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12.25,
+            "opacity": 0.96,
+            "heightPx": 47
+          },
+          {
+            "time": 12.375,
+            "opacity": 0.39,
+            "heightPx": 47
+          },
+          {
+            "time": 12.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.625,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 69 text elements stay under it for 0.5 s or more, the smallest \"Profesional REPROCANN\" at 13 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Profesional REPROCANN",
+        "selector": "#pro-card-1 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 132,
+          "y": 727.62,
+          "width": 177.45,
+          "height": 17
+        },
+        "time": 9.375,
+        "times": [
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.875,
+          1.125,
+          1.125,
+          4.75,
+          4.75,
+          4.75,
+          4.75,
+          4.75,
+          4.75,
+          4.75,
+          4.75,
+          4.75,
+          5,
+          5.125,
+          5.625,
+          5.75,
+          6.125,
+          6.25,
+          9.125,
+          9.125,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          9.375,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10.5,
+          10.5,
+          10.5,
+          10.5,
+          10.5,
+          10.5,
+          10.5,
+          12.625,
+          12.625,
+          12.875,
+          12.875,
+          12.875,
+          12.875,
+          12.875,
+          12.875,
+          12.875,
+          12.875,
+          12.875,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          13,
+          15.875,
+          15.875,
+          15.875,
+          15.875,
+          17.125,
+          17.75
+        ],
+        "fontPx": 13,
+        "floorPx": 28,
+        "seconds": 3,
+        "elements": [
+          {
+            "selector": "#pro-card-1 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Profesional REPROCANN",
+            "fontPx": 13,
+            "time": 9.375,
+            "seconds": 3
+          },
+          {
+            "selector": "#pro-card-1 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Todas las edades",
+            "fontPx": 13,
+            "time": 9.375,
+            "seconds": 3
+          },
+          {
+            "selector": "#pro-card-1 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "HIGA San José",
+            "fontPx": 13,
+            "time": 9.375,
+            "seconds": 3
+          },
+          {
+            "selector": "#pro-card-2 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Profesional REPROCANN",
+            "fontPx": 13,
+            "time": 10,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#pro-card-2 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Dolor crónico",
+            "fontPx": 13,
+            "time": 10,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#pro-card-2 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Clínica médica",
+            "fontPx": 13,
+            "time": 10,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#pro-card-3 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Profesional REPROCANN",
+            "fontPx": 13,
+            "time": 10.5,
+            "seconds": 1.875
+          },
+          {
+            "selector": "#pro-card-3 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Neurología",
+            "fontPx": 13,
+            "time": 10.5,
+            "seconds": 1.875
+          },
+          {
+            "selector": "#pro-card-3 > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Adultos mayores",
+            "fontPx": 13,
+            "time": 10.5,
+            "seconds": 1.875
+          },
+          {
+            "selector": "div.summary-grid > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Solicitante",
+            "fontPx": 13,
+            "time": 12.875,
+            "seconds": 2.625
+          },
+          {
+            "selector": "div.summary-grid > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "DNI",
+            "fontPx": 13,
+            "time": 12.875,
+            "seconds": 2.625
+          },
+          {
+            "selector": "div.summary-grid > div:nth-of-type(3) > div:nth-of-type(1)",
+            "text": "Profesional",
+            "fontPx": 13,
+            "time": 12.875,
+            "seconds": 2.625
+          },
+          {
+            "selector": "div.summary-grid > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "Matrícula",
+            "fontPx": 13,
+            "time": 12.875,
+            "seconds": 2.625
+          },
+          {
+            "selector": "div.payment-eyebrow",
+            "text": "Continuación al pago",
+            "fontPx": 14,
+            "time": 13,
+            "seconds": 2.5
+          },
+          {
+            "selector": "span.reprocann-eyebrow",
+            "text": "¿Y después de la consulta?",
+            "fontPx": 14,
+            "time": 15.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "p.stat-bento-source",
+            "text": "Fuente: Sistema de Telemedicina Red Origen ©",
+            "fontPx": 15,
+            "time": 4.75,
+            "seconds": 4.25
+          },
+          {
+            "selector": "div.reprocann-stats > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "trámites vigentes",
+            "fontPx": 15,
+            "time": 15.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "div.reprocann-stats > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "organizaciones autorizadas",
+            "fontPx": 15,
+            "time": 15.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "div.reprocann-stats > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "médicos habilitados",
+            "fontPx": 15,
+            "time": 15.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "div.hero-eyebrow-tag",
+            "text": "TELEMEDICINA · TODA ARGENTINA",
+            "fontPx": 16,
+            "time": 0.25,
+            "seconds": 4.25
+          },
+          {
+            "selector": "span.section-overline",
+            "text": "CONSULTORIO VIRTUAL · DATOS 2026",
+            "fontPx": 16,
+            "time": 4.75,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#pros-header > span:nth-of-type(1)",
+            "text": "PASO 1 · ELEGÍ TU ESPECIALISTA",
+            "fontPx": 16,
+            "time": 9.125,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#pro-card-1 > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "MP 64.617",
+            "fontPx": 16,
+            "time": 9.375,
+            "seconds": 3
+          },
+          {
+            "selector": "#pro-card-2 > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "MP 118.420",
+            "fontPx": 16,
+            "time": 10,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#pro-card-3 > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "MP 94.312",
+            "fontPx": 16,
+            "time": 10.5,
+            "seconds": 1.875
+          },
+          {
+            "selector": "div.confirm-header > span:nth-of-type(1)",
+            "text": "PASO 2 · CONFIRMACIÓN Y TURNO",
+            "fontPx": 16,
+            "time": 12.625,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#pro-card-1 > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+            "text": "Psiquiatra infantil y referente del espacio de cannabis terapéutico del HIGA San José.",
+            "fontPx": 17,
+            "time": 9.375,
+            "seconds": 3
+          },
+          {
+            "selector": "#pro-card-2 > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+            "text": "Médico clínico especializado en manejo integral del dolor crónico y trastornos del sueño.",
+            "fontPx": 17,
+            "time": 10,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#pro-card-3 > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+            "text": "Neuróloga dedicada al acompañamiento terapéutico en patologías neurológicas y cuidados paliativos.",
+            "fontPx": 17,
+            "time": 10.5,
+            "seconds": 1.875
+          },
+          {
+            "selector": "div.payment-rows > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Valor de la consulta",
+            "fontPx": 17,
+            "time": 13,
+            "seconds": 2.5
+          },
+          {
+            "selector": "div.payment-rows > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Titular",
+            "fontPx": 17,
+            "time": 13,
+            "seconds": 2.5
+          },
+          {
+            "selector": "div.payment-rows > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Alias",
+            "fontPx": 17,
+            "time": 13,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#outro-footnote",
+            "text": "Confidencialidad médica garantizada · Asociación Civil Cannábica · Toda Argentina",
+            "fontPx": 17,
+            "time": 17.75,
+            "seconds": 2.25
+          },
+          {
+            "selector": "#pro-cta-1",
+            "text": "Solicitar consulta ↗",
+            "fontPx": 17.62,
+            "time": 9.375,
+            "seconds": 3
+          },
+          {
+            "selector": "#pill-1 > span:nth-of-type(2)",
+            "text": "Telemedicina",
+            "fontPx": 18,
+            "time": 0.375,
+            "seconds": 4.125
+          },
+          {
+            "selector": "#pill-2 > span:nth-of-type(2)",
+            "text": "Profesionales especializados",
+            "fontPx": 18,
+            "time": 0.5,
+            "seconds": 4
+          },
+          {
+            "selector": "#pill-3 > span:nth-of-type(2)",
+            "text": "Acompañamiento continuo",
+            "fontPx": 18,
+            "time": 0.625,
+            "seconds": 3.875
+          },
+          {
+            "selector": "span.hero-meta-note",
+            "text": "Evaluación personalizada bajo Ley 27.350",
+            "fontPx": 18,
+            "time": 1.125,
+            "seconds": 3.375
+          },
+          {
+            "selector": "ul.pillar-list > li:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Revisión de tu motivo de consulta, antecedentes y medicación actual.",
+            "fontPx": 18,
+            "time": 4.75,
+            "seconds": 4.25
+          },
+          {
+            "selector": "ul.pillar-list > li:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Pautas claras de uso, dosificación y seguimiento seguro bajo Ley 27.350.",
+            "fontPx": 18,
+            "time": 4.75,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#pro-card-2 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Solicitar consulta ↗",
+            "fontPx": 18,
+            "time": 10,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#pro-card-3 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Solicitar consulta ↗",
+            "fontPx": 18,
+            "time": 10.5,
+            "seconds": 1.875
+          },
+          {
+            "selector": "p.confirm-banner-desc",
+            "text": "Registramos tus datos correctamente. Avanzá con el pago para confirmar tu turno.",
+            "fontPx": 18,
+            "time": 12.875,
+            "seconds": 2.625
+          },
+          {
+            "selector": "div.hero-cta-pill",
+            "text": "Solicitar consulta ↗",
+            "fontPx": 20,
+            "time": 1.125,
+            "seconds": 3.375
+          },
+          {
+            "selector": "div.wsp-btn > span:nth-of-type(1)",
+            "text": "Enviar comprobante por WhatsApp ↗",
+            "fontPx": 20,
+            "time": 13,
+            "seconds": 2.5
+          },
+          {
+            "selector": "ul.pillar-list > li:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Evaluación para terapia cannábica",
+            "fontPx": 21,
+            "time": 4.75,
+            "seconds": 4.25
+          },
+          {
+            "selector": "ul.pillar-list > li:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Indicación médica personalizada",
+            "fontPx": 21,
+            "time": 4.75,
+            "seconds": 4.25
+          },
+          {
+            "selector": "div.summary-grid > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "María Laura Gómez",
+            "fontPx": 21,
+            "time": 12.875,
+            "seconds": 2.625
+          },
+          {
+            "selector": "div.summary-grid > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "35123456",
+            "fontPx": 21,
+            "time": 12.875,
+            "seconds": 2.625
+          },
+          {
+            "selector": "div.summary-grid > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "Dra. Florencia Ferrari",
+            "fontPx": 21,
+            "time": 12.875,
+            "seconds": 2.625
+          },
+          {
+            "selector": "div.summary-grid > div:nth-of-type(4) > div:nth-of-type(2)",
+            "text": "MP 64.617",
+            "fontPx": 21,
+            "time": 12.875,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#bento-2 > span:nth-of-type(1)",
+            "text": "Ansiedad",
+            "fontPx": 21.58,
+            "time": 5.125,
+            "seconds": 3.875
+          },
+          {
+            "selector": "#bento-1 > span:nth-of-type(1)",
+            "text": "Dolor crónico",
+            "fontPx": 21.67,
+            "time": 5,
+            "seconds": 4
+          },
+          {
+            "selector": "#bento-5 > span:nth-of-type(1)",
+            "text": "Oncología",
+            "fontPx": 21.7,
+            "time": 6.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#bento-6 > span:nth-of-type(1)",
+            "text": "Otros",
+            "fontPx": 21.75,
+            "time": 6.25,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#bento-3 > span:nth-of-type(1)",
+            "text": "Insomnio",
+            "fontPx": 21.85,
+            "time": 5.625,
+            "seconds": 3.375
+          },
+          {
+            "selector": "#bento-4 > span:nth-of-type(1)",
+            "text": "Epilepsia",
+            "fontPx": 21.88,
+            "time": 5.75,
+            "seconds": 3.25
+          },
+          {
+            "selector": "#pros-header > div:nth-of-type(1) > p:nth-of-type(1)",
+            "text": "Seleccioná a quien mejor se adapte a tu caso y solicitá turno online.",
+            "fontPx": 22,
+            "time": 9.125,
+            "seconds": 3.25
+          },
+          {
+            "selector": "div.confirm-header > div:nth-of-type(1) > p:nth-of-type(1)",
+            "text": "Registro inmediato, datos claros para transferencia y seguimiento por WhatsApp.",
+            "fontPx": 22,
+            "time": 12.625,
+            "seconds": 2.875
+          },
+          {
+            "selector": "div.payment-rows > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "RED ORIGEN Salud",
+            "fontPx": 22,
+            "time": 13,
+            "seconds": 2.5
+          },
+          {
+            "selector": "div.payment-rows > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "RED.ORIGEN.CONSULTAS",
+            "fontPx": 22,
+            "time": 13,
+            "seconds": 2.5
+          },
+          {
+            "selector": "p.bento-lead",
+            "text": "Cada caso es evaluado de forma personalizada por profesionales especializados en cannabis medicinal.",
+            "fontPx": 23,
+            "time": 4.75,
+            "seconds": 4.25
+          },
+          {
+            "selector": "ul.pillar-list > li:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 24,
+            "time": 4.75,
+            "seconds": 4.25
+          },
+          {
+            "selector": "ul.pillar-list > li:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 24,
+            "time": 4.75,
+            "seconds": 4.25
+          },
+          {
+            "selector": "#outro-url",
+            "text": "redorigen.com.ar",
+            "fontPx": 25.71,
+            "time": 17.125,
+            "seconds": 2.875
+          },
+          {
+            "selector": "#hero-subtitle",
+            "text": "A través de nuestro consultorio cannábico virtual podés conectarte por videollamada con profesionales habilitados en REPROCANN.",
+            "fontPx": 27,
+            "time": 0.875,
+            "seconds": 3.625
+          },
+          {
+            "selector": "#pro-card-1 > div:nth-of-type(1) > div:nth-of-type(2) > h3:nth-of-type(1)",
+            "text": "Dra. Florencia Ferrari",
+            "fontPx": 27,
+            "time": 9.375,
+            "seconds": 3
+          },
+          {
+            "selector": "#pro-card-2 > div:nth-of-type(1) > div:nth-of-type(2) > h3:nth-of-type(1)",
+            "text": "Dr. Martín Echeverría",
+            "fontPx": 27,
+            "time": 10,
+            "seconds": 2.375
+          },
+          {
+            "selector": "#pro-card-3 > div:nth-of-type(1) > div:nth-of-type(2) > h3:nth-of-type(1)",
+            "text": "Dra. Lucía Benítez",
+            "fontPx": 27,
+            "time": 10.5,
+            "seconds": 1.875
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Médico clínico especializado en manejo integral del dolor...\" (13 words) is on screen 2.43 s (±0.01 s), under its 3.30 s floor: hold it about 0.5 s + 0.3 s a word (4.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Médico clínico especializado en manejo integral del dolor crónico y trastornos del sueño.",
+        "selector": "#pro-card-2 > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 707.66,
+          "y": 757.56,
+          "width": 503.16999999999996,
+          "height": 46.639999999999986
+        },
+        "time": 9.938,
+        "words": 13,
+        "seconds": 2.43,
+        "floorSeconds": 3.3,
+        "measured": [
+          {
+            "time": 9.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.875,
+            "opacity": 0.29,
+            "heightPx": 47
+          },
+          {
+            "time": 10,
+            "opacity": 0.85,
+            "heightPx": 47
+          },
+          {
+            "time": 10.125,
+            "opacity": 0.97,
+            "heightPx": 47
+          },
+          {
+            "time": 10.25,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 10.375,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 11.875,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12.125,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12.25,
+            "opacity": 0.96,
+            "heightPx": 47
+          },
+          {
+            "time": 12.375,
+            "opacity": 0.39,
+            "heightPx": 47
+          },
+          {
+            "time": 12.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.625,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Neuróloga dedicada al acompañamiento terapéutico en patol...\" (11 words) is on screen 1.90 s (±0.01 s), under its 2.85 s floor: hold it about 0.5 s + 0.3 s a word (3.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Neuróloga dedicada al acompañamiento terapéutico en patologías neurológicas y cuidados paliativos.",
+        "selector": "#pro-card-3 > div:nth-of-type(2) > div:nth-of-type(1) > p:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1294.33,
+          "y": 760.52,
+          "width": 428.8600000000001,
+          "height": 46.639999999999986
+        },
+        "time": 10.469,
+        "words": 11,
+        "seconds": 1.898,
+        "floorSeconds": 2.85,
+        "measured": [
+          {
+            "time": 10.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 10.5,
+            "opacity": 0.74,
+            "heightPx": 47
+          },
+          {
+            "time": 10.625,
+            "opacity": 0.94,
+            "heightPx": 47
+          },
+          {
+            "time": 10.75,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 10.875,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 11.875,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12.125,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 12.25,
+            "opacity": 0.96,
+            "heightPx": 47
+          },
+          {
+            "time": 12.375,
+            "opacity": 0.39,
+            "heightPx": 47
+          },
+          {
+            "time": 12.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.625,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 160
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
