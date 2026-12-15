@@ -33,4 +33,8 @@ desktop.ini
 *.html
 !/index.html
 
+# local scripts
+scripts/
+
+
 
