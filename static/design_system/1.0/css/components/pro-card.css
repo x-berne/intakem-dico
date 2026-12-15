@@ -319,6 +319,7 @@
   border-top: 1px solid var(--pro-border);
   background-color: var(--pro-accent);
   color: var(--color-base-white);
+  box-shadow: var(--shadow-inset-highlight);
   font-family: var(--font-sans);
   font-size: var(--text-label-lg);
   font-weight: var(--font-weight-medium);

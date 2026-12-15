@@ -259,9 +259,6 @@
   width: 100%;
   padding-block: 0.875rem;
   text-align: center;
-  box-shadow:
-    var(--shadow-sm),
-    var(--shadow-inset-highlight);
 }
 
 /* Desktop (>= 768px, --container-tablet del DS) */

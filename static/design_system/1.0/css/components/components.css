@@ -18,6 +18,7 @@
 
 /* Botones RED ORIGEN adaptados a Bootstrap 5 */
 .ro-btn {
+  --ro-btn-shadow: var(--shadow-sm), var(--shadow-inset-highlight);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -31,6 +32,7 @@
   letter-spacing: var(--tracking-wide);
   text-decoration: none;
   border: 1px solid transparent;
+  box-shadow: var(--ro-btn-shadow);
   cursor: pointer;
   transition: background-color var(--motion-duration-fast) var(--motion-ease-standard),
     border-color var(--motion-duration-fast) var(--motion-ease-standard),
