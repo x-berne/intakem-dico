@@ -10,9 +10,9 @@
   --pro-divider: color-mix(in srgb, var(--pro-border) 50%, transparent);
   --pro-text: var(--color-secondary-50);
   --pro-text-2: var(--color-secondary-200);
-  --pro-accent: var(--color-secondary-500);
-  --pro-accent-hover: var(--color-secondary-400);
-  --pro-accent-active: var(--color-secondary-700);
+  --pro-accent: var(--color-secondary-700);
+  --pro-accent-hover: var(--color-secondary-800);
+  --pro-accent-active: var(--color-secondary-950);
   --pro-glass: color-mix(in srgb, var(--color-secondary-950) 72%, transparent);
   --pro-photo-tint: color-mix(in srgb, var(--color-secondary-500) 28%, transparent);
   --pro-ring: var(--color-secondary-300);
@@ -70,53 +70,63 @@
 @media (min-width: 640px) and (max-width: 991.98px) {
   .pro-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 0;
+    column-gap: 32px;
     row-gap: var(--spacing-xl);
   }
 
-  .pro-grid > li:nth-child(odd) {
-    padding-right: 16px;
+  .pro-grid > li {
+    position: relative;
   }
 
-  .pro-grid > li:nth-child(even) {
-    padding-left: 16px;
-    border-left: 1px solid var(--pro-divider);
+  .pro-grid > li:nth-child(even)::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -16px;
+    width: 1px;
+    background-color: var(--pro-divider);
+    pointer-events: none;
   }
 
   .pro-grid > li:nth-child(n + 3) {
     padding-top: var(--spacing-xl);
     border-top: 1px solid var(--pro-divider);
   }
+
+  .pro-grid > li:nth-child(n + 3):nth-child(even)::before {
+    top: var(--spacing-xl);
+  }
 }
 
 @media (min-width: 992px) {
   .pro-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 0;
+    column-gap: 40px;
     row-gap: var(--spacing-xl);
     padding: 0 var(--spacing-md);
   }
 
   .pro-grid > li {
-    padding-inline: 20px;
+    position: relative;
   }
 
-  .pro-grid > li:nth-child(3n + 1) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .pro-grid > li:nth-child(3n) {
-    padding-right: 0;
-  }
-
-  .pro-grid > li:not(:nth-child(3n + 1)) {
-    border-left: 1px solid var(--pro-divider);
+  .pro-grid > li:not(:nth-child(3n + 1))::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -20px;
+    width: 1px;
+    background-color: var(--pro-divider);
+    pointer-events: none;
   }
 
   .pro-grid > li:nth-child(n + 4) {
     padding-top: var(--spacing-xl);
     border-top: 1px solid var(--pro-divider);
+  }
+
+  .pro-grid > li:nth-child(n + 4):not(:nth-child(3n + 1))::before {
+    top: var(--spacing-xl);
   }
 }
 
@@ -190,7 +200,7 @@
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 35%;
+  height: 42%;
   z-index: 1;
   pointer-events: none;
   background: linear-gradient(
@@ -243,12 +253,21 @@
 .pro__head {
   position: relative;
   z-index: 2;
-  padding: 16px 16px 8px;
+  padding: var(--spacing-md) var(--spacing-md) var(--spacing-sm);
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+}
+
+@media (min-width: 640px) {
+  .pro__head {
+    min-height: calc(
+      var(--spacing-md) + var(--spacing-sm) + var(--spacing-xs) +
+        (2 * var(--text-heading-sm) * var(--leading-tight)) +
+        (var(--text-code-sm) * var(--leading-tight))
+    );
+  }
 }
 
 /* Bloque sólido inferior: etiquetas + bio */
@@ -263,10 +282,10 @@
 
 .pro__name {
   font-family: var(--font-display);
+  font-size: var(--text-heading-sm);
   font-weight: var(--font-weight-medium);
-  font-size: 24px;
-  line-height: var(--leading-none);
-  letter-spacing: 0.01em;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
   text-transform: uppercase;
   color: var(--pro-text);
   margin: 0;
@@ -274,9 +293,10 @@
 
 .pro__mp {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-code-sm);
+  font-weight: var(--font-weight-regular);
   line-height: var(--leading-tight);
-  letter-spacing: 0.04em;
+  letter-spacing: var(--tracking-wider);
   font-variant-numeric: tabular-nums;
   color: var(--pro-text-2);
   white-space: nowrap;
@@ -292,17 +312,13 @@
   gap: 6px;
 }
 
-/* 6. Bio corta (máx. 3 líneas con elipsis, texto completo en el DOM) */
+/* 6. Bio completa sin recorte */
 .pro__bio {
   font-family: var(--font-sans);
   font-size: var(--text-body-sm);
   line-height: var(--leading-normal);
   color: var(--pro-text-2);
   margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 /* 7. Footer acoplado a sangre: botón "Solicitar consulta ↗" */

@@ -60,9 +60,9 @@
   --color-bg-input: var(--color-theme-100);
   --color-text-brand: var(--color-theme-600);
 
-  --color-action-cta-bg: var(--color-secondary-500);
-  --color-action-cta-hover: var(--color-secondary-600);
-  --color-action-cta-pressed: var(--color-secondary-700);
+  --color-action-cta-bg: var(--color-secondary-700);
+  --color-action-cta-hover: var(--color-secondary-800);
+  --color-action-cta-pressed: var(--color-secondary-900);
 
   --color-border-default: var(--color-theme-300);
 }

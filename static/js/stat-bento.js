@@ -259,6 +259,12 @@
       }
     }
 
+    if (rootEl.querySelector('.ro-stat-bento__grid')) {
+      if (sectionEl) sectionEl.hidden = false;
+      rootEl.removeAttribute('aria-busy');
+      return true;
+    }
+
     return showAndRender(
       sectionEl,
       rootEl,

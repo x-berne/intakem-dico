@@ -77,25 +77,43 @@
 /* Niveles de tono */
 .ro-stat-cell--high {
   background-color: var(--tone-high-bg);
+  background-image: linear-gradient(
+    155deg,
+    var(--color-secondary-800) 0%,
+    var(--color-secondary-900) 48%,
+    var(--color-secondary-950) 100%
+  );
   color: var(--tone-high-fg);
+  border: 1px solid color-mix(in srgb, var(--color-secondary-700) 45%, transparent);
   box-shadow: var(--shadow-inset-highlight), var(--shadow-md);
 }
 
 .ro-stat-cell--mid {
   background-color: var(--tone-mid-bg);
+  background-image: linear-gradient(
+    155deg,
+    var(--color-secondary-600) 0%,
+    var(--color-secondary-700) 65%,
+    var(--color-secondary-800) 100%
+  );
   color: var(--tone-mid-fg);
   box-shadow: var(--shadow-inset-highlight-mid), var(--shadow-md);
 }
 
 .ro-stat-cell--low {
   background-color: var(--tone-low-bg);
+  background-image: linear-gradient(
+    155deg,
+    var(--color-secondary-100) 0%,
+    var(--color-secondary-200) 100%
+  );
   color: var(--tone-low-fg);
   border: 1px solid var(--tone-low-border);
   box-shadow: var(--shadow-md);
 }
 
 .ro-stat-cell--outline {
-  background-color: var(--tone-outline-bg);
+  background-color: color-mix(in srgb, var(--color-secondary-50) 75%, var(--color-base-white));
   color: var(--tone-outline-fg);
   border: 1.5px solid var(--tone-outline-border);
   box-shadow: none;
@@ -229,5 +247,16 @@
 @container stat-bento (max-width: 380px) {
   .ro-stat-cell--sm {
     padding: var(--spacing-sm);
+  }
+}
+
+@container stat-bento (max-width: 340px) {
+  .ro-stat-cell--sm {
+    padding: 7px 6px;
+  }
+
+  .ro-stat-cell--sm .ro-stat-cell__label {
+    font-size: 0.6875rem;
+    letter-spacing: var(--tracking-normal);
   }
 }

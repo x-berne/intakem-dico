@@ -45,6 +45,56 @@
   outline-offset: 2px;
 }
 
+.ro-btn:disabled,
+.ro-btn[aria-disabled="true"] {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ro-btn__default,
+.ro-btn__loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.ro-btn__default[hidden],
+.ro-btn__loading[hidden] {
+  display: none !important;
+}
+
+.ro-btn.is-loading,
+.ro-btn.is-loading:disabled {
+  opacity: 0.92;
+  cursor: progress;
+}
+
+.ro-btn__spinner {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(250, 250, 250, 0.35);
+  border-top-color: currentColor;
+  flex-shrink: 0;
+  animation: ro-btn-spin 0.75s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ro-btn__spinner {
+    animation-duration: 1.4s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+@keyframes ro-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .ro-btn-primary {
   background-color: var(--color-action-cta-bg);
   color: var(--color-base-white);
@@ -142,7 +192,7 @@
   text-wrap: balance;
   max-width: 100%;
   padding: 5px 12px;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   border: 1px solid var(--ro-tag-border, var(--color-border-default));
   background-color: var(--ro-tag-bg, var(--color-bg-input));
   color: var(--ro-tag-color, var(--color-theme-800));
@@ -250,23 +300,23 @@
   line-height: var(--leading-normal);
 }
 
-/* Animación progresiva de apertura/cierre para <details> nativo */
-.ro-faq-item::details-content {
-  interpolate-size: allow-keywords;
-  overflow: clip;
-  contain: layout;
+.ro-faq-body a {
+  color: var(--color-theme-700);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--motion-duration-fast) var(--motion-ease-standard);
 }
 
-.ro-faq-item:not([open])::details-content {
-  block-size: 0;
+.ro-faq-body a:hover,
+.ro-faq-body a:focus-visible {
+  color: var(--color-theme-900);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ro-faq-item::details-content {
-    transition: block-size var(--motion-duration-normal) var(--motion-ease-standard),
-      content-visibility var(--motion-duration-normal) var(--motion-ease-standard);
-    transition-behavior: allow-discrete;
-  }
+.ro-faq-body a:focus-visible {
+  outline: 2px solid var(--color-border-active);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 /* Encabezado de sección reutilizable */
@@ -458,6 +508,60 @@
   font-size: 22px;
   font-weight: var(--font-weight-bold);
   flex-shrink: 0;
+}
+
+/* Alert de error en formulario RED ORIGEN */
+.ro-form-error {
+  background-color: var(--color-status-danger-light);
+  border: 1px solid var(--color-status-danger);
+  border-radius: var(--radius-md);
+  color: var(--color-status-danger-dark);
+  padding: 12px 14px;
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-normal);
+}
+
+.ro-form-error a {
+  color: inherit;
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Skip link accesible para teclado */
+.ro-skip-link {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.ro-skip-link:focus-visible {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1060;
+  clip-path: none;
+  overflow: visible;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 10px 16px;
+  background-color: var(--color-secondary-950);
+  color: var(--color-base-white);
+  border: 2px solid var(--color-border-active);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  text-decoration: none;
+  white-space: normal;
 }
 
 /* Visually hidden helper compatible con ARIA */

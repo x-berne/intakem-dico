@@ -41,16 +41,20 @@
 }
 
 .ro-navbar--secondary {
-  --ro-navbar-bg: var(--color-secondary-500);
-  --ro-navbar-link-color: var(--color-secondary-950);
-  --ro-navbar-link-hover: var(--color-base-white);
+  --ro-navbar-bg: var(--color-secondary-700);
+  --ro-navbar-link-color: var(--color-base-white);
+  --ro-navbar-link-hover: var(--color-secondary-100);
   --ro-navbar-toggler-color: var(--color-base-white);
-  --ro-navbar-mobile-bg: var(--color-secondary-600);
-  --ro-navbar-mobile-border: rgba(25, 47, 46, 0.16);
+  --ro-navbar-mobile-bg: var(--color-secondary-800);
+  --ro-navbar-mobile-border: rgba(25, 47, 46, 0.24);
   --ro-navbar-mobile-link-color: var(--color-base-white);
   --ro-navbar-mobile-link-hover: var(--color-secondary-100);
   --ro-navbar-cta-bg: var(--color-secondary-950);
   --ro-navbar-cta-bg-hover: var(--color-secondary-900);
+}
+
+.ro-navbar[hidden] {
+  display: none !important;
 }
 
 .ro-navbar--hidden {

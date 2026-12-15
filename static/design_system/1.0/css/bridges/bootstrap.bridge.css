@@ -80,26 +80,25 @@
 .ro-form .form-select:focus,
 .ro-select:focus {
   background-color: var(--color-bg-input);
-  border-color: var(--color-border-active);
-  border-width: 2px;
-  padding: 9px 13px;
+  border-color: var(--color-secondary-700);
+  outline: 2px solid var(--color-border-active);
+  outline-offset: 0;
   box-shadow: none;
   color: var(--color-theme-950);
 }
 
-.ro-form .form-select:focus,
-.ro-select:focus {
-  padding-right: 37px;
-}
-
-.ro-form textarea.form-control:focus {
-  padding: 11px 13px;
+@media (max-width: 767.98px) {
+  .ro-form .form-control,
+  .ro-form .form-select,
+  .ro-select {
+    font-size: var(--text-body-md);
+  }
 }
 
 /* Validation states solo tras interacción (:user-invalid + fallback) */
 .ro-form :is(.form-control, .form-select):is(:user-invalid, .user-invalid-fallback) {
   border-color: var(--color-status-danger);
-  background-color: #FDF2F2;
+  background-color: var(--color-status-danger-light);
 }
 
 .ro-form .ro-field-error {

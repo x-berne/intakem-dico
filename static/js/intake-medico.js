@@ -15,30 +15,58 @@
     });
   }
 
-  // 2. Cerrar menú mobile al navegar a una sección y actualizar aria-label del botón
+  // 2. Menú mobile nativo (sin Bootstrap JS) + ocultar navbar al llegar al footer
   const mobileNavEl = document.getElementById('mobileNavMenu');
   const mobileTogglerEl = document.querySelector('.ro-navbar__toggler');
-  if (mobileNavEl && typeof bootstrap !== 'undefined') {
+  const navbarEl = document.querySelector('.ro-navbar');
+  const footerEl = document.querySelector('.ro-footer');
+
+  const isMobileNavOpen = () => Boolean(mobileNavEl?.classList.contains('show'));
+
+  const setMobileNavState = (open, { returnFocus = false } = {}) => {
+    if (!mobileNavEl) return;
+    mobileNavEl.classList.toggle('show', open);
+    if (mobileTogglerEl) {
+      mobileTogglerEl.setAttribute('aria-expanded', String(open));
+      mobileTogglerEl.setAttribute(
+        'aria-label',
+        open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+      );
+      if (!open && returnFocus) {
+        mobileTogglerEl.focus();
+      }
+    }
+  };
+
+  if (mobileNavEl && mobileTogglerEl) {
+    mobileTogglerEl.addEventListener('click', () => {
+      setMobileNavState(!isMobileNavOpen());
+    });
+
     mobileNavEl.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        const collapseInstance = bootstrap.Collapse.getInstance(mobileNavEl);
-        if (collapseInstance) collapseInstance.hide();
+        setMobileNavState(false);
       });
     });
 
-    if (mobileTogglerEl) {
-      mobileNavEl.addEventListener('show.bs.collapse', () => {
-        mobileTogglerEl.setAttribute('aria-label', 'Cerrar menú de navegación');
-      });
-      mobileNavEl.addEventListener('hide.bs.collapse', () => {
-        mobileTogglerEl.setAttribute('aria-label', 'Abrir menú de navegación');
-      });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isMobileNavOpen()) {
+        setMobileNavState(false, { returnFocus: true });
+      }
+    });
+
+    const desktopMedia = window.matchMedia('(min-width: 992px)');
+    const handleViewportChange = (e) => {
+      if (e.matches && isMobileNavOpen()) {
+        setMobileNavState(false);
+      }
+    };
+    if (typeof desktopMedia.addEventListener === 'function') {
+      desktopMedia.addEventListener('change', handleViewportChange);
     }
   }
 
   // 2a. Ocultar navbar con animación al llegar al footer
-  const navbarEl = document.querySelector('.ro-navbar');
-  const footerEl = document.querySelector('.ro-footer');
   if (navbarEl && footerEl && 'IntersectionObserver' in window) {
     const footerObserver = new IntersectionObserver(
       (entries) => {
@@ -48,10 +76,7 @@
 
         if (isFooterVisible) {
           navbarEl.setAttribute('aria-hidden', 'true');
-          if (mobileNavEl && typeof bootstrap !== 'undefined') {
-            const collapseInstance = bootstrap.Collapse.getInstance(mobileNavEl);
-            if (collapseInstance) collapseInstance.hide();
-          }
+          setMobileNavState(false);
         } else {
           navbarEl.removeAttribute('aria-hidden');
         }
@@ -181,6 +206,7 @@
       input.required = isMinor;
       if (!isMinor) {
         input.value = '';
+        input.setCustomValidity('');
         input.classList.remove('user-invalid-fallback');
         input.setAttribute('aria-invalid', 'false');
       }
@@ -244,22 +270,64 @@
       }, 450);
     };
 
+    const sanitizeDniField = (el) => {
+      if (!el || (el.id !== 'dni' && el.id !== 'tutorDni')) return;
+      const cleaned = el.value.replace(/\D/g, '').slice(0, 9);
+      if (el.value !== cleaned) {
+        el.value = cleaned;
+      }
+    };
+
+    const applyCustomValidation = (el) => {
+      if (!el?.matches?.('input, select, textarea')) return;
+
+      if (el.id === 'dni' || el.id === 'tutorDni') {
+        sanitizeDniField(el);
+        el.setCustomValidity('');
+        return;
+      }
+
+      if (el.id === 'telefono') {
+        const raw = el.value.trim();
+        if (!raw) {
+          el.setCustomValidity('');
+          return;
+        }
+        const allowedChars = /^[+\d\s().-]+$/.test(raw);
+        const digitCount = raw.replace(/\D/g, '').length;
+        if (!allowedChars || digitCount < 8 || digitCount > 15) {
+          el.setCustomValidity('Ingresá un teléfono o WhatsApp válido (entre 8 y 15 dígitos).');
+        } else {
+          el.setCustomValidity('');
+        }
+        return;
+      }
+
+      if (el.matches('textarea, input[type="text"]')) {
+        if (el.required && el.value.length > 0 && el.value.trim().length === 0) {
+          el.setCustomValidity('Completá este campo sin dejar solo espacios.');
+        } else {
+          el.setCustomValidity('');
+        }
+      }
+    };
+
     const isElementInvalid = (el) => {
+      if (el.classList.contains('user-invalid-fallback')) {
+        return !el.validity.valid;
+      }
       if (supportsUserInvalid) return el.matches(':user-invalid');
       const state = dirtyState.get(el);
-      return Boolean(state?.hasBlurred && !el.validity.valid);
+      return Boolean(state?.hasBlurred && state?.hasInteracted && !el.validity.valid);
     };
 
     const syncField = (el, announce = false) => {
       if (!el?.matches?.('input, select, textarea')) return;
-      const invalid = isElementInvalid(el);
-
-      if (!supportsUserInvalid) {
-        const state = dirtyState.get(el);
-        if (state?.hasBlurred) {
-          el.classList.toggle('user-invalid-fallback', !el.validity.valid);
-        }
+      applyCustomValidation(el);
+      if (el.validity.valid) {
+        el.classList.remove('user-invalid-fallback');
       }
+      const invalid = isElementInvalid(el);
 
       if (invalid) {
         if (announce && !announced.has(el)) {
@@ -293,6 +361,10 @@
         const state = dirtyState.get(target) || { hasInteracted: false, hasBlurred: false };
         state.hasBlurred = true;
         dirtyState.set(target, state);
+        applyCustomValidation(target);
+        if (!supportsUserInvalid && state.hasInteracted) {
+          target.classList.toggle('user-invalid-fallback', !target.validity.valid);
+        }
         syncField(target, true);
       },
       true
@@ -304,20 +376,282 @@
       const state = dirtyState.get(target) || { hasInteracted: false, hasBlurred: false };
       state.hasInteracted = true;
       dirtyState.set(target, state);
+      target.classList.remove('user-invalid-fallback');
       syncField(target, false);
     });
 
-    // 5. Envío del formulario -> Pantalla de Confirmación
+    form.addEventListener('change', (e) => {
+      const target = e.target;
+      if (!target?.matches?.('input, select, textarea')) return;
+      const state = dirtyState.get(target) || { hasInteracted: false, hasBlurred: false };
+      state.hasInteracted = true;
+      dirtyState.set(target, state);
+      target.classList.remove('user-invalid-fallback');
+      syncField(target, true);
+    });
+
+    // 5. Envío del formulario -> Endpoint (si está configurado) + Pantalla de Confirmación
+    const WHATSAPP_NUMBER = '5492477312071';
+    const MIN_SUBMIT_DURATION_MS = 900;
+    const EXIT_TRANSITION_MS = 240;
+
+    const PROFESIONALES_PAGO = {
+      'sin-preferencia': {
+        monto: 40000,
+        titular: 'RED ORIGEN Salud (Asociación Civil)',
+        banco: 'Banco Galicia',
+        alias: 'RED.ORIGEN.CONSULTAS',
+        cbu: '0070000030004012345678',
+      },
+      'florencia-ferrari': {
+        monto: 40000,
+        titular: 'Florencia Ferrari',
+        banco: 'Banco Provincia',
+        alias: 'DRA.FLORENCIA.FERRARI',
+        cbu: '0140342603681150987654',
+      },
+      'martin-echeverria': {
+        monto: 40000,
+        titular: 'Martín Echeverría',
+        banco: 'Banco Santander',
+        alias: 'DR.MARTIN.ECHEVERRIA',
+        cbu: '0720194888000036543210',
+      },
+      'lucia-benitez': {
+        monto: 40000,
+        titular: 'Lucía Benítez',
+        banco: 'Banco Nación',
+        alias: 'DRA.LUCIA.BENITEZ',
+        cbu: '0110599530059912345678',
+      },
+    };
+
     const landingContent = document.getElementById('landing-content');
+    const formSection = document.getElementById('formulario');
     const confirmationScreen = document.getElementById('confirmation-screen');
     const confirmationHeading = document.getElementById('confirmation-heading');
-    const btnTogglePayment = document.getElementById('btn-toggle-payment');
-    const paymentPanel = document.getElementById('payment-details-panel');
+    const confirmationWspLink = document.getElementById('confirmation-wsp-link');
+    const btnEditRequest = document.getElementById('btn-edit-request');
     const btnBackHome = document.getElementById('btn-back-home');
+    const formErrorEl = document.getElementById('consulta-form-error');
+    const submitBtn =
+      document.getElementById('consulta-submit-btn') ||
+      form.querySelector('button[type="submit"]');
+    const submitDefaultEl = submitBtn?.querySelector('.ro-btn__default');
+    const submitLoadingEl = submitBtn?.querySelector('.ro-btn__loading');
 
-    form.addEventListener('submit', (e) => {
+    const confNombreEl = document.getElementById('conf-nombre');
+    const confDniEl = document.getElementById('conf-dni');
+    const confTelefonoEl = document.getElementById('conf-telefono');
+    const confProfesionalEl = document.getElementById('conf-profesional');
+    const confTutorRowEl = document.getElementById('conf-tutor-row');
+    const confTutorEl = document.getElementById('conf-tutor');
+
+    const confPaymentAmountEl = document.getElementById('conf-payment-amount');
+    const confPaymentHolderEl = document.getElementById('conf-payment-holder');
+    const confPaymentBankEl = document.getElementById('conf-payment-bank');
+    const confPaymentAliasEl = document.getElementById('conf-payment-alias');
+    const confPaymentCbuEl = document.getElementById('conf-payment-cbu');
+    const copyButtons = confirmationScreen
+      ? Array.from(confirmationScreen.querySelectorAll('.ro-copy-btn[data-copy-target]'))
+      : [];
+
+    let isSubmitting = false;
+
+    const prefersReducedMotion = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+    const buildWhatsappUrl = (message) =>
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+    const formatArsAmount = (amount) => `$${Number(amount || 0).toLocaleString('es-AR')}`;
+
+    const formatDni = (dni) => {
+      const digits = String(dni || '').replace(/\D/g, '');
+      if (!digits) return '—';
+      return digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    };
+
+    const getPaymentData = (proId) => {
+      const overrides = window.RED_ORIGEN_CONFIG?.pagosProfesionales || {};
+      return (
+        overrides[proId] ||
+        PROFESIONALES_PAGO[proId] ||
+        overrides['sin-preferencia'] ||
+        PROFESIONALES_PAGO['sin-preferencia']
+      );
+    };
+
+    const setSubmitting = (loading) => {
+      isSubmitting = loading;
+      if (!submitBtn) return;
+      submitBtn.disabled = loading;
+      submitBtn.classList.toggle('is-loading', loading);
+      submitBtn.setAttribute('aria-busy', String(loading));
+      if (submitDefaultEl && submitLoadingEl) {
+        submitDefaultEl.hidden = loading;
+        submitLoadingEl.hidden = !loading;
+      }
+    };
+
+    const resetCopyButtons = () => {
+      copyButtons.forEach((btn) => {
+        if (btn._copyTimer) {
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = null;
+        }
+        btn.classList.remove('is-copied');
+        const labelEl = btn.querySelector('.ro-copy-btn__label');
+        if (labelEl) labelEl.textContent = 'Copiar';
+      });
+    };
+
+    const copyTextToClipboard = async (text) => {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_err) {
+          // Fallback abajo si el contexto no permite Clipboard API (ej. file://)
+        }
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.append(textarea);
+      textarea.select();
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (_err) {
+        copied = false;
+      }
+      textarea.remove();
+      return copied;
+    };
+
+    copyButtons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.dataset.copyTarget;
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        const text = targetEl?.textContent?.trim();
+        if (!text) return;
+
+        const copied = await copyTextToClipboard(text);
+        if (!copied) return;
+
+        const labelEl = btn.querySelector('.ro-copy-btn__label');
+        btn.classList.add('is-copied');
+        if (labelEl) labelEl.textContent = 'Copiado';
+
+        const fieldName = targetId === 'conf-payment-cbu' ? 'CBU' : 'Alias';
+        announcer.textContent = `${fieldName} copiado al portapapeles.`;
+
+        if (btn._copyTimer) clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.classList.remove('is-copied');
+          if (labelEl) labelEl.textContent = 'Copiar';
+          btn._copyTimer = null;
+        }, 2000);
+      });
+    });
+
+    const hideFormError = () => {
+      if (!formErrorEl) return;
+      formErrorEl.hidden = true;
+      formErrorEl.replaceChildren();
+    };
+
+    const showFormError = (fallbackWspHref) => {
+      if (!formErrorEl) return;
+      formErrorEl.replaceChildren(
+        document.createTextNode(
+          'No pudimos enviar tu solicitud en este momento. Intentá nuevamente o '
+        )
+      );
+      const link = document.createElement('a');
+      link.href = fallbackWspHref;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'escribinos por WhatsApp';
+      formErrorEl.append(link, document.createTextNode(' con tus datos.'));
+      formErrorEl.hidden = false;
+      formErrorEl.setAttribute('tabindex', '-1');
+      formErrorEl.focus();
+    };
+
+    const populateConfirmationScreen = (payload, paymentData, wspUrl) => {
+      const fullName = `${payload.nombre} ${payload.apellido}`.trim();
+      if (confNombreEl) confNombreEl.textContent = fullName || '—';
+      if (confDniEl) confDniEl.textContent = formatDni(payload.dni);
+      if (confTelefonoEl) confTelefonoEl.textContent = payload.telefono || '—';
+      if (confProfesionalEl) confProfesionalEl.textContent = payload.profesionalLabel || '—';
+
+      if (confTutorRowEl && confTutorEl) {
+        if (payload.tutor) {
+          const tutorName = `${payload.tutor.nombre} ${payload.tutor.apellido}`.trim();
+          const tutorDetails = [
+            payload.tutor.vinculo,
+            payload.tutor.dni ? `DNI ${formatDni(payload.tutor.dni)}` : '',
+          ]
+            .filter(Boolean)
+            .join(' · ');
+          confTutorEl.textContent = tutorDetails ? `${tutorName} (${tutorDetails})` : tutorName;
+          confTutorRowEl.hidden = false;
+        } else {
+          confTutorEl.textContent = '—';
+          confTutorRowEl.hidden = true;
+        }
+      }
+
+      if (confPaymentAmountEl) {
+        confPaymentAmountEl.textContent = formatArsAmount(paymentData.monto);
+      }
+      if (confPaymentHolderEl) confPaymentHolderEl.textContent = paymentData.titular;
+      if (confPaymentBankEl) confPaymentBankEl.textContent = paymentData.banco;
+      if (confPaymentAliasEl) confPaymentAliasEl.textContent = paymentData.alias;
+      if (confPaymentCbuEl) confPaymentCbuEl.textContent = paymentData.cbu;
+      if (confirmationWspLink) confirmationWspLink.href = wspUrl;
+      resetCopyButtons();
+    };
+
+    const transitionToConfirmation = async () => {
+      if (!landingContent || !confirmationScreen) return;
+      const reduced = prefersReducedMotion();
+
+      if (!reduced) {
+        landingContent.classList.add('is-exiting');
+        await wait(EXIT_TRANSITION_MS);
+      }
+
+      landingContent.hidden = true;
+      landingContent.classList.remove('is-exiting');
+      if (navbarEl) navbarEl.hidden = true;
+      if (footerEl) footerEl.hidden = true;
+      setMobileNavState(false);
+
+      confirmationScreen.classList.remove('is-entering');
+      confirmationScreen.hidden = false;
+      if (!reduced) {
+        // Fuerza reflow para reiniciar la animación de entrada en envíos sucesivos
+        void confirmationScreen.offsetWidth;
+        confirmationScreen.classList.add('is-entering');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      confirmationHeading?.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmitting) return;
+
       updateTutorVisibility();
+      hideFormError();
 
       const fields = Array.from(form.querySelectorAll('input, select, textarea')).filter(
         (el) => !el.closest('[hidden]')
@@ -326,6 +660,7 @@
       let firstInvalid = null;
       fields.forEach((field) => {
         dirtyState.set(field, { hasInteracted: true, hasBlurred: true });
+        applyCustomValidation(field);
         if (!field.checkValidity()) {
           field.classList.add('user-invalid-fallback');
           announced.add(field);
@@ -342,19 +677,99 @@
         return;
       }
 
-      if (landingContent && confirmationScreen) {
-        landingContent.hidden = true;
-        confirmationScreen.hidden = false;
-        window.scrollTo({ top: 0, behavior: 'instant' });
-        confirmationHeading?.focus();
+      const isMinor = !tutorSection?.hidden;
+      const proOption = formProfesionalSelect?.selectedOptions?.[0];
+      const profesionalLabel = proOption?.textContent?.trim() || formProfesionalSelect?.value || '';
+
+      const payload = {
+        profesional: formProfesionalSelect?.value || 'sin-preferencia',
+        profesionalLabel,
+        nombre: form.elements.nombre?.value.trim() || '',
+        apellido: form.elements.apellido?.value.trim() || '',
+        dni: (form.elements.dni?.value || '').replace(/\D/g, ''),
+        edad: Number(form.elements.edad?.value.trim()),
+        telefono: form.elements.telefono?.value.trim() || '',
+        motivo: form.elements.motivo?.value.trim() || '',
+      };
+
+      if (isMinor) {
+        payload.tutor = {
+          nombre: form.elements.tutorNombre?.value.trim() || '',
+          apellido: form.elements.tutorApellido?.value.trim() || '',
+          dni: (form.elements.tutorDni?.value || '').replace(/\D/g, ''),
+          vinculo: form.elements.tutorVinculo?.value.trim() || '',
+        };
+      }
+
+      const paymentData = getPaymentData(payload.profesional);
+      const formattedAmount = `${formatArsAmount(paymentData.monto)} ARS`;
+      const formattedDni = formatDni(payload.dni);
+
+      const fallbackWspUrl = buildWhatsappUrl(
+        `Hola RED ORIGEN, quiero solicitar una consulta médica para ${payload.nombre} ${payload.apellido} (DNI ${formattedDni}, ${payload.profesionalLabel}). Tel: ${payload.telefono}. Motivo: ${payload.motivo}`
+      );
+      const confirmationWspUrl = buildWhatsappUrl(
+        `Hola RED ORIGEN, soy ${payload.nombre} ${payload.apellido} (DNI ${formattedDni}). Acabo de solicitar una consulta médica con ${payload.profesionalLabel} (${formattedAmount}) y envío el comprobante de pago.`
+      );
+
+      const endpoint = (
+        form.dataset.submitEndpoint ||
+        form.getAttribute('action') ||
+        window.RED_ORIGEN_CONFIG?.consultaSubmitUrl ||
+        ''
+      ).trim();
+
+      setSubmitting(true);
+      const startedAt = performance.now();
+
+      try {
+        if (endpoint) {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+        } else {
+          window.dispatchEvent(new CustomEvent('ro:consulta-submit', { detail: payload }));
+          console.warn(
+            'RED ORIGEN: formulario validado sin endpoint configurado (data-submit-endpoint / RED_ORIGEN_CONFIG.consultaSubmitUrl).'
+          );
+        }
+
+        const remaining = Math.max(0, MIN_SUBMIT_DURATION_MS - (performance.now() - startedAt));
+        if (remaining > 0) {
+          await wait(remaining);
+        }
+
+        populateConfirmationScreen(payload, paymentData, confirmationWspUrl);
+        await transitionToConfirmation();
+      } catch (_err) {
+        showFormError(fallbackWspUrl);
+      } finally {
+        setSubmitting(false);
       }
     });
 
-    if (btnTogglePayment && paymentPanel) {
-      btnTogglePayment.addEventListener('click', () => {
-        const willShow = paymentPanel.hidden;
-        paymentPanel.hidden = !willShow;
-        btnTogglePayment.setAttribute('aria-expanded', String(willShow));
+    if (btnEditRequest && landingContent && confirmationScreen) {
+      btnEditRequest.addEventListener('click', () => {
+        hideFormError();
+        setSubmitting(false);
+        resetCopyButtons();
+        confirmationScreen.classList.remove('is-entering');
+        confirmationScreen.hidden = true;
+        landingContent.hidden = false;
+        if (navbarEl) navbarEl.hidden = false;
+        if (footerEl) footerEl.hidden = false;
+        if (formSection) {
+          formSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+        form.elements.dni?.focus({ preventScroll: true });
       });
     }
 
@@ -362,20 +777,23 @@
       btnBackHome.addEventListener('click', () => {
         form.reset();
         updateTutorVisibility();
+        hideFormError();
+        setSubmitting(false);
+        resetCopyButtons();
         form.querySelectorAll('input, select, textarea').forEach((el) => {
           dirtyState.delete(el);
           flagged.delete(el);
           announced.delete(el);
+          el.setCustomValidity('');
           el.classList.remove('user-invalid-fallback');
           el.setAttribute('aria-invalid', 'false');
           linkError(el, false);
         });
-        if (paymentPanel && btnTogglePayment) {
-          paymentPanel.hidden = true;
-          btnTogglePayment.setAttribute('aria-expanded', 'false');
-        }
+        confirmationScreen.classList.remove('is-entering');
         confirmationScreen.hidden = true;
         landingContent.hidden = false;
+        if (navbarEl) navbarEl.hidden = false;
+        if (footerEl) footerEl.hidden = false;
         window.scrollTo({ top: 0, behavior: 'instant' });
       });
     }
