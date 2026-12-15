@@ -1,0 +1,333 @@
+/* ==========================================================================
+   RED ORIGEN - Design System 1.0 · Module / Intake Veterinario (Tertiary)
+   Reutiliza layout y estructura de intake-medico.css, remapeando superficies
+   y acentos al tema tertiary (violeta: CTA #61439E, dark cards #46336B).
+   ========================================================================== */
+
+[data-ro-theme="tertiary"] {
+  /* StatBento tonos en escala tertiary (sin 950 ni casi-negro en tarjetas) */
+  --tone-high-bg: var(--color-tertiary-800);
+  --tone-high-fg: var(--color-tertiary-50);
+  --tone-mid-bg: var(--color-tertiary-600);
+  --tone-mid-fg: var(--color-tertiary-50);
+  --tone-low-bg: var(--color-tertiary-200);
+  --tone-low-fg: var(--color-tertiary-900);
+  --tone-low-border: var(--color-tertiary-300);
+  --tone-outline-bg: transparent;
+  --tone-outline-fg: var(--color-tertiary-900);
+  --tone-outline-border: var(--color-tertiary-600);
+  --color-ghost-on-low: rgba(70, 51, 107, 0.06);
+  --color-ghost-on-outline: rgba(97, 67, 158, 0.06);
+}
+
+/* Focus de inputs/selects en tertiary (bridge) */
+[data-ro-theme="tertiary"] .ro-form .form-control:focus,
+[data-ro-theme="tertiary"] .ro-form .form-select:focus,
+[data-ro-theme="tertiary"] .ro-select:focus {
+  border-color: var(--color-tertiary-600);
+}
+
+/* 01 / HERO */
+[data-ro-theme="tertiary"] .ro-hero {
+  background-color: var(--color-tertiary-900);
+}
+
+[data-ro-theme="tertiary"] .ro-hero__overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(59, 45, 87, 0.14) 0%,
+    rgba(59, 45, 87, 0.6) 50%,
+    rgba(59, 45, 87, 0.96) 88%,
+    rgb(59, 45, 87) 100%
+  );
+}
+
+[data-ro-theme="tertiary"] .ro-hero__headline-accent {
+  color: var(--color-tertiary-300);
+}
+
+[data-ro-theme="tertiary"] .ro-hero__subtitle {
+  color: var(--color-tertiary-100);
+}
+
+[data-ro-theme="tertiary"] .ro-hero__divider {
+  background-color: var(--color-tertiary-700);
+}
+
+[data-ro-theme="tertiary"] .ro-hero__features .ro-feature-pill {
+  background-color: var(--color-tertiary-800);
+  border-color: var(--color-tertiary-700);
+}
+
+[data-ro-theme="tertiary"] .ro-hero__cta-row .ro-btn-primary {
+  border-color: var(--color-tertiary-500);
+}
+
+[data-ro-theme="tertiary"] .ro-hero__secondary-link {
+  color: var(--color-tertiary-200);
+}
+
+@media (min-width: 992px) {
+  [data-ro-theme="tertiary"] .ro-hero__overlay {
+    background: linear-gradient(
+      90deg,
+      rgb(59, 45, 87) 0%,
+      rgba(59, 45, 87, 0.88) 36%,
+      rgba(59, 45, 87, 0.28) 72%,
+      rgba(59, 45, 87, 0.1) 100%
+    );
+  }
+
+  [data-ro-theme="tertiary"] .ro-hero__secondary-link {
+    color: var(--color-base-white);
+  }
+}
+
+/* 02 / ¿CÓMO FUNCIONA? */
+[data-ro-theme="tertiary"] .ro-section-title-teal {
+  color: var(--color-tertiary-600);
+}
+
+[data-ro-theme="tertiary"] .ro-step-item__number {
+  border-color: var(--color-tertiary-600);
+  color: var(--color-tertiary-600);
+}
+
+[data-ro-theme="tertiary"] .ro-step-item__text {
+  color: var(--color-tertiary-900);
+}
+
+/* 02B / MOTIVOS DE CONSULTA */
+[data-ro-theme="tertiary"] .ro-section-motivos {
+  background-color: var(--color-tertiary-50);
+  background-image:
+    radial-gradient(
+      ellipse 62% 52% at 86% 18%,
+      color-mix(in srgb, var(--color-tertiary-200) 52%, transparent) 0%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-base-white) 0%,
+      var(--color-tertiary-50) 22%,
+      color-mix(in srgb, var(--color-tertiary-100) 48%, var(--color-tertiary-50)) 100%
+    );
+  border-top-color: var(--color-tertiary-200);
+  border-bottom-color: var(--color-tertiary-200);
+}
+
+[data-ro-theme="tertiary"] .ro-section-motivos::before {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-tertiary-300) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-tertiary-300) 35%, transparent) 1px, transparent 1px);
+}
+
+[data-ro-theme="tertiary"] .ro-motivos__title {
+  color: var(--color-tertiary-600);
+}
+
+[data-ro-theme="tertiary"] .ro-motivos__pillars {
+  border-top-color: var(--color-tertiary-200);
+}
+
+[data-ro-theme="tertiary"] .ro-motivos__pillar {
+  border-bottom-color: var(--color-tertiary-200);
+}
+
+[data-ro-theme="tertiary"] .ro-motivos__pillar-num {
+  border-color: var(--color-tertiary-200);
+  color: var(--color-tertiary-700);
+}
+
+[data-ro-theme="tertiary"] .ro-motivos__pillar-title {
+  color: var(--color-tertiary-900);
+}
+
+[data-ro-theme="tertiary"] .ro-motivos__link {
+  color: var(--color-tertiary-700);
+}
+
+[data-ro-theme="tertiary"] .ro-motivos__link:hover {
+  color: var(--color-tertiary-900);
+}
+
+[data-ro-theme="tertiary"] .ro-motivos__panel {
+  border-color: var(--color-tertiary-200);
+  box-shadow:
+    0 20px 44px -16px rgba(59, 45, 87, 0.14),
+    0 4px 12px -4px rgba(59, 45, 87, 0.06);
+}
+
+/* 03 / PROFESIONALES (cards en 800 #46336B, CTA en 600 #61439E) */
+[data-ro-theme="tertiary"] .ro-section-profesional {
+  --pro-card: var(--color-tertiary-800);
+  --pro-accent: var(--color-action-cta-bg);
+  --pro-accent-hover: var(--color-action-cta-hover);
+  --pro-accent-active: var(--color-action-cta-pressed);
+  background-color: var(--color-tertiary-900);
+  background-image: radial-gradient(
+    ellipse 75% 60% at 50% 45%,
+    color-mix(in srgb, var(--color-tertiary-600) 26%, transparent) 0%,
+    color-mix(in srgb, var(--color-tertiary-800) 24%, transparent) 48%,
+    transparent 78%
+  );
+}
+
+[data-ro-theme="tertiary"] .ro-profesionales__title {
+  color: var(--color-tertiary-300);
+}
+
+/* 04 / HORARIOS DISPONIBLES */
+[data-ro-theme="tertiary"] .ro-horarios__title {
+  color: var(--color-tertiary-600);
+}
+
+[data-ro-theme="tertiary"] .ro-horarios__selector-label {
+  color: var(--color-tertiary-900);
+}
+
+[data-ro-theme="tertiary"] .ro-schedule-item--available {
+  border-left-color: var(--color-tertiary-600);
+}
+
+[data-ro-theme="tertiary"] .ro-schedule-item--available .ro-schedule-item__day {
+  color: var(--color-tertiary-900);
+}
+
+[data-ro-theme="tertiary"] .ro-schedule-item--available .ro-schedule-item__time {
+  color: var(--color-tertiary-700);
+}
+
+/* 05 / FORMULARIO */
+[data-ro-theme="tertiary"] .ro-section-formulario {
+  background-color: var(--color-tertiary-800);
+  background-image:
+    radial-gradient(
+      ellipse 70% 55% at 50% 42%,
+      rgba(161, 146, 191, 0.22) 0%,
+      rgba(82, 59, 129, 0.1) 52%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-tertiary-700) 0%,
+      var(--color-tertiary-800) 58%,
+      var(--color-tertiary-900) 100%
+    );
+}
+
+[data-ro-theme="tertiary"] .ro-section-formulario::before {
+  background-image:
+    linear-gradient(to right, var(--color-tertiary-300) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-tertiary-300) 1px, transparent 1px);
+}
+
+[data-ro-theme="tertiary"] .ro-form-card {
+  border-color: color-mix(in srgb, var(--color-tertiary-300) 45%, transparent);
+  box-shadow:
+    0 24px 48px -12px rgba(40, 32, 55, 0.34),
+    0 8px 20px -6px rgba(59, 45, 87, 0.24);
+}
+
+[data-ro-theme="tertiary"] .ro-form-card::before {
+  background-color: var(--color-tertiary-500);
+}
+
+[data-ro-theme="tertiary"] .ro-form-card__title,
+[data-ro-theme="tertiary"] .ro-form-card__subtitle strong {
+  color: var(--color-tertiary-900);
+}
+
+[data-ro-theme="tertiary"] .ro-profesional-box,
+[data-ro-theme="tertiary"] .ro-tutor-box {
+  background-color: var(--color-tertiary-50);
+  border-color: var(--color-tertiary-500);
+}
+
+[data-ro-theme="tertiary"] .ro-tutor-box__title {
+  color: var(--color-tertiary-900);
+}
+
+[data-ro-theme="tertiary"] .ro-tutor-box__subtitle {
+  color: var(--color-tertiary-700);
+}
+
+/* 06 / PANTALLA DE CONFIRMACIÓN (tarjetas en 800 #46336B) */
+[data-ro-theme="tertiary"] .ro-confirmation-screen {
+  background-color: var(--color-tertiary-900);
+  background-image: radial-gradient(
+    ellipse 70% 50% at 50% 0%,
+    color-mix(in srgb, var(--color-tertiary-600) 26%, transparent) 0%,
+    transparent 72%
+  );
+}
+
+[data-ro-theme="tertiary"] .ro-confirmation-banner {
+  background-color: var(--color-tertiary-800);
+}
+
+[data-ro-theme="tertiary"] .ro-confirmation-screen__desc {
+  color: var(--color-tertiary-100);
+}
+
+[data-ro-theme="tertiary"] .ro-confirmation-summary,
+[data-ro-theme="tertiary"] .ro-confirmation-banner__footer {
+  border-top-color: var(--color-tertiary-700);
+}
+
+[data-ro-theme="tertiary"] .ro-confirmation-summary__label,
+[data-ro-theme="tertiary"] .ro-confirmation-banner__edit-link,
+[data-ro-theme="tertiary"] .ro-confirmation-screen__home-link {
+  color: var(--color-tertiary-200);
+}
+
+[data-ro-theme="tertiary"] .ro-confirmation-banner__edit-link {
+  text-decoration-color: color-mix(in srgb, var(--color-tertiary-200) 55%, transparent);
+}
+
+[data-ro-theme="tertiary"] .ro-payment-card {
+  background-color: var(--color-tertiary-800);
+  border-color: var(--color-tertiary-600);
+  color: var(--color-tertiary-100);
+}
+
+[data-ro-theme="tertiary"] .ro-payment-card__header,
+[data-ro-theme="tertiary"] .ro-payment-list__row {
+  border-bottom-color: var(--color-tertiary-700);
+}
+
+[data-ro-theme="tertiary"] .ro-payment-list__row:last-child {
+  border-bottom: 0;
+}
+
+[data-ro-theme="tertiary"] .ro-payment-list__row--amount {
+  border-top-color: var(--color-tertiary-600);
+  border-bottom-color: var(--color-tertiary-600);
+  border-left-color: var(--color-tertiary-400);
+}
+
+[data-ro-theme="tertiary"] .ro-payment-card__eyebrow,
+[data-ro-theme="tertiary"] .ro-payment-list__label,
+[data-ro-theme="tertiary"] .ro-payment-list__currency,
+[data-ro-theme="tertiary"] .ro-payment-card__note {
+  color: var(--color-tertiary-200);
+}
+
+[data-ro-theme="tertiary"] .ro-copy-btn {
+  border-color: var(--color-tertiary-500);
+  background-color: var(--color-tertiary-700);
+  color: var(--color-tertiary-50);
+}
+
+[data-ro-theme="tertiary"] .ro-copy-btn:hover,
+[data-ro-theme="tertiary"] .ro-copy-btn:focus-visible {
+  background-color: var(--color-tertiary-600);
+  border-color: var(--color-tertiary-300);
+  color: var(--color-base-white);
+}
+
+[data-ro-theme="tertiary"] .ro-copy-btn.is-copied {
+  border-color: var(--color-status-success);
+  background-color: color-mix(in srgb, var(--color-status-success) 24%, var(--color-tertiary-800));
+  color: var(--color-base-white);
+}

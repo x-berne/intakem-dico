@@ -14,6 +14,12 @@
   --ro-navbar-mobile-link-hover: var(--color-primary-100);
   --ro-navbar-cta-bg: var(--color-primary-950);
   --ro-navbar-cta-bg-hover: var(--color-primary-900);
+  --ro-navbar-switch-bg: rgba(28, 48, 15, 0.16);
+  --ro-navbar-switch-border: rgba(28, 48, 15, 0.24);
+  --ro-navbar-switch-link-color: var(--color-primary-950);
+  --ro-navbar-switch-link-hover: var(--color-base-white);
+  --ro-navbar-switch-active-bg: var(--color-base-white);
+  --ro-navbar-switch-active-color: var(--color-primary-950);
 
   background-color: var(--ro-navbar-bg);
   min-height: 64px;
@@ -38,6 +44,12 @@
   --ro-navbar-mobile-link-hover: var(--color-primary-100);
   --ro-navbar-cta-bg: var(--color-primary-950);
   --ro-navbar-cta-bg-hover: var(--color-primary-900);
+  --ro-navbar-switch-bg: rgba(28, 48, 15, 0.16);
+  --ro-navbar-switch-border: rgba(28, 48, 15, 0.24);
+  --ro-navbar-switch-link-color: var(--color-primary-950);
+  --ro-navbar-switch-link-hover: var(--color-base-white);
+  --ro-navbar-switch-active-bg: var(--color-base-white);
+  --ro-navbar-switch-active-color: var(--color-primary-950);
 }
 
 .ro-navbar--secondary {
@@ -51,6 +63,12 @@
   --ro-navbar-mobile-link-hover: var(--color-secondary-100);
   --ro-navbar-cta-bg: var(--color-secondary-950);
   --ro-navbar-cta-bg-hover: var(--color-secondary-900);
+  --ro-navbar-switch-bg: rgba(25, 47, 46, 0.32);
+  --ro-navbar-switch-border: rgba(250, 250, 250, 0.2);
+  --ro-navbar-switch-link-color: var(--color-secondary-100);
+  --ro-navbar-switch-link-hover: var(--color-base-white);
+  --ro-navbar-switch-active-bg: var(--color-base-white);
+  --ro-navbar-switch-active-color: var(--color-secondary-950);
 }
 
 .ro-navbar--tertiary {
@@ -64,6 +82,12 @@
   --ro-navbar-mobile-link-hover: var(--color-tertiary-100);
   --ro-navbar-cta-bg: var(--color-tertiary-800);
   --ro-navbar-cta-bg-hover: var(--color-tertiary-900);
+  --ro-navbar-switch-bg: rgba(40, 32, 55, 0.36);
+  --ro-navbar-switch-border: rgba(250, 250, 250, 0.2);
+  --ro-navbar-switch-link-color: var(--color-tertiary-100);
+  --ro-navbar-switch-link-hover: var(--color-base-white);
+  --ro-navbar-switch-active-bg: var(--color-base-white);
+  --ro-navbar-switch-active-color: var(--color-tertiary-900);
 }
 
 .ro-navbar[hidden] {
@@ -80,6 +104,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   min-height: 64px;
   width: 100%;
   max-width: var(--container-max);
@@ -101,10 +126,75 @@
 .ro-navbar__links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: clamp(16px, 1.8vw, 28px);
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.ro-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Switch segmentado entre verticales (ej. Médica | Veterinaria) */
+.ro-navbar__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background-color: var(--ro-navbar-switch-bg);
+  border: 1px solid var(--ro-navbar-switch-border);
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+}
+
+.ro-navbar__switch-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  color: var(--ro-navbar-switch-link-color);
+  font-family: var(--font-sans);
+  font-size: var(--text-label-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-wide);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-standard),
+    color var(--motion-duration-fast) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.ro-navbar__switch-link:hover,
+.ro-navbar__switch-link:focus-visible {
+  color: var(--ro-navbar-switch-link-hover);
+}
+
+.ro-navbar__switch-link.is-active,
+.ro-navbar__switch-link[aria-current="page"] {
+  background-color: var(--ro-navbar-switch-active-bg);
+  color: var(--ro-navbar-switch-active-color);
+  font-weight: var(--font-weight-bold);
+  box-shadow: var(--shadow-sm);
+}
+
+.ro-navbar__switch-link.is-active:hover,
+.ro-navbar__switch-link.is-active:focus-visible,
+.ro-navbar__switch-link[aria-current="page"]:hover,
+.ro-navbar__switch-link[aria-current="page"]:focus-visible {
+  color: var(--ro-navbar-switch-active-color);
+}
+
+.ro-navbar__switch-link:focus-visible {
+  outline: 2px solid var(--color-border-active);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
 }
 
 .ro-navbar__link {
@@ -193,6 +283,31 @@
   border-top: 1px solid var(--ro-navbar-mobile-border);
   margin-inline: -24px;
   padding: 16px 24px 20px;
+}
+
+.ro-navbar__mobile-menu .ro-navbar__switch {
+  display: flex;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.ro-navbar__mobile-menu .ro-navbar__switch-link {
+  flex: 1 1 0;
+  padding: 8px 12px;
+  font-size: var(--text-label-md);
+  color: var(--ro-navbar-mobile-link-color);
+}
+
+.ro-navbar__mobile-menu .ro-navbar__switch-link:hover,
+.ro-navbar__mobile-menu .ro-navbar__switch-link:focus-visible {
+  color: var(--ro-navbar-mobile-link-hover);
+}
+
+.ro-navbar__mobile-menu .ro-navbar__switch-link.is-active,
+.ro-navbar__mobile-menu .ro-navbar__switch-link[aria-current="page"],
+.ro-navbar__mobile-menu .ro-navbar__switch-link.is-active:hover,
+.ro-navbar__mobile-menu .ro-navbar__switch-link.is-active:focus-visible {
+  color: var(--ro-navbar-switch-active-color);
 }
 
 .ro-navbar__mobile-links {

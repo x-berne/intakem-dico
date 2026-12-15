@@ -299,23 +299,41 @@
             </li>
           </ul>
 
-          <!-- Desktop Contacto CTA -->
-          <a
-            href="https://wa.me/5492477312071?text=Hola%20RED%20ORIGEN%2C%20quiero%20hacer%20una%20consulta%20sobre%20telemedicina."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ro-btn ro-btn-dark d-none d-lg-inline-flex"
-          >
-            <img
-              src="./static/assets/icon-whatsapp.svg"
-              alt=""
-              aria-hidden="true"
-              class="ro-navbar__wsp-icon"
-              width="16"
-              height="16"
-            />
-            <span>Contacto</span>
-          </a>
+          <!-- Desktop Switch + Contacto CTA -->
+          <div class="ro-navbar__actions d-none d-lg-flex">
+            <div class="ro-navbar__switch" role="group" aria-label="Tipo de consulta">
+              <a
+                href="./index.html"
+                class="ro-navbar__switch-link is-active"
+                aria-current="page"
+              >
+                Médica
+              </a>
+              <a
+                href="./veterinaria.html"
+                class="ro-navbar__switch-link"
+              >
+                Veterinaria
+              </a>
+            </div>
+
+            <a
+              href="https://wa.me/5492477312071?text=Hola%20RED%20ORIGEN%2C%20quiero%20hacer%20una%20consulta%20sobre%20telemedicina."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ro-btn ro-btn-dark"
+            >
+              <img
+                src="./static/assets/icon-whatsapp.svg"
+                alt=""
+                aria-hidden="true"
+                class="ro-navbar__wsp-icon"
+                width="16"
+                height="16"
+              />
+              <span>Contacto</span>
+            </a>
+          </div>
 
           <!-- Mobile Toggler -->
           <button
@@ -344,6 +362,21 @@
         <!-- Mobile Collapse Menu -->
         <div class="collapse d-lg-none" id="mobileNavMenu">
           <div class="ro-navbar__mobile-menu">
+            <div class="ro-navbar__switch" role="group" aria-label="Tipo de consulta">
+              <a
+                href="./index.html"
+                class="ro-navbar__switch-link is-active"
+                aria-current="page"
+              >
+                Médica
+              </a>
+              <a
+                href="./veterinaria.html"
+                class="ro-navbar__switch-link"
+              >
+                Veterinaria
+              </a>
+            </div>
             <ul class="ro-navbar__mobile-links">
               <li>
                 <a class="ro-navbar__mobile-link" href="#como-funciona">
