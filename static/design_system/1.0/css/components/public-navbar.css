@@ -53,6 +53,19 @@
   --ro-navbar-cta-bg-hover: var(--color-secondary-900);
 }
 
+.ro-navbar--tertiary {
+  --ro-navbar-bg: var(--color-tertiary-700);
+  --ro-navbar-link-color: var(--color-base-white);
+  --ro-navbar-link-hover: var(--color-tertiary-100);
+  --ro-navbar-toggler-color: var(--color-base-white);
+  --ro-navbar-mobile-bg: var(--color-tertiary-800);
+  --ro-navbar-mobile-border: rgba(40, 32, 55, 0.24);
+  --ro-navbar-mobile-link-color: var(--color-base-white);
+  --ro-navbar-mobile-link-hover: var(--color-tertiary-100);
+  --ro-navbar-cta-bg: var(--color-tertiary-800);
+  --ro-navbar-cta-bg-hover: var(--color-tertiary-900);
+}
+
 .ro-navbar[hidden] {
   display: none !important;
 }

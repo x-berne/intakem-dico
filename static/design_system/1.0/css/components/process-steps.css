@@ -26,6 +26,11 @@
   --ro-step-connector: var(--color-secondary-300);
 }
 
+.ro-process-grid--tertiary {
+  --ro-step-accent: var(--color-tertiary-600);
+  --ro-step-connector: var(--color-tertiary-300);
+}
+
 .ro-step-card {
   position: relative;
   display: flex;

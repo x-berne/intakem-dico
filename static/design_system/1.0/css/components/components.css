@@ -396,8 +396,8 @@
 }
 
 .ro-card--dark {
-  --ro-card-bg: var(--color-theme-900);
-  --ro-card-border: var(--color-theme-800);
+  --ro-card-bg: var(--color-bg-card-dark);
+  --ro-card-border: var(--color-bg-card-dark-border);
   --ro-card-border-hover: var(--color-theme-600);
   --ro-card-color: var(--color-base-white);
 }
@@ -407,7 +407,7 @@
 }
 
 .ro-card--dark .ro-icon-badge {
-  --ro-icon-badge-bg: var(--color-theme-800);
+  --ro-icon-badge-bg: var(--color-bg-card-dark-accent);
   --ro-icon-badge-color: var(--color-accent-300);
 }
 
@@ -432,7 +432,7 @@
 }
 
 .ro-metric-card--high {
-  --ro-metric-bg: var(--color-theme-900);
+  --ro-metric-bg: var(--color-bg-card-dark);
   --ro-metric-border: transparent;
   --ro-metric-color: var(--color-theme-50);
   --ro-metric-shadow: var(--shadow-inset-highlight);
@@ -488,7 +488,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  background-color: var(--color-theme-950);
+  background-color: var(--color-bg-alert-success);
   border: 1.5px solid var(--color-status-success);
   border-radius: var(--radius-lg);
   padding: 20px 22px;
@@ -552,7 +552,7 @@
   height: auto;
   margin: 0;
   padding: 10px 16px;
-  background-color: var(--color-secondary-950);
+  background-color: var(--color-bg-card-dark);
   color: var(--color-base-white);
   border: 2px solid var(--color-border-active);
   border-radius: var(--radius-md);

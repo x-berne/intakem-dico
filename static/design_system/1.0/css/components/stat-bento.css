@@ -79,12 +79,12 @@
   background-color: var(--tone-high-bg);
   background-image: linear-gradient(
     155deg,
-    var(--color-secondary-800) 0%,
-    var(--color-secondary-900) 48%,
-    var(--color-secondary-950) 100%
+    var(--color-theme-800) 0%,
+    var(--color-bg-card-dark) 52%,
+    var(--color-bg-card-dark) 100%
   );
   color: var(--tone-high-fg);
-  border: 1px solid color-mix(in srgb, var(--color-secondary-700) 45%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-theme-700) 45%, transparent);
   box-shadow: var(--shadow-inset-highlight), var(--shadow-md);
 }
 
@@ -92,9 +92,9 @@
   background-color: var(--tone-mid-bg);
   background-image: linear-gradient(
     155deg,
-    var(--color-secondary-600) 0%,
-    var(--color-secondary-700) 65%,
-    var(--color-secondary-800) 100%
+    var(--color-theme-600) 0%,
+    var(--color-theme-700) 65%,
+    var(--color-theme-800) 100%
   );
   color: var(--tone-mid-fg);
   box-shadow: var(--shadow-inset-highlight-mid), var(--shadow-md);
@@ -104,8 +104,8 @@
   background-color: var(--tone-low-bg);
   background-image: linear-gradient(
     155deg,
-    var(--color-secondary-100) 0%,
-    var(--color-secondary-200) 100%
+    var(--color-theme-100) 0%,
+    var(--color-theme-200) 100%
   );
   color: var(--tone-low-fg);
   border: 1px solid var(--tone-low-border);
@@ -113,7 +113,7 @@
 }
 
 .ro-stat-cell--outline {
-  background-color: color-mix(in srgb, var(--color-secondary-50) 75%, var(--color-base-white));
+  background-color: color-mix(in srgb, var(--color-theme-50) 75%, var(--color-base-white));
   color: var(--tone-outline-fg);
   border: 1.5px solid var(--tone-outline-border);
   box-shadow: none;
@@ -121,7 +121,7 @@
 
 /* Estado skeleton de carga */
 .ro-stat-cell--skeleton {
-  background-color: var(--color-secondary-100);
+  background-color: var(--color-theme-100);
   border: 0;
   box-shadow: none;
 }
@@ -237,7 +237,7 @@
   font-family: var(--font-sans);
   font-size: var(--text-caption);
   line-height: var(--leading-normal);
-  color: var(--color-secondary-800);
+  color: var(--color-theme-800);
   margin: var(--spacing-md-sm) 0 0;
   text-align: left;
 }

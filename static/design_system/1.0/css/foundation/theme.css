@@ -6,6 +6,7 @@
 [data-ro-theme="primary"] {
   --color-brand-primary: var(--color-primary-600);
   --color-brand-secondary: var(--color-secondary-500);
+  --color-brand-tertiary: var(--color-tertiary-500);
   --color-brand-accent: var(--color-accent-300);
 
   /* Escala activa del tema (default: primary) */
@@ -26,6 +27,10 @@
   --color-bg-surface: var(--color-theme-50);
   --color-bg-input: var(--color-theme-100);
   --color-bg-disabled: var(--color-neutral-200);
+  --color-bg-card-dark: var(--color-theme-900);
+  --color-bg-card-dark-border: var(--color-theme-800);
+  --color-bg-card-dark-accent: var(--color-theme-800);
+  --color-bg-alert-success: var(--color-theme-950);
 
   --color-text-primary: var(--color-base-black);
   --color-text-secondary: var(--color-neutral-600);
@@ -63,6 +68,35 @@
   --color-action-cta-bg: var(--color-secondary-700);
   --color-action-cta-hover: var(--color-secondary-800);
   --color-action-cta-pressed: var(--color-secondary-900);
+
+  --color-border-default: var(--color-theme-300);
+}
+
+[data-ro-theme="tertiary"] {
+  --color-theme-50: var(--color-tertiary-50);
+  --color-theme-100: var(--color-tertiary-100);
+  --color-theme-200: var(--color-tertiary-200);
+  --color-theme-300: var(--color-tertiary-300);
+  --color-theme-400: var(--color-tertiary-400);
+  --color-theme-500: var(--color-tertiary-500);
+  --color-theme-600: var(--color-tertiary-600);
+  --color-theme-700: var(--color-tertiary-700);
+  --color-theme-800: var(--color-tertiary-800);
+  --color-theme-900: var(--color-tertiary-900);
+  --color-theme-950: var(--color-tertiary-950);
+  --color-theme-rgb: 112, 77, 183;
+
+  --color-bg-surface: var(--color-theme-50);
+  --color-bg-input: var(--color-theme-100);
+  --color-bg-card-dark: var(--color-tertiary-800);
+  --color-bg-card-dark-border: var(--color-tertiary-700);
+  --color-bg-card-dark-accent: var(--color-tertiary-700);
+  --color-bg-alert-success: var(--color-tertiary-800);
+  --color-text-brand: var(--color-theme-600);
+
+  --color-action-cta-bg: var(--color-tertiary-600);
+  --color-action-cta-hover: var(--color-tertiary-700);
+  --color-action-cta-pressed: var(--color-tertiary-800);
 
   --color-border-default: var(--color-theme-300);
 }

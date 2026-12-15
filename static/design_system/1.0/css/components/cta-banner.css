@@ -30,8 +30,8 @@
 }
 
 .ro-cta-banner--dark {
-  --ro-cta-bg: var(--color-theme-900);
-  --ro-cta-border: var(--color-theme-800);
+  --ro-cta-bg: var(--color-bg-card-dark);
+  --ro-cta-border: var(--color-bg-card-dark-border);
   --ro-cta-color: var(--color-base-white);
   --ro-cta-lead-color: var(--color-theme-100);
   --ro-cta-shadow: var(--shadow-md);
@@ -50,6 +50,14 @@
   --ro-cta-border: var(--color-secondary-800);
   --ro-cta-color: var(--color-base-white);
   --ro-cta-lead-color: var(--color-secondary-100);
+  --ro-cta-shadow: var(--shadow-md);
+}
+
+.ro-cta-banner--tertiary {
+  --ro-cta-bg: var(--color-tertiary-800);
+  --ro-cta-border: var(--color-tertiary-700);
+  --ro-cta-color: var(--color-base-white);
+  --ro-cta-lead-color: var(--color-tertiary-100);
   --ro-cta-shadow: var(--shadow-md);
 }
 

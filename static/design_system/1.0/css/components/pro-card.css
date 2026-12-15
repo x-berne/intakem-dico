@@ -4,46 +4,46 @@
 
 :root,
 [data-theme="dark"] {
-  --pro-bg: var(--color-secondary-950);
-  --pro-card: var(--color-secondary-900);
-  --pro-border: var(--color-secondary-600);
+  --pro-bg: var(--color-bg-card-dark);
+  --pro-card: var(--color-bg-card-dark);
+  --pro-border: var(--color-theme-600);
   --pro-divider: color-mix(in srgb, var(--pro-border) 50%, transparent);
-  --pro-text: var(--color-secondary-50);
-  --pro-text-2: var(--color-secondary-200);
-  --pro-accent: var(--color-secondary-700);
-  --pro-accent-hover: var(--color-secondary-800);
-  --pro-accent-active: var(--color-secondary-950);
-  --pro-glass: color-mix(in srgb, var(--color-secondary-950) 72%, transparent);
-  --pro-photo-tint: color-mix(in srgb, var(--color-secondary-500) 28%, transparent);
-  --pro-ring: var(--color-secondary-300);
+  --pro-text: var(--color-theme-50);
+  --pro-text-2: var(--color-theme-200);
+  --pro-accent: var(--color-theme-700);
+  --pro-accent-hover: var(--color-theme-800);
+  --pro-accent-active: var(--color-theme-900);
+  --pro-glass: color-mix(in srgb, var(--color-bg-card-dark) 72%, transparent);
+  --pro-photo-tint: color-mix(in srgb, var(--color-theme-500) 28%, transparent);
+  --pro-ring: var(--color-theme-300);
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .pro-grid:not([data-theme="dark"] *),
   [data-theme="light"] {
-    --pro-bg: var(--color-secondary-100);
+    --pro-bg: var(--color-theme-100);
     --pro-card: var(--color-base-white);
-    --pro-border: var(--color-secondary-200);
-    --pro-divider: var(--color-secondary-200);
-    --pro-text: var(--color-secondary-950);
-    --pro-text-2: var(--color-secondary-800);
-    --pro-accent: var(--color-secondary-600);
-    --pro-accent-hover: var(--color-secondary-700);
-    --pro-accent-active: var(--color-secondary-800);
-    --ro-tag-bg: var(--color-secondary-100);
-    --ro-tag-border: var(--color-secondary-300);
-    --ro-tag-color: var(--color-secondary-900);
+    --pro-border: var(--color-theme-200);
+    --pro-divider: var(--color-theme-200);
+    --pro-text: var(--color-theme-950);
+    --pro-text-2: var(--color-theme-800);
+    --pro-accent: var(--color-theme-600);
+    --pro-accent-hover: var(--color-theme-700);
+    --pro-accent-active: var(--color-theme-800);
+    --ro-tag-bg: var(--color-theme-100);
+    --ro-tag-border: var(--color-theme-300);
+    --ro-tag-color: var(--color-theme-900);
     --pro-glass: color-mix(in srgb, var(--color-base-white) 82%, transparent);
-    --pro-photo-tint: color-mix(in srgb, var(--color-secondary-400) 25%, transparent);
-    --pro-ring: var(--color-secondary-600);
+    --pro-photo-tint: color-mix(in srgb, var(--color-theme-400) 25%, transparent);
+    --pro-ring: var(--color-theme-600);
   }
 }
 
 /* Grilla responsive mobile-first (1 -> 2 -> 3 columnas centradas en 1040px) */
 .pro-grid {
-  --ro-tag-bg: var(--color-secondary-800);
-  --ro-tag-border: var(--color-secondary-700);
-  --ro-tag-color: var(--color-secondary-200);
+  --ro-tag-bg: var(--color-bg-card-dark-accent);
+  --ro-tag-border: var(--color-theme-700);
+  --ro-tag-color: var(--color-theme-200);
   list-style: none;
   margin: 0 auto;
   padding: 0 var(--spacing-xl);

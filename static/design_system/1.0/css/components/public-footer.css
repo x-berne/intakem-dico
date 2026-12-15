@@ -44,6 +44,18 @@
   --ro-footer-icon: var(--color-secondary-600);
 }
 
+.ro-footer--tertiary {
+  --ro-footer-bg: var(--color-tertiary-50);
+  --ro-footer-border: var(--color-tertiary-200);
+  --ro-footer-text: var(--color-tertiary-700);
+  --ro-footer-text-strong: var(--color-tertiary-800);
+  --ro-footer-muted: var(--color-tertiary-700);
+  --ro-footer-brand: var(--color-tertiary-600);
+  --ro-footer-brand-hover: var(--color-tertiary-800);
+  --ro-footer-link-hover: var(--color-tertiary-900);
+  --ro-footer-icon: var(--color-tertiary-600);
+}
+
 .ro-footer[hidden] {
   display: none !important;
 }
