@@ -366,3 +366,45 @@
     height: 34px;
   }
 }
+
+/* Scroll-Spy: estado activo del enlace en navbar */
+.ro-navbar__link.is-active {
+  color: var(--ro-navbar-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.ro-navbar__mobile-link.is-active {
+  color: var(--ro-navbar-mobile-link-hover);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Barra de progreso de lectura (100% CSS con animation-timeline: scroll()) */
+@keyframes ro-scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ro-navbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--color-primary-500, #c5cf44);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+      animation: ro-scroll-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}

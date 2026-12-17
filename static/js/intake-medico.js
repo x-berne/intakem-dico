@@ -622,6 +622,107 @@
     syncCardFees();
     loadExternalProfesionalesData();
 
+    // 5. UX/UI: Scroll-Spy en navbar, Barra CTA flotante mobile y Mini-ficha de profesional
+    const initNavbarScrollSpy = () => {
+      if (!('IntersectionObserver' in window)) return;
+      const sectionIds = ['inicio', 'como-funciona', 'profesionales', 'horarios', 'formulario'];
+      const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+      const navLinks = Array.from(
+        document.querySelectorAll('.ro-navbar__link[href^="#"], .ro-navbar__mobile-link[href^="#"]')
+      );
+      if (!sections.length || !navLinks.length) return;
+
+      const setActive = (id) => {
+        navLinks.forEach((link) => {
+          const active = Boolean(id) && link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('is-active', active);
+          if (active) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible?.target?.id === 'inicio') {
+            setActive(null);
+          } else if (visible?.target?.id) {
+            setActive(visible.target.id);
+          }
+        },
+        { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.25, 0.5] }
+      );
+
+      sections.forEach((sec) => spyObserver.observe(sec));
+    };
+
+    const proPreviewEl = document.getElementById('form-pro-preview');
+    const proPreviewAvatar = document.getElementById('form-pro-preview-avatar');
+    const proPreviewName = document.getElementById('form-pro-preview-name');
+    const proPreviewMeta = document.getElementById('form-pro-preview-meta');
+    const proPreviewFee = document.getElementById('form-pro-preview-fee');
+
+    const getProCardInfo = (proId) => {
+      const cta = document.querySelector(`.pro__cta[data-profesional-id="${proId}"]`);
+      const card = cta?.closest('.pro');
+      if (!card) return null;
+      const img = card.querySelector('.pro__photo img');
+      const name = card.querySelector('.pro__name')?.textContent?.trim() || '';
+      const mp = card.querySelector('.pro__mp')?.textContent?.trim() || '';
+      return { src: img?.getAttribute('src') || '', name, mp };
+    };
+
+    const updateProContextUI = () => {
+      const proId = formProfesionalSelect?.value || 'sin-preferencia';
+      const info = getProCardInfo(proId);
+
+      if (!proPreviewEl) return;
+      if (!info) {
+        proPreviewEl.hidden = true;
+        return;
+      }
+
+      const schedule = PROFESIONALES_HORARIOS[proId];
+      const availableDays = (schedule?.days || [])
+        .filter((d) => Boolean(d.time))
+        .map((d) => d.day)
+        .join(', ');
+      const payment = getPaymentData(proId);
+
+      if (proPreviewAvatar) {
+        proPreviewAvatar.src = info.src;
+        proPreviewAvatar.alt = info.name;
+      }
+      if (proPreviewName) proPreviewName.textContent = info.name;
+      if (proPreviewMeta) {
+        proPreviewMeta.textContent = [info.mp, availableDays ? `Atiende: ${availableDays}` : '']
+          .filter(Boolean)
+          .join(' · ');
+      }
+      if (proPreviewFee) {
+        proPreviewFee.textContent = payment?.monto ? formatArsAmount(payment.monto) : '';
+      }
+      proPreviewEl.hidden = false;
+    };
+
+    if (formProfesionalSelect) {
+      formProfesionalSelect.addEventListener('change', updateProContextUI);
+    }
+    if (horariosSelect) {
+      horariosSelect.addEventListener('change', updateProContextUI);
+    }
+    document
+      .querySelectorAll('.pro__cta[data-profesional-id], .pro__hours-link[data-profesional-id]')
+      .forEach((el) => el.addEventListener('click', updateProContextUI));
+
+    initNavbarScrollSpy();
+    updateProContextUI();
+
     const setSubmitting = (loading) => {
       isSubmitting = loading;
       if (!submitBtn) return;
