@@ -147,11 +147,29 @@
   flex-direction: column;
   flex: 1;
   width: 100%;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--pro-card);
-  border: 1px solid var(--pro-border);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid color-mix(in srgb, var(--pro-border) 75%, transparent);
+  box-shadow:
+    inset 0 1.5px 0 rgba(250, 250, 250, 0.22),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.28),
+    0 20px 38px -14px rgba(25, 47, 46, 0.28),
+    0 8px 16px -6px rgba(25, 47, 46, 0.16),
+    0 2px 4px rgba(25, 47, 46, 0.08);
+  transition:
+    transform var(--motion-duration-fast) var(--motion-ease-standard),
+    box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+
+.pro:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1.5px 0 rgba(250, 250, 250, 0.24),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.28),
+    0 26px 46px -14px rgba(25, 47, 46, 0.34),
+    0 10px 20px -6px rgba(25, 47, 46, 0.2),
+    0 2px 6px rgba(25, 47, 46, 0.1);
 }
 
 /* Zona superior: foto 4:3 en móvil -> 4:5 en >= 640px + degradado corto + nombre y matrícula en el borde */

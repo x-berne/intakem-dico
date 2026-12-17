@@ -158,23 +158,32 @@
     0 4px 12px -4px rgba(59, 45, 87, 0.06);
 }
 
-/* 03 / PROFESIONALES (cards en 800 #46336B, CTA en 600 #61439E) */
+/* 03 / PROFESIONALES (cards en 800 #46336B, CTA en 600 #61439E sobre fondo claro) */
 [data-ro-theme="tertiary"] .ro-section-profesional {
   --pro-card: var(--color-tertiary-800);
+  --pro-divider: color-mix(in srgb, var(--color-tertiary-200) 85%, transparent);
   --pro-accent: var(--color-action-cta-bg);
   --pro-accent-hover: var(--color-action-cta-hover);
   --pro-accent-active: var(--color-action-cta-pressed);
-  background-color: var(--color-tertiary-900);
+  background-color: var(--color-base-white);
   background-image: radial-gradient(
-    ellipse 75% 60% at 50% 45%,
-    color-mix(in srgb, var(--color-tertiary-600) 26%, transparent) 0%,
-    color-mix(in srgb, var(--color-tertiary-800) 24%, transparent) 48%,
-    transparent 78%
+    ellipse 75% 55% at 50% 40%,
+    color-mix(in srgb, var(--color-tertiary-100) 45%, transparent) 0%,
+    color-mix(in srgb, var(--color-tertiary-50) 35%, transparent) 55%,
+    transparent 85%
   );
 }
 
 [data-ro-theme="tertiary"] .ro-profesionales__title {
-  color: var(--color-tertiary-300);
+  color: var(--color-tertiary-600);
+}
+
+[data-ro-theme="tertiary"] .ro-section-profesional .pro__hours-link {
+  color: var(--color-tertiary-800);
+}
+
+[data-ro-theme="tertiary"] .ro-section-profesional .pro__hours-link:hover {
+  color: var(--color-tertiary-950);
 }
 
 /* 04 / HORARIOS DISPONIBLES */
