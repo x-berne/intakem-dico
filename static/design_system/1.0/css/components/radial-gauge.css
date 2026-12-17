@@ -1,0 +1,110 @@
+/* ==========================================================================
+   RED ORIGEN — Design System 1.0 · Component: Radial Gauge (.ro-radial-gauge)
+   Gráfico circular segmentado (SVG + mask) con tokens locales tematizables.
+   ========================================================================== */
+
+.ro-radial-gauge {
+  --ro-gauge-size: clamp(128px, 14vw, 152px);
+  --ro-gauge-active: var(--color-primary-800);
+  --ro-gauge-track: var(--color-neutral-200);
+  --ro-gauge-value-color: var(--color-primary-600);
+  --ro-gauge-label-color: var(--color-primary-900);
+  --ro-gauge-circumference: 351.86;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.ro-radial-gauge--primary {
+  --ro-gauge-active: var(--color-primary-800);
+  --ro-gauge-value-color: var(--color-primary-600);
+  --ro-gauge-label-color: var(--color-primary-900);
+}
+
+.ro-radial-gauge--secondary {
+  --ro-gauge-active: var(--color-secondary-800);
+  --ro-gauge-value-color: var(--color-secondary-600);
+  --ro-gauge-label-color: var(--color-secondary-900);
+}
+
+.ro-radial-gauge__ring {
+  position: relative;
+  width: var(--ro-gauge-size);
+  height: var(--ro-gauge-size);
+  display: grid;
+  place-items: center;
+}
+
+.ro-radial-gauge__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.ro-radial-gauge__track,
+.ro-radial-gauge__progress {
+  fill: none;
+  stroke-width: 12;
+  transform: rotate(-90deg);
+  transform-origin: 70px 70px;
+}
+
+.ro-radial-gauge__track {
+  stroke: var(--ro-gauge-track);
+}
+
+.ro-radial-gauge__progress {
+  stroke: var(--ro-gauge-active);
+  stroke-dasharray: var(--ro-gauge-circumference);
+  stroke-dashoffset: var(--ro-gauge-circumference);
+  transition: stroke-dashoffset 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ro-radial-gauge.is-animated .ro-radial-gauge__progress {
+  stroke-dashoffset: calc(
+    var(--ro-gauge-circumference) * (1 - var(--gauge-pct, 0) / 100)
+  );
+}
+
+.ro-radial-gauge__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 2.2vw, 2.125rem);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  font-variant-numeric: tabular-nums;
+  color: var(--ro-gauge-value-color);
+  user-select: none;
+}
+
+.ro-radial-gauge__pct {
+  font-size: 0.72em;
+  margin-left: 1px;
+}
+
+.ro-radial-gauge__label {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-tight);
+  color: var(--ro-gauge-label-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ro-radial-gauge__progress {
+    transition: none;
+    stroke-dashoffset: calc(
+      var(--ro-gauge-circumference) * (1 - var(--gauge-pct, 0) / 100)
+    );
+  }
+}
