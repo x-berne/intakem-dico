@@ -1,0 +1,130 @@
+{
+  "medico": {
+    "horarios": {
+      "florencia-ferrari": {
+        "vigencia": "Desde el 14/12/26",
+        "days": [
+          { "day": "Lunes", "time": "9:00 a 13:00 hs" },
+          { "day": "Martes", "time": null },
+          { "day": "Miércoles", "time": null },
+          { "day": "Jueves", "time": null },
+          { "day": "Viernes", "time": null }
+        ]
+      },
+      "martin-echeverria": {
+        "vigencia": "Desde el 15/12/26",
+        "days": [
+          { "day": "Lunes", "time": null },
+          { "day": "Martes", "time": "14:00 a 18:00 hs" },
+          { "day": "Miércoles", "time": null },
+          { "day": "Jueves", "time": "10:00 a 14:00 hs" },
+          { "day": "Viernes", "time": null }
+        ]
+      },
+      "lucia-benitez": {
+        "vigencia": "Desde el 16/12/26",
+        "days": [
+          { "day": "Lunes", "time": null },
+          { "day": "Martes", "time": null },
+          { "day": "Miércoles", "time": "9:00 a 12:30 hs" },
+          { "day": "Jueves", "time": null },
+          { "day": "Viernes", "time": "15:00 a 19:00 hs" }
+        ]
+      }
+    },
+    "pagos": {
+      "sin-preferencia": {
+        "monto": 40000,
+        "titular": "RED ORIGEN Salud (Asociación Civil)",
+        "banco": "Banco Galicia",
+        "alias": "RED.ORIGEN.CONSULTAS",
+        "cbu": "0070000030004012345678"
+      },
+      "florencia-ferrari": {
+        "monto": 40000,
+        "titular": "Florencia Ferrari",
+        "banco": "Banco Provincia",
+        "alias": "DRA.FLORENCIA.FERRARI",
+        "cbu": "0140342603681150987654"
+      },
+      "martin-echeverria": {
+        "monto": 40000,
+        "titular": "Martín Echeverría",
+        "banco": "Banco Santander",
+        "alias": "DR.MARTIN.ECHEVERRIA",
+        "cbu": "0720194888000036543210"
+      },
+      "lucia-benitez": {
+        "monto": 40000,
+        "titular": "Lucía Benítez",
+        "banco": "Banco Nación",
+        "alias": "DRA.LUCIA.BENITEZ",
+        "cbu": "0110599530059912345678"
+      }
+    }
+  },
+  "veterinaria": {
+    "horarios": {
+      "marina-vega": {
+        "vigencia": "Desde el 14/12/26",
+        "days": [
+          { "day": "Lunes", "time": "10:00 a 14:00 hs" },
+          { "day": "Martes", "time": null },
+          { "day": "Miércoles", "time": "15:00 a 19:00 hs" },
+          { "day": "Jueves", "time": null },
+          { "day": "Viernes", "time": null }
+        ]
+      },
+      "lucas-romero": {
+        "vigencia": "Desde el 15/12/26",
+        "days": [
+          { "day": "Lunes", "time": null },
+          { "day": "Martes", "time": "9:00 a 13:00 hs" },
+          { "day": "Miércoles", "time": null },
+          { "day": "Jueves", "time": "14:00 a 18:00 hs" },
+          { "day": "Viernes", "time": null }
+        ]
+      },
+      "sofia-benitez": {
+        "vigencia": "Desde el 16/12/26",
+        "days": [
+          { "day": "Lunes", "time": null },
+          { "day": "Martes", "time": null },
+          { "day": "Miércoles", "time": "10:00 a 13:30 hs" },
+          { "day": "Jueves", "time": null },
+          { "day": "Viernes", "time": "14:30 a 18:30 hs" }
+        ]
+      }
+    },
+    "pagos": {
+      "sin-preferencia": {
+        "monto": 35000,
+        "titular": "RED ORIGEN Veterinaria (Demo)",
+        "banco": "Banco Galicia",
+        "alias": "RED.ORIGEN.VET.DEMO",
+        "cbu": "0070000030004099887766"
+      },
+      "marina-vega": {
+        "monto": 35000,
+        "titular": "Marina Vega (Demo)",
+        "banco": "Banco Provincia",
+        "alias": "DRA.MARINA.VEGA.VET",
+        "cbu": "0140342603681150112233"
+      },
+      "lucas-romero": {
+        "monto": 35000,
+        "titular": "Lucas Romero (Demo)",
+        "banco": "Banco Santander",
+        "alias": "DR.LUCAS.ROMERO.VET",
+        "cbu": "0720194888000036445566"
+      },
+      "sofia-benitez": {
+        "monto": 35000,
+        "titular": "Sofía Benítez (Demo)",
+        "banco": "Banco Nación",
+        "alias": "DRA.SOFIA.BENITEZ.VET",
+        "cbu": "0110599530059977889900"
+      }
+    }
+  }
+}

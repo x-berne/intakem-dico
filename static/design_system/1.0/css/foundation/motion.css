@@ -39,6 +39,75 @@ html {
   }
 }
 
+/* Native Scroll-Reveal (reemplaza AOS 2.3.4) */
+@keyframes ro-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Progressive enhancement: CSS Scroll-Driven Animations */
+  @supports (animation-timeline: view()) {
+    [data-aos] {
+      animation: ro-fade-up 1ms var(--motion-ease-standard) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+
+  /* Fallback liviano con IntersectionObserver para navegadores sin animation-timeline */
+  @supports not (animation-timeline: view()) {
+    .ro-reveal-ready [data-aos] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 480ms var(--motion-ease-standard),
+        transform 480ms var(--motion-ease-standard);
+    }
+
+    .ro-reveal-ready [data-aos].is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* View Transitions API para el paso del formulario a confirmación */
+  ::view-transition-old(root) {
+    animation: 220ms var(--motion-ease-standard) both ro-vt-fade-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 280ms var(--motion-ease-standard) both ro-vt-fade-in;
+  }
+}
+
+@keyframes ro-vt-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ro-vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

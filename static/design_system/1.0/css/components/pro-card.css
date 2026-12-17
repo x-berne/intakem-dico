@@ -339,6 +339,28 @@
   margin: 0;
 }
 
+.pro__fee {
+  margin: auto 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--pro-divider);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: var(--leading-tight);
+  color: var(--pro-text-2);
+}
+
+.pro__fee-amount {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-md);
+  font-weight: var(--font-weight-medium);
+  color: var(--pro-text);
+  letter-spacing: var(--tracking-wide);
+}
+
 /* 7. Footer acoplado a sangre: botón "Solicitar consulta ↗" */
 .pro__cta {
   display: inline-flex;

@@ -5,15 +5,33 @@
 (() => {
   'use strict';
 
-  // 1. Inicializar AOS respetando prefers-reduced-motion
-  if (typeof AOS !== 'undefined') {
-    AOS.init({
-      once: true,
-      duration: 500,
-      easing: 'ease-out',
-      disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    });
-  }
+  // 1. Scroll-reveal nativo (reemplaza AOS 2.3.4; usa CSS animation-timeline: view() cuando existe)
+  const initScrollReveal = () => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || CSS.supports('animation-timeline: view()')) return;
+
+    const revealEls = document.querySelectorAll('[data-aos]');
+    if (!revealEls.length || !('IntersectionObserver' in window)) return;
+
+    document.documentElement.classList.add('ro-reveal-ready');
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const delay = Number(entry.target.dataset.aosDelay || 0);
+          if (delay > 0) {
+            entry.target.style.transitionDelay = `${delay}ms`;
+          }
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    );
+
+    revealEls.forEach((el) => revealObserver.observe(el));
+  };
+  initScrollReveal();
 
   // 2. Menú mobile nativo (sin Bootstrap JS) + ocultar navbar al llegar al footer
   const mobileNavEl = document.getElementById('mobileNavMenu');
@@ -88,7 +106,8 @@
   }
 
   // 2b. Selector de profesional sincronizado (Tarjetas <-> Horarios <-> Formulario)
-  const PROFESIONALES_HORARIOS = {
+  // Fallback inline para uso local (file://); se hidrata desde static/data/profesionales.json
+  let PROFESIONALES_HORARIOS = {
     'florencia-ferrari': {
       vigencia: 'Desde el 14/12/26',
       days: [
@@ -395,7 +414,7 @@
     const MIN_SUBMIT_DURATION_MS = 900;
     const EXIT_TRANSITION_MS = 240;
 
-    const PROFESIONALES_PAGO = {
+    let PROFESIONALES_PAGO = {
       'sin-preferencia': {
         monto: 40000,
         titular: 'RED ORIGEN Salud (Asociación Civil)',
@@ -468,6 +487,122 @@
 
     const formatArsAmount = (amount) => `$${Number(amount || 0).toLocaleString('es-AR')}`;
 
+    const syncCardFees = () => {
+      document.querySelectorAll('.pro__fee-amount[data-profesional-id]').forEach((el) => {
+        const proId = el.dataset.profesionalId;
+        const data = getPaymentData(proId);
+        if (data?.monto) {
+          el.textContent = formatArsAmount(data.monto);
+        }
+      });
+    };
+
+    const loadExternalProfesionalesData = async () => {
+      try {
+        const res = await fetch('./static/data/profesionales.json', {
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        const section = json?.medico;
+        if (!section) return;
+        if (section.horarios && typeof section.horarios === 'object') {
+          PROFESIONALES_HORARIOS = section.horarios;
+          if (horariosSelect) renderSchedule(horariosSelect.value);
+        }
+        if (section.pagos && typeof section.pagos === 'object') {
+          PROFESIONALES_PAGO = section.pagos;
+          syncCardFees();
+        }
+      } catch (_err) {
+        // Mantiene fallback inline (ej. file:// o sin conexión)
+      }
+    };
+
+    // Formateo en vivo para DNI (con puntos) y Teléfono
+    const formatDniLive = (input) => {
+      if (!input) return;
+      const digits = input.value.replace(/\D/g, '').slice(0, 8);
+      input.value = digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    };
+
+    const formatPhoneLive = (input) => {
+      if (!input) return;
+      const raw = input.value;
+      const hasPlus = raw.trim().startsWith('+');
+      const digits = raw.replace(/\D/g, '').slice(0, 15);
+      if (!digits) {
+        input.value = hasPlus ? '+' : '';
+        return;
+      }
+      if (hasPlus) {
+        input.value = `+${digits}`;
+      } else if (digits.length > 6) {
+        input.value = `${digits.slice(0, 4)} ${digits.slice(4, 6)}-${digits.slice(6)}`;
+      } else if (digits.length > 4) {
+        input.value = `${digits.slice(0, 4)} ${digits.slice(4)}`;
+      } else {
+        input.value = digits;
+      }
+    };
+
+    ['dni', 'tutor-dni'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', () => formatDniLive(el));
+    });
+
+    const telefonoEl = document.getElementById('telefono');
+    if (telefonoEl) {
+      telefonoEl.addEventListener('input', () => formatPhoneLive(telefonoEl));
+    }
+
+    // Persistencia de borrador en sessionStorage
+    const DRAFT_KEY = 'ro_intake_medico_draft_v1';
+    const saveDraft = () => {
+      try {
+        const data = {};
+        form.querySelectorAll('input, select, textarea').forEach((el) => {
+          if (el.name) data[el.name] = el.value;
+        });
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+      } catch (_err) {
+        // Ignorar si sessionStorage está restringido
+      }
+    };
+
+    const clearDraft = () => {
+      try {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } catch (_err) {
+        // noop
+      }
+    };
+
+    const restoreDraft = () => {
+      try {
+        const raw = sessionStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== 'object') return;
+        form.querySelectorAll('input, select, textarea').forEach((el) => {
+          if (el.name && typeof data[el.name] === 'string') {
+            el.value = data[el.name];
+          }
+        });
+        if (horariosSelect && formProfesionalSelect && PROFESIONALES_HORARIOS[formProfesionalSelect.value]) {
+          horariosSelect.value = formProfesionalSelect.value;
+          renderSchedule(formProfesionalSelect.value);
+        }
+        updateTutorVisibility();
+      } catch (_err) {
+        // noop
+      }
+    };
+
+    restoreDraft();
+    form.addEventListener('input', saveDraft);
+    form.addEventListener('change', saveDraft);
+
     const formatDni = (dni) => {
       const digits = String(dni || '').replace(/\D/g, '');
       if (!digits) return '—';
@@ -483,6 +618,9 @@
         PROFESIONALES_PAGO['sin-preferencia']
       );
     };
+
+    syncCardFees();
+    loadExternalProfesionalesData();
 
     const setSubmitting = (loading) => {
       isSubmitting = loading;
@@ -623,23 +761,34 @@
       if (!landingContent || !confirmationScreen) return;
       const reduced = prefersReducedMotion();
 
-      if (!reduced) {
-        landingContent.classList.add('is-exiting');
-        await wait(EXIT_TRANSITION_MS);
-      }
+      const applyDomSwap = () => {
+        landingContent.hidden = true;
+        landingContent.classList.remove('is-exiting');
+        if (navbarEl) navbarEl.hidden = true;
+        if (footerEl) footerEl.hidden = true;
+        setMobileNavState(false);
 
-      landingContent.hidden = true;
-      landingContent.classList.remove('is-exiting');
-      if (navbarEl) navbarEl.hidden = true;
-      if (footerEl) footerEl.hidden = true;
-      setMobileNavState(false);
+        confirmationScreen.classList.remove('is-entering');
+        confirmationScreen.hidden = false;
+      };
 
-      confirmationScreen.classList.remove('is-entering');
-      confirmationScreen.hidden = false;
-      if (!reduced) {
-        // Fuerza reflow para reiniciar la animación de entrada en envíos sucesivos
-        void confirmationScreen.offsetWidth;
-        confirmationScreen.classList.add('is-entering');
+      if (!reduced && typeof document.startViewTransition === 'function') {
+        const vt = document.startViewTransition(applyDomSwap);
+        try {
+          await vt.finished;
+        } catch (_err) {
+          // noop
+        }
+      } else {
+        if (!reduced) {
+          landingContent.classList.add('is-exiting');
+          await wait(EXIT_TRANSITION_MS);
+        }
+        applyDomSwap();
+        if (!reduced) {
+          void confirmationScreen.offsetWidth;
+          confirmationScreen.classList.add('is-entering');
+        }
       }
 
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -724,16 +873,23 @@
 
       try {
         if (endpoint) {
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json',
-            },
-            body: JSON.stringify(payload),
-          });
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 15000);
+          try {
+            const response = await fetch(endpoint, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+              },
+              body: JSON.stringify(payload),
+              signal: controller.signal,
+            });
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+          } finally {
+            clearTimeout(timeoutId);
           }
         } else {
           window.dispatchEvent(new CustomEvent('ro:consulta-submit', { detail: payload }));
@@ -747,6 +903,7 @@
           await wait(remaining);
         }
 
+        clearDraft();
         populateConfirmationScreen(payload, paymentData, confirmationWspUrl);
         await transitionToConfirmation();
       } catch (_err) {
@@ -775,6 +932,7 @@
 
     if (btnBackHome && landingContent && confirmationScreen) {
       btnBackHome.addEventListener('click', () => {
+        clearDraft();
         form.reset();
         updateTutorVisibility();
         hideFormError();
